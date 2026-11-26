@@ -1,0 +1,66 @@
+# Sampling frame. Changing this file changes config_sha recorded on every new search task.
+# Do not edit `end` silently after a collection round starts. Guideline v1.3 mục 2.4.5.
+
+# A destination match alone is not enough (news, music videos); one of these must appear too.
+travel_terms = [
+  "du lịch", "dulich", "travel", "review", "trải nghiệm", "vlog", "tour", "lịch trình",
+  "ăn gì", "ăn uống", "ẩm thực", "món ngon", "food", "quán", "ở đâu", "khách sạn", "homestay",
+  "resort", "villa", "nghỉ dưỡng", "check in", "checkin", "đi chơi", "phượt", "chi phí", "giá vé",
+  "di chuyển", "xe khách", "máy bay", "tàu", "thuyền", "khám phá",
+]
+
+[window]
+start = 2022-01-01
+end = 2026-11-01        # collection cutoff, exclusive
+months = 12             # yearly strata; guideline 2.4.5 needs >= 3 publish years per destination.
+                        # Main run: 3 (quarterly) to get past the per-query result cap and cover seasons.
+
+[search]
+orders = ["relevance"]  # add "date" in the main run if quota allows
+max_pages = 1           # 50 results/page
+region_code = "VN"      # API hints only; language/location are verified later
+relevance_language = "vi"
+
+[collect]
+max_pages_per_video = 0 # 0 = follow nextPageToken to the end (100 threads/page)
+
+[quota]
+limit_fraction = 0.8
+default_units_per_day = 10000
+# Check the project's actual quota in Cloud Console before the first run.
+# Separate search bucket (current YouTube quota model): search_bucket="search", search_units=1.
+# Legacy model: search_bucket="default", search_units=100.
+search_bucket = "search"
+search_units = 1
+search_units_per_day = 100
+
+[retention]             # YouTube Developer Policies III.E
+refresh_after_days = 25
+purge_after_days = 30
+
+# Guidelines v1.3 mục 2.3: tên điểm đến + từ khóa. {name} = search_names của điểm đến.
+# group chỉ là tầng truy vấn; video_type (VLOG, FOOD_REVIEW, ...) gán theo từng video ở bước review.
+[[query]]
+group = "du_lich"
+template = "du lịch {name}"
+[[query]]
+group = "review"
+template = "review {name}"
+[[query]]
+group = "kham_pha"
+template = "khám phá {name}"
+[[query]]
+group = "trai_nghiem"
+template = "trải nghiệm {name}"
+[[query]]
+group = "am_thuc"
+template = "ẩm thực {name}"
+[[query]]
+group = "lich_trinh"
+template = "lịch trình {name}"
+[[query]]
+group = "homestay"
+template = "{name} homestay"
+[[query]]
+group = "resort"
+template = "{name} resort"
