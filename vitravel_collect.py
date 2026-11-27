@@ -1,0 +1,759 @@
+#!/usr/bin/env python3
+"""
+vitravel_collect.py — Thu thập dữ liệu ViTravel-ABSA qua YouTube Data API v3
+(Phần II, Phần III và mục 10.7 của Annotation Guidelines v1.3). Xem GUIDE_CRAWLING.md.
+
+  python vitravel_collect.py init
+  python vitravel_collect.py search --dest HALONG CANTHO --pages 2 [--keywords ...] [--by-year 2019 2026]
+  python vitravel_collect.py finalize
+  python vitravel_collect.py collect [--max-per-video 3000]
+  python vitravel_collect.py clean
+  python vitravel_collect.py apply-review
+  python vitravel_collect.py report
+  python vitravel_collect.py pilot --n 300 [--seed 42]
+
+Chỉ dùng thư viện chuẩn (Python >= 3.8). Đặt cùng thư mục với validate_absa.py.
+API key: biến môi trường YT_API_KEY (hoặc dòng YT_API_KEY=... trong tệp .env của thư mục làm việc).
+"""
+import argparse
+import csv
+import json
+import os
+import random
+import re
+import sys
+import time
+import unicodedata
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta, timezone
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import urlopen
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from validate_absa import DATA_TIERS, VIDEO_TYPES
+except ImportError:
+    sys.exit("Không tìm thấy validate_absa.py. Hãy đặt vitravel_collect.py cùng thư mục với validate_absa.py.")
+
+CONFIG = "config.json"
+CANDIDATES = "meta/candidates.csv"
+VIDEOS = "meta/videos.jsonl"
+STATS = "meta/cleaning_stats.csv"
+CLEAN = "clean/comments_clean.jsonl"
+REMOVED = "clean/removed_for_qc.csv"
+REVIEW = "clean/review_pii.csv"
+REVIEW_COLS = ["comment_id", "video_id", "comment_text", "masked_text"]
+ID_MAP = "private/id_map.json"            # mã nội bộ <-> mã YouTube
+VIDEO_RAW = "private/video_info.json"     # thông tin video từ videos.list (kênh, tiêu đề, mô tả)
+CONTEXT = "private/video_context.jsonl"   # tiêu đề/mô tả video đã chốt
+COLLECTED = "private/collected.json"      # trạng thái thu thập bình luận từng video
+SEARCH_STATE = "private/search_state.json"
+QUOTA = "private/quota.json"
+MASKS = "private/manual_masks.json"       # bản che tay, khóa = mã bình luận YouTube
+
+DEFAULT_CONFIG = {
+    "daily_quota": 10000,
+    "max_per_video": 3000,
+    "region_code": "VN",
+    "relevance_language": "vi",
+    "keywords": ["du lịch", "review", "khám phá", "trải nghiệm", "ẩm thực", "lịch trình", "homestay", "resort"],
+    "destinations": {
+        "HALONG": {"region": "NORTH", "name": "Hạ Long"},
+        "SAPA": {"region": "NORTH", "name": "Sa Pa"},
+        "NHATRANG": {"region": "CENTRAL", "name": "Nha Trang"},
+        "DALAT": {"region": "CENTRAL", "name": "Đà Lạt"},
+        "PHUQUOC": {"region": "SOUTH", "name": "Phú Quốc"},
+        "CANTHO": {"region": "SOUTH", "name": "Cần Thơ"},
+        # Dự phòng cùng miền (mục 2.1): chỉ dùng khi điểm chính thiếu dữ liệu, phải ghi nhận phiên bản.
+        "NINHBINH": {"region": "NORTH", "name": "Ninh Bình", "fallback": True},
+        "HUE": {"region": "CENTRAL", "name": "Huế", "fallback": True},
+        "HCMC": {"region": "SOUTH", "name": "Sài Gòn", "fallback": True},
+    },
+}
+CAND_COLS = ["youtube_id", "url", "destination", "title", "channel", "published", "duration_s",
+             "comment_count", "query", "keep", "video_type", "data_tier", "note"]
+VIDEO_FIELDS = ["video_id", "channel_id", "destination", "region", "video_type", "published_year",
+                "published_month", "collected_date", "data_tier", "has_transcript", "transcript_basis"]
+SHORT_SECONDS = 180  # Shorts dài tối đa 3 phút
+GOLD_PER_VIDEO = 150  # mục 2.4.5: một video đóng góp tối đa 150 bình luận gold
+
+
+# ============================================================ tệp
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def save_json(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def read_jsonl(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return [json.loads(l) for l in f if l.strip()]
+    except FileNotFoundError:
+        return []
+
+
+def write_jsonl(path, rows):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    os.replace(tmp, path)
+
+
+def read_csv(path):
+    try:
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            return list(csv.DictReader(f))
+    except FileNotFoundError:
+        return []
+
+
+def write_csv(path, cols, rows):
+    # utf-8-sig: Excel mở đúng tiếng Việt
+    try:
+        with open(path, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+    except PermissionError:
+        sys.exit(f"Không ghi được {path}. Đóng tệp trong Excel rồi chạy lại.")
+
+
+def load_config():
+    if not os.path.exists(CONFIG):
+        sys.exit("Chưa có config.json. Chạy: python vitravel_collect.py init")
+    return load_json(CONFIG, None)
+
+
+def load_ids():
+    return {"videos": {}, "channels": {}, "comments": {}, **load_json(ID_MAP, {})}
+
+
+def youtube_ids(ids):
+    """V001 -> mã YouTube."""
+    return {v: k for k, v in ids["videos"].items()}
+
+
+def nfc(s):
+    return unicodedata.normalize("NFC", s or "")
+
+
+# ============================================================ API + hạn mức
+class QuotaOut(Exception):
+    pass
+
+
+class ApiError(Exception):
+    def __init__(self, status, reason):
+        super().__init__(f"HTTP {status} {reason}")
+        self.status, self.reason = status, reason
+
+
+def quota_day():
+    # Hạn mức đặt lại lúc 0h giờ Thái Bình Dương
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    except Exception:  # Python 3.8 / không có tzdata
+        return (datetime.now(timezone.utc) - timedelta(hours=8)).date().isoformat()
+
+
+def api_key():
+    key = os.environ.get("YT_API_KEY")
+    if not key and os.path.exists(".env"):
+        for line in open(".env", encoding="utf-8"):
+            name, _, value = line.partition("=")
+            if name.strip() in ("YT_API_KEY", "YOUTUBE_API_KEY"):
+                key = value.strip().strip("'\"")
+    if not key:
+        sys.exit("Chưa đặt YT_API_KEY (xem GUIDE_CRAWLING.md, mục 0).")
+    return key
+
+
+class Api:
+    def __init__(self, cfg):
+        self.key, self.limit = api_key(), cfg["daily_quota"]
+
+    def used(self):
+        q = load_json(QUOTA, {})
+        return q.get("used", 0) if q.get("day") == quota_day() else 0
+
+    def call(self, endpoint, cost, **params):
+        url = "https://www.googleapis.com/youtube/v3/" + endpoint + "?" + urlencode({**params, "key": self.key})
+        for attempt in range(4):
+            used = self.used()
+            if used + cost > self.limit:
+                raise QuotaOut(f"{used}/{self.limit}")
+            save_json(QUOTA, {"day": quota_day(), "used": used + cost})  # lỗi cũng tốn hạn mức
+            status, reason = 0, "network"
+            try:
+                with urlopen(url, timeout=30) as r:
+                    return json.load(r)
+            except HTTPError as e:
+                status = e.code
+                try:
+                    reason = json.load(e)["error"]["errors"][0]["reason"]
+                except Exception:
+                    reason = ""
+            except (URLError, TimeoutError, ConnectionError):
+                pass
+            if reason in ("quotaExceeded", "dailyLimitExceeded"):
+                raise QuotaOut(reason)
+            if not (status in (0, 429) or status >= 500 or reason in ("rateLimitExceeded", "backendError")):
+                raise ApiError(status, reason)
+            time.sleep(2 ** attempt + random.random())
+        raise ApiError(status, reason or "retries_exhausted")
+
+
+# ============================================================ init
+def cmd_init(args):
+    for d in ("meta", "clean", "raw", "private"):
+        os.makedirs(d, exist_ok=True)
+    if os.path.exists(CONFIG):
+        print("config.json đã có, giữ nguyên.")
+    else:
+        save_json(CONFIG, DEFAULT_CONFIG)
+        print("Đã tạo config.json.")
+    print("Thư mục: meta/ clean/ (cả nhóm), raw/ private/ (chỉ chủ nhiệm, không đưa lên GitHub).")
+
+
+# ============================================================ search
+def parse_duration(iso):
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
+    if not m:
+        return ""
+    d, h, mi, s = (int(x or 0) for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + s
+
+
+def fetch_video_info(api, ids):
+    """videos.list theo lô 50 (1 đơn vị/lô); trả về {youtube_id: info}. Video đã xóa không có trong kết quả."""
+    out = {}
+    for i in range(0, len(ids), 50):
+        r = api.call("videos", 1, part="snippet,contentDetails,statistics", id=",".join(ids[i:i + 50]),
+                     fields="items(id,snippet(publishedAt,channelId,channelTitle,title,description),"
+                            "contentDetails/duration,statistics/commentCount)")
+        for it in r.get("items", []):
+            sn = it["snippet"]
+            cc = it.get("statistics", {}).get("commentCount")
+            out[it["id"]] = {"channel_id": sn["channelId"], "channel": sn.get("channelTitle", ""),
+                             "title": nfc(sn.get("title")), "description": nfc(sn.get("description")),
+                             "published": sn["publishedAt"],
+                             "duration_s": parse_duration(it.get("contentDetails", {}).get("duration")),
+                             "comment_count": int(cc) if cc is not None else None}
+    return out
+
+
+def cmd_search(args):
+    cfg = load_config()
+    api = Api(cfg)
+    dests = cfg["destinations"]
+    bad = [d for d in args.dest if d not in dests]
+    if bad:
+        sys.exit(f"Mã điểm đến không có trong config.json: {bad}")
+    keywords = args.keywords or cfg["keywords"]
+    years = list(range(args.by_year[0], args.by_year[1] + 1)) if args.by_year else [None]
+    state = load_json(SEARCH_STATE, {})
+    info = load_json(VIDEO_RAW, {})
+    rows = read_csv(CANDIDATES)
+    by_id = {r["youtube_id"]: r for r in rows}
+    n_new = 0
+    try:
+        for dest in args.dest:
+            for kw in keywords:
+                for y in years:
+                    q = f"{kw} {dests[dest]['name']}"
+                    key = f"{dest}|{q}|{y or ''}"
+                    st = state.get(key, {"pages": 0, "token": None, "done": False})
+                    while not st["done"] and st["pages"] < args.pages:
+                        params = dict(part="id", type="video", q=q, maxResults=50, regionCode=cfg["region_code"],
+                                      relevanceLanguage=cfg["relevance_language"],
+                                      fields="nextPageToken,items/id/videoId")
+                        if y:
+                            params.update(publishedAfter=f"{y}-01-01T00:00:00Z", publishedBefore=f"{y + 1}-01-01T00:00:00Z")
+                        if st["token"]:
+                            params["pageToken"] = st["token"]
+                        r = api.call("search", 100, **params)
+                        ids = [i["id"]["videoId"] for i in r.get("items", []) if i.get("id", {}).get("videoId")]
+                        new = [v for v in ids if v not in info]
+                        info.update(fetch_video_info(api, new))
+                        for vid in ids:
+                            if vid in by_id:
+                                row = by_id[vid]
+                                if row["destination"] != dest and f"cũng khớp {dest}" not in row["note"]:
+                                    row["note"] = (row["note"] + f"; cũng khớp {dest}").strip("; ")
+                                continue
+                            if vid not in info:
+                                continue
+                            v = info[vid]
+                            notes = []
+                            if v["duration_s"] != "" and v["duration_s"] <= SHORT_SECONDS:
+                                notes.append("ngắn")
+                            if not v["comment_count"]:
+                                notes.append("không có bình luận")
+                            row = {"youtube_id": vid, "url": f"https://www.youtube.com/watch?v={vid}",
+                                   "destination": dest, "title": v["title"], "channel": v["channel"],
+                                   "published": v["published"][:10], "duration_s": v["duration_s"],
+                                   "comment_count": "" if v["comment_count"] is None else v["comment_count"],
+                                   "query": q, "keep": "", "video_type": "", "data_tier": "", "note": "; ".join(notes)}
+                            rows.append(row)
+                            by_id[vid] = row
+                            n_new += 1
+                        st = {"pages": st["pages"] + 1, "token": r.get("nextPageToken"),
+                              "done": not r.get("nextPageToken")}
+                        state[key] = st
+                        # lưu sau mỗi trang: hết hạn mức giữa chừng không mất kết quả
+                        save_json(VIDEO_RAW, info)
+                        save_json(SEARCH_STATE, state)
+                        write_csv(CANDIDATES, CAND_COLS, rows)
+    except QuotaOut as e:
+        print(f"Hết hạn mức hôm nay ({e}). Chạy lại sau 15h (giờ VN) để tiếp tục.")
+    write_csv(CANDIDATES, CAND_COLS, rows)
+    print(f"Thêm {n_new} video ứng viên; tổng {len(rows)} dòng trong {CANDIDATES}. Hạn mức đã dùng: {api.used()}/{api.limit}.")
+
+
+# ============================================================ finalize
+def write_videos(videos):
+    write_jsonl(VIDEOS, [{k: v[k] for k in VIDEO_FIELDS} for v in videos])
+
+
+def cmd_finalize(args):
+    cfg = load_config()
+    rows = read_csv(CANDIDATES)
+    info = load_json(VIDEO_RAW, {})
+    errors = []
+    kept = []
+    for n, r in enumerate(rows, 2):  # dòng 1 là tiêu đề
+        if r.get("keep", "").strip().upper() != "Y":
+            continue
+        r = {k: (r.get(k) or "").strip() for k in CAND_COLS}
+        r["video_type"], r["data_tier"], r["destination"] = (r["video_type"].upper(), r["data_tier"].upper(),
+                                                             r["destination"].upper())
+        if r["destination"] not in cfg["destinations"]:
+            errors.append(f"dòng {n}: destination '{r['destination']}' không hợp lệ")
+        if r["video_type"] not in VIDEO_TYPES:
+            errors.append(f"dòng {n}: video_type '{r['video_type']}' không thuộc {sorted(VIDEO_TYPES)}")
+        if r["data_tier"] not in DATA_TIERS:
+            errors.append(f"dòng {n}: data_tier '{r['data_tier']}' phải là GOLD hoặc POOL")
+        if r["youtube_id"] not in info:
+            errors.append(f"dòng {n}: {r['youtube_id']} không có thông tin video (chỉ giữ video do lệnh search tìm ra)")
+        kept.append(r)
+    if errors:
+        print("\n".join(errors))
+        sys.exit(f"{len(errors)} lỗi trong {CANDIDATES}; chưa ghi {VIDEOS}.")
+    ids = load_ids()
+    collected = load_json(COLLECTED, {})
+    videos = []
+    for r in kept:
+        v = info[r["youtube_id"]]
+        vid = ids["videos"].setdefault(r["youtube_id"], f"V{len(ids['videos']) + 1:03d}")
+        ch = ids["channels"].setdefault(v["channel_id"], f"CH{len(ids['channels']) + 1:03d}")
+        pub = v["published"]
+        videos.append({"video_id": vid, "channel_id": ch, "destination": r["destination"],
+                       "region": cfg["destinations"][r["destination"]]["region"], "video_type": r["video_type"],
+                       "published_year": int(pub[:4]), "published_month": int(pub[5:7]),
+                       "collected_date": collected.get(r["youtube_id"], {}).get("date", ""),
+                       "data_tier": r["data_tier"], "has_transcript": False, "transcript_basis": "NONE"})
+    videos.sort(key=lambda v: v["video_id"])
+    save_json(ID_MAP, ids)
+    write_videos(videos)
+    print(f"Đã ghi {len(videos)} video vào {VIDEOS} "
+          f"({sum(v['data_tier'] == 'GOLD' for v in videos)} GOLD, {sum(v['data_tier'] == 'POOL' for v in videos)} POOL).")
+
+
+# ============================================================ collect
+_C = "id,snippet(textDisplay,likeCount,publishedAt,updatedAt)"  # không yêu cầu tên, ảnh, kênh người bình luận
+
+
+def _rec(c, parent):
+    s = c["snippet"]
+    return {"id": c["id"], "parent_id": parent, "text": s.get("textDisplay", ""), "like_count": s.get("likeCount"),
+            "published_at": s.get("publishedAt"), "updated_at": s.get("updatedAt")}
+
+
+def collect_video(api, yt, cap):
+    out, seen, token = [], set(), None
+    while len(out) < cap:
+        p = dict(part="snippet,replies", videoId=yt, maxResults=100, order="time", textFormat="plainText",
+                 fields=f"nextPageToken,items(snippet(totalReplyCount,topLevelComment({_C})),replies(comments({_C})))")
+        if token:
+            p["pageToken"] = token
+        r = api.call("commentThreads", 1, **p)
+        for t in r.get("items", []):
+            top = t["snippet"]["topLevelComment"]
+            replies = t.get("replies", {}).get("comments", [])
+            if t["snippet"].get("totalReplyCount", 0) > len(replies):  # commentThreads chỉ nhúng tối đa 5 trả lời
+                replies, rt = [], None
+                while True:
+                    q = dict(part="snippet", parentId=top["id"], maxResults=100, textFormat="plainText",
+                             fields=f"nextPageToken,items({_C})")
+                    if rt:
+                        q["pageToken"] = rt
+                    rr = api.call("comments", 1, **q)
+                    replies += rr.get("items", [])
+                    rt = rr.get("nextPageToken")
+                    if not rt:
+                        break
+            for c, parent in [(top, "")] + [(x, top["id"]) for x in replies]:
+                if c["id"] not in seen:
+                    seen.add(c["id"])
+                    out.append(_rec(c, parent))
+        token = r.get("nextPageToken")
+        if not token:
+            break
+    return out[:cap]
+
+
+def write_context(videos, rev, info):
+    write_jsonl(CONTEXT, [{"video_id": v["video_id"], "youtube_id": rev[v["video_id"]],
+                           "title": info[rev[v["video_id"]]]["title"],
+                           "description": info[rev[v["video_id"]]]["description"]} for v in videos])
+
+
+def cmd_collect(args):
+    cfg = load_config()
+    cap = args.max_per_video or cfg["max_per_video"]
+    videos = read_jsonl(VIDEOS)
+    if not videos:
+        sys.exit(f"Chưa có {VIDEOS}. Chạy finalize trước.")
+    rev = youtube_ids(load_ids())
+    collected = load_json(COLLECTED, {})
+    write_context(videos, rev, load_json(VIDEO_RAW, {}))
+    api = Api(cfg)
+    n_done = 0
+    try:
+        for v in videos:
+            yt = rev[v["video_id"]]
+            if yt in collected:
+                continue
+            try:
+                comments = collect_video(api, yt, cap)
+            except ApiError as e:
+                if e.reason == "commentsDisabled":
+                    status = "comments_disabled"
+                elif e.status == 404 or e.reason == "videoNotFound":
+                    status = "not_found"
+                else:
+                    print(f"  {v['video_id']}: lỗi {e}, sẽ thử lại lần chạy sau")
+                    continue
+                print(f"  {v['video_id']} ({v['destination']}): bỏ qua — {status}")
+                collected[yt] = {"date": "", "status": status, "n": 0}
+                save_json(COLLECTED, collected)
+                continue
+            # ponytail: video chỉ được ghi khi thu xong; hết hạn mức giữa video thì lần sau thu lại từ đầu video đó
+            write_jsonl(f"raw/{yt}.jsonl", comments)
+            collected[yt] = {"date": date.today().isoformat(), "status": "ok", "n": len(comments)}
+            save_json(COLLECTED, collected)
+            v["collected_date"] = collected[yt]["date"]
+            write_videos(videos)
+            n_done += 1
+            print(f"  {v['video_id']} ({v['destination']}): {len(comments)} bình luận")
+    except QuotaOut as e:
+        print(f"Hết hạn mức hôm nay ({e}). Chạy lại sau 15h (giờ VN); video đã thu được bỏ qua.")
+    left = sum(rev[v["video_id"]] not in collected for v in videos)
+    print(f"Thu thập xong {n_done} video lần này; còn {left} video chưa thu. Hạn mức đã dùng: {api.used()}/{api.limit}.")
+
+
+# ============================================================ clean (mục 10.7)
+# Sửa các biểu thức dưới đây nếu QC thấy loại nhầm nhiều, rồi chạy lại clean.
+URL_RE = re.compile(r"https?://\S+|www\.\S+|\b[\w-]+\.(?:com|vn|net|org|me|ly|gl|io|link)(?:/\S*)?\b", re.I)
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+PHONE_RE = re.compile(r"(?<!\d)(?:\+84|84|0)(?:[\s.\-]?\d){9,10}(?!\d)")
+ADS_RE = re.compile(
+    r"kiếm tiền|kiem tien|thu nhập thụ động|việc làm (?:online|tại nhà)|làm việc tại nhà|inbox ngay|"
+    r"sub chéo|sub cheo|sub lại|sub cho (?:mình|em|tui|mk)|"
+    r"(?:đăng ký|đăng kí|dang ky|ghé|ghe|ủng hộ|ung ho|theo dõi) kênh (?:của )?(?:mình|em|tui|mk|minh)|"
+    r"ghé (?:qua )?kênh|follow (?:mình|em|mk) (?:nhé|nha|với)|nhận quà|giveaway|"
+    r"tiền ảo|tien ao|crypto|forex|cá cược|nhà cái|casino|vay tiền|vay vốn", re.I)
+SELL_RE = re.compile(
+    r"bên (?:mình|em|tôi|mk|minh) (?:có|nhận|chuyên|cung cấp|bán|cho thuê)|nhận (?:đặt|book|làm) (?:tour|phòng|vé)|"
+    r"chuyên (?:cung cấp|tour|cho thuê)|cho thuê|cho thue|giá (?:tốt|rẻ nhất|ưu đãi|sốc)|khuyến mãi|ưu đãi|"
+    r"combo|đặt tour|book tour", re.I)
+CONTACT_RE = re.compile(r"liên hệ|lien he|\blh\b|inbox|\bib\b|zalo|hotline|sđt|\bsdt\b|nhắn tin|fanpage|website", re.I)
+PII_RE = re.compile(
+    r"tên (?:mình|em|tôi|tui|tao|anh|chị) là|(?:mình|em|tôi|tui) tên (?:là )?|số nhà|địa chỉ|"
+    r"\b(?:hẻm|ngõ|ngách|kiệt|tổ|ấp|thôn) \d|\bsố \d+\w? (?:đường|phố)|\b(?:phường|quận|p\.|q\.) ?\d", re.I)
+
+VI_CHARS = set("àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ")
+VI_NOACCENT = set(
+    "dep qua di khong ko minh ban nha nhe roi lam oi co la va cua cho nay ve duoc dc choi gi ma thi nhieu cam "
+    "on xinh ngon gia re bien nuoc em anh chi chu bac toi tui mk mn moi nguoi hay thich muon lan nam thang ngay "
+    "chua vay sao nhu nao dau day kia hen nhi voi cung de vi neu nen khi tren duoi ngoai trong sau truoc da dang "
+    "se van con rat tot xau buon vui that thiet qa wa ak hok hk ntn bn ad".split())
+EN_WORDS = set(
+    "the and is are was were i you he she we they it this so very beautiful lovely love place want go going "
+    "there here of in on my your our what how nice amazing great wonderful thank thanks good best visit trip "
+    "country people really just with for from have has can will would not but all".split())
+
+
+def norm(text):
+    return re.sub(r"\s+", " ", text.lower()).strip()
+
+
+def mask_pii(text):
+    """Che số điện thoại, email. Script tải lại khi phát hành phải dùng đúng hàm này."""
+    return PHONE_RE.sub("[PHONE]", EMAIL_RE.sub("[EMAIL]", text))
+
+
+def other_language(text):
+    # ponytail: heuristic đếm từ; chỉ bắt tiếng Anh và chữ không phải Latin. Thay bằng bộ nhận diện ngôn ngữ nếu QC sai > 5%
+    letters = [c for c in text.lower() if c.isalpha()]
+    if not letters:
+        return False
+    non_latin = sum(1 for c in letters if not (c.isascii() or c in VI_CHARS))
+    if non_latin > len(letters) / 2:
+        return True
+    toks = re.findall(r"[^\W\d_]+", text.lower())
+    vi = sum(1 for t in toks if t in VI_NOACCENT or any(c in VI_CHARS for c in t))
+    en = sum(1 for t in toks if t in EN_WORDS)
+    return en >= 2 and en > vi
+
+
+def gibberish(text):
+    t = text.strip().lower()
+    if " " in t or len(t) < 6 or any(c in VI_CHARS for c in t):
+        return False
+    if re.fullmatch(r"[a-z0-9]+", t) and re.search(r"[a-z]", t) and re.search(r"\d", t):
+        return True  # abcxyz123
+    return any(len(set(run)) >= 3 for run in re.findall(r"[bcdfghjklmnpqrstvwxz]{5,}", t))  # asdfghjkl
+
+
+def removal_reason(text):
+    """Lý do loại theo nội dung một bình luận (chưa tính lặp lại); None nếu giữ."""
+    if URL_RE.search(text) and not re.search(r"\w", URL_RE.sub("", text)):
+        return "link_only"
+    if ADS_RE.search(text):
+        return "spam_ads"
+    if SELL_RE.search(text) and (CONTACT_RE.search(text) or PHONE_RE.search(text) or EMAIL_RE.search(text)
+                                 or URL_RE.search(text)):
+        return "travel_ad_contact"
+    if other_language(text):
+        return "other_language"
+    if gibberish(text):
+        return "gibberish"
+    return None
+
+
+REASONS = ["duplicate", "repeat_in_video", "repeat_across_videos", "link_only", "spam_ads", "travel_ad_contact",
+           "other_language", "gibberish"]
+
+
+def absorb_review(ids):
+    """Đưa bản che tay trong review_pii.csv vào private/manual_masks.json; trả về các bản che."""
+    masks = load_json(MASKS, {})
+    rev = {v: k for k, v in ids["comments"].items()}
+    for r in read_csv(REVIEW):
+        m = nfc((r.get("masked_text") or "").strip())
+        if m and r["comment_id"] in rev:
+            masks[rev[r["comment_id"]]] = m
+    save_json(MASKS, masks)
+    return masks
+
+
+def cmd_clean(args):
+    videos = read_jsonl(VIDEOS)
+    ids = load_ids()
+    rev = youtube_ids(ids)
+    collected = load_json(COLLECTED, {})
+    masks = absorb_review(ids)  # apply-review = clean: bản che tay không mất khi chạy lại
+    context = {c["video_id"]: c for c in read_jsonl(CONTEXT)}
+
+    raw = []  # (video, record)
+    for v in videos:
+        yt = rev[v["video_id"]]
+        if collected.get(yt, {}).get("status") == "ok":
+            raw += [(v, c) for c in read_jsonl(f"raw/{yt}.jsonl")]
+    # mã C000001… cấp cho mọi bình luận thô (kể cả bị loại) để mã cha luôn tra được và giữ nguyên khi chạy lại
+    for _, c in raw:
+        ids["comments"].setdefault(c["id"], f"C{len(ids['comments']) + 1:06d}")
+    save_json(ID_MAP, ids)
+
+    long_in_videos = defaultdict(set)
+    for v, c in raw:
+        t = norm(nfc(c["text"]))
+        if len(t) >= 30:
+            long_in_videos[t].add(v["video_id"])
+
+    kept, removed, review = [], [], []
+    stats = Counter()
+    seen_ids, seen_long = set(), set()
+    for v, c in raw:
+        text = nfc(c["text"]).strip()
+        t = norm(text)
+        if c["id"] in seen_ids:
+            reason = "duplicate"
+        elif len(t) >= 30 and len(long_in_videos[t]) >= 3:
+            reason = "repeat_across_videos"
+        elif len(t) >= 30 and (v["video_id"], t) in seen_long:
+            reason = "repeat_in_video"
+        else:
+            reason = removal_reason(text)
+        seen_ids.add(c["id"])
+        if len(t) >= 30:
+            seen_long.add((v["video_id"], t))
+        cid = ids["comments"][c["id"]]
+        stats[(v["destination"], "raw")] += 1
+        if reason:
+            stats[(v["destination"], reason)] += 1
+            removed.append({"comment_id": cid, "video_id": v["video_id"], "destination": v["destination"],
+                            "reason": reason, "comment_text": text})
+            continue
+        stats[(v["destination"], "kept")] += 1
+        masked = masks.get(c["id"]) or mask_pii(text)
+        if c["id"] not in masks and PII_RE.search(masked):
+            review.append({"comment_id": cid, "video_id": v["video_id"], "comment_text": masked, "masked_text": ""})
+        ctx = context.get(v["video_id"], {})
+        kept.append({"comment_id": cid, "video_id": v["video_id"],
+                     "parent_comment_id": ids["comments"].get(c["parent_id"], "") if c["parent_id"] else "",
+                     "language": "vi", "comment_text": masked,
+                     "video_title": ctx.get("title", ""), "video_description": ctx.get("description", "")})
+
+    write_jsonl(CLEAN, kept)
+    write_csv(REMOVED, ["comment_id", "video_id", "destination", "reason", "comment_text"], removed)
+    write_csv(REVIEW, REVIEW_COLS, review)
+    dests = sorted({d for d, _ in stats})
+    cols = ["destination", "raw", "kept"] + REASONS
+    rows = [dict(destination=d, **{k: stats[(d, k)] for k in cols[1:]}) for d in dests]
+    rows.append(dict(destination="ALL", **{k: sum(stats[(d, k)] for d in dests) for k in cols[1:]}))
+    write_csv(STATS, cols, rows)
+    print(f"Giữ {len(kept)}, loại {len(removed)} (xem {REMOVED}); {len(review)} bình luận cần xem tay trong {REVIEW}.")
+    for r in rows:
+        print("  " + ", ".join(f"{k}={r[k]}" for k in cols if r[k] or k in ("destination", "raw", "kept")))
+
+
+# ============================================================ report (mục 2.4.5)
+SEASON = {12: "Đông", 1: "Đông", 2: "Đông", 3: "Xuân", 4: "Xuân", 5: "Xuân",
+          6: "Hạ", 7: "Hạ", 8: "Hạ", 9: "Thu", 10: "Thu", 11: "Thu"}
+
+
+def cmd_report(args):
+    cfg = load_config()
+    videos = read_jsonl(VIDEOS)
+    rev = youtube_ids(load_ids())
+    collected = load_json(COLLECTED, {})
+    n_comments = Counter(c["video_id"] for c in read_jsonl(CLEAN))
+    source = "đã làm sạch"
+    if not n_comments:
+        n_comments = Counter({v["video_id"]: collected.get(rev[v["video_id"]], {}).get("n", 0) for v in videos})
+        source = "thô (chưa chạy clean)"
+    dests = [d for d, x in cfg["destinations"].items() if not x.get("fallback")]
+    dests += sorted({v["destination"] for v in videos} - set(dests))
+    print(f"Số bình luận: {source}. Gold tính tối đa {GOLD_PER_VIDEO} bình luận mỗi video.")
+    for d in dests:
+        vs = [v for v in videos if v["destination"] == d]
+        gold = [v for v in vs if v["data_tier"] == "GOLD"]
+        pool = [v for v in vs if v["data_tier"] == "POOL"]
+        cap = {v["video_id"]: min(n_comments[v["video_id"]], GOLD_PER_VIDEO) for v in gold}
+        gold_n, pool_n = sum(cap.values()), sum(n_comments[v["video_id"]] for v in pool)
+        by_ch = Counter()
+        for v in gold:
+            by_ch[v["channel_id"]] += cap[v["video_id"]]
+        top_share = max(by_ch.values()) / gold_n if gold_n else 0
+        years = {v["published_year"] for v in gold}
+        seasons = {SEASON[v["published_month"]] for v in gold}
+        missing = sorted(VIDEO_TYPES - {v["video_type"] for v in gold})
+        print(f"\n== {d}: {len(gold)} GOLD / {len(pool)} POOL video; {len(by_ch)} kênh gold, kênh lớn nhất "
+              f"{top_share:.0%}; {len(years)} năm, {len(seasons)} mùa; bình luận gold {gold_n}, pool {pool_n}")
+        warn = []
+        if not 30 <= len(gold) <= 40:
+            warn.append(f"{len(gold)} video GOLD (cần khoảng 30–40)")
+        if len(by_ch) < 10:
+            warn.append(f"{len(by_ch)} kênh gold (cần ≥ 10)")
+        if top_share > 0.20:
+            warn.append(f"một kênh chiếm {top_share:.0%} bình luận gold (tối đa 20%)")
+        if len(years) < 3:
+            warn.append(f"video gold trải {len(years)} năm (cần ≥ 3)")
+        if len(seasons) < 4:
+            warn.append(f"thiếu mùa: {sorted(set(SEASON.values()) - seasons)}")
+        if missing:
+            warn.append(f"thiếu loại video gold: {missing}")
+        if gold_n < 2500:
+            warn.append(f"bình luận gold {gold_n} (cần khoảng 2.500)")
+        if pool_n < 10000:
+            warn.append(f"bình luận pool {pool_n} (cần ≥ 10.000)")
+        for v in vs:
+            st = collected.get(rev[v["video_id"]], {}).get("status")
+            if st and st != "ok":
+                warn.append(f"{v['video_id']} {st}: bỏ keep trong candidates.csv rồi chạy lại finalize")
+            elif not st:
+                warn.append(f"{v['video_id']} chưa thu thập bình luận")
+        for w in warn:
+            print("  ! " + w)
+
+
+# ============================================================ pilot (mục 14.1)
+def cmd_pilot(args):
+    comments = read_jsonl(CLEAN)
+    if not comments:
+        sys.exit(f"Chưa có {CLEAN}. Chạy clean trước.")
+    vinfo = {v["video_id"]: v for v in read_jsonl(VIDEOS)}
+    rnd = random.Random(args.seed)
+    rnd.shuffle(comments)
+    strata = defaultdict(lambda: defaultdict(list))  # điểm đến -> loại video -> bình luận
+    for c in comments:
+        v = vinfo[c["video_id"]]
+        strata[v["destination"]][v["video_type"]].append(c)
+    dests = sorted(strata)
+    per_video = Counter()
+    picked = []
+    for i, d in enumerate(dests):
+        quota = args.n // len(dests) + (i < args.n % len(dests))
+        buckets = [strata[d][t] for t in sorted(strata[d])]
+        got = 0
+        while got < quota and any(buckets):
+            for b in buckets:  # lần lượt từng loại video để trải đều
+                while b and per_video[b[-1]["video_id"]] >= args.max_per_video:
+                    b.pop()
+                if b and got < quota:
+                    c = b.pop()
+                    per_video[c["video_id"]] += 1
+                    picked.append(dict(c, annotation_round=0, selection_strategy="STRATIFIED"))
+                    got += 1
+        if got < quota:
+            print(f"  ! {d}: chỉ lấy được {got}/{quota} bình luận")
+    out = f"clean/pilot_{args.n}.jsonl"
+    write_jsonl(out, picked)
+    mix = Counter((vinfo[c["video_id"]]["destination"], vinfo[c["video_id"]]["video_type"]) for c in picked)
+    print(f"Đã ghi {len(picked)} bình luận vào {out}.")
+    for (d, t), n in sorted(mix.items()):
+        print(f"  {d:10s} {t:22s} {n}")
+
+
+# ============================================================ main
+def main():
+    ap = argparse.ArgumentParser(description="Thu thập dữ liệu ViTravel-ABSA (xem GUIDE_CRAWLING.md)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init")
+    s = sub.add_parser("search")
+    s.add_argument("--dest", nargs="+", required=True)
+    s.add_argument("--pages", type=int, default=2)
+    s.add_argument("--keywords", nargs="+", help="mặc định: 8 từ khóa trong config.json")
+    s.add_argument("--by-year", nargs=2, type=int, metavar=("TỪ_NĂM", "ĐẾN_NĂM"))
+    sub.add_parser("finalize")
+    c = sub.add_parser("collect")
+    c.add_argument("--max-per-video", type=int)
+    sub.add_parser("clean")
+    sub.add_parser("apply-review")
+    sub.add_parser("report")
+    p = sub.add_parser("pilot")
+    p.add_argument("--n", type=int, default=300)
+    p.add_argument("--max-per-video", type=int, default=10)
+    p.add_argument("--seed", type=int, default=42)
+    a = ap.parse_args()
+    {"init": cmd_init, "search": cmd_search, "finalize": cmd_finalize, "collect": cmd_collect, "clean": cmd_clean,
+     "apply-review": cmd_clean, "report": cmd_report, "pilot": cmd_pilot}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

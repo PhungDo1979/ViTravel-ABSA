@@ -1,0 +1,110 @@
+"""Kiểm thử offline (giả lập YouTube API): python test_vitravel_collect.py"""
+import argparse
+import csv
+import json
+import os
+import tempfile
+
+import vitravel_collect as vc
+
+
+def test_rules():
+    keep = ["Đẹp quá", "😍😍😍", "Hello mọi người!", "dep qua di", "Video quay bằng máy gì vậy?",
+            "kkkkkk", "Khách sạn này phục vụ quá tệ.", "Tour Phú Quốc bao nhiêu tiền vậy ạ"]
+    drop = {"Kiếm tiền online tại nhà, inbox ngay!": "spam_ads",
+            "Tour Phú Quốc bên mình giá tốt, liên hệ 0912 345 678 đặt tour!": "travel_ad_contact",
+            "So beautiful, I want to go there!": "other_language",
+            "https://example.com/abc": "link_only", "abcxyz123": "gibberish", "asdfghjkl": "gibberish",
+            "Nhớ ghé kênh mình nha mọi người": "spam_ads", "とても綺麗ですね": "other_language"}
+    for t in keep:
+        assert vc.removal_reason(t) is None, t
+    for t, r in drop.items():
+        assert vc.removal_reason(t) == r, (t, vc.removal_reason(t))
+    assert vc.mask_pii("gọi 0912.345.678 hoặc a.b@gmail.com") == "gọi [PHONE] hoặc [EMAIL]"
+    assert vc.parse_duration("PT1H2M3S") == 3723 and vc.parse_duration("PT45S") == 45
+
+
+def fake_call(self, endpoint, cost, **p):
+    used = self.used()
+    vc.save_json(vc.QUOTA, {"day": vc.quota_day(), "used": used + cost})
+    if endpoint == "search":
+        return {"items": [{"id": {"videoId": f"yt{i}"}} for i in range(3)]}
+    if endpoint == "videos":
+        return {"items": [{"id": v, "snippet": {"publishedAt": f"202{i}-0{i + 1}-15T00:00:00Z", "channelId": f"UC{i}",
+                                                "channelTitle": f"Kênh {i}", "title": f"Du lịch Hạ Long {i}",
+                                                "description": "mô tả"},
+                           "contentDetails": {"duration": "PT30S" if i == 2 else "PT10M"},
+                           "statistics": {"commentCount": "5"}} for i, v in enumerate(p["id"].split(","))]}
+    if endpoint == "commentThreads":
+        if p["videoId"] == "yt1":
+            raise vc.ApiError(403, "commentsDisabled")
+        c = lambda cid, t: {"id": cid, "snippet": {"textDisplay": t, "publishedAt": "2025-01-01T00:00:00Z"}}
+        spam = "Copy dán dài dài dài dài dài dài dài dài dài dài"
+        return {"items": [
+            {"snippet": {"totalReplyCount": 2, "topLevelComment": c("a1", "Biển đẹp quá, mình tên là Lan")},
+             "replies": {"comments": [c("a2", "Đúng rồi")]}},
+            {"snippet": {"totalReplyCount": 0, "topLevelComment": c("a3", "Liên hệ 0912345678 nha")}},
+            {"snippet": {"totalReplyCount": 0, "topLevelComment": c("a4", spam)}},
+            {"snippet": {"totalReplyCount": 0, "topLevelComment": c("a5", spam)}},
+            {"snippet": {"totalReplyCount": 0, "topLevelComment": c("a6", "Kiếm tiền online inbox ngay")}}]}
+    if endpoint == "comments":  # toàn bộ trả lời của a1
+        return {"items": [{"id": "a2", "snippet": {"textDisplay": "Đúng rồi"}},
+                          {"id": "a7", "snippet": {"textDisplay": "Đi mùa hè nhé"}}]}
+    raise AssertionError(endpoint)
+
+
+def test_flow():
+    os.chdir(tempfile.mkdtemp())
+    os.environ["YT_API_KEY"] = "x"
+    vc.Api.call = fake_call
+    ns = argparse.Namespace
+    vc.cmd_init(ns())
+    vc.cmd_search(ns(dest=["HALONG"], pages=2, keywords=["du lịch"], by_year=None))
+    vc.cmd_search(ns(dest=["HALONG"], pages=2, keywords=["du lịch"], by_year=None))  # không tạo dòng trùng
+    rows = vc.read_csv(vc.CANDIDATES)
+    assert [r["youtube_id"] for r in rows] == ["yt0", "yt1", "yt2"]
+    assert "ngắn" in rows[2]["note"]
+    assert vc.load_json(vc.QUOTA, {})["used"] == 100 + 1  # 1 trang search (hết nextPageToken), 1 lô videos.list
+
+    for r in rows[:2]:
+        r.update(keep="Y", video_type="vlog", data_tier="GOLD")
+    vc.write_csv(vc.CANDIDATES, vc.CAND_COLS, rows)
+    vc.cmd_finalize(ns())
+    videos = vc.read_jsonl(vc.VIDEOS)
+    assert [v["video_id"] for v in videos] == ["V001", "V002"]
+    assert list(videos[0]) == vc.VIDEO_FIELDS and videos[0]["channel_id"] == "CH001"
+
+    vc.cmd_collect(ns(max_per_video=None))
+    raw = vc.read_jsonl("raw/yt0.jsonl")
+    assert [c["id"] for c in raw] == ["a1", "a2", "a7", "a3", "a4", "a5", "a6"]
+    assert vc.load_json(vc.COLLECTED, {})["yt1"]["status"] == "comments_disabled"
+    assert vc.read_jsonl(vc.VIDEOS)[0]["collected_date"]
+
+    vc.cmd_clean(ns())
+    kept = {c["comment_id"]: c for c in vc.read_jsonl(vc.CLEAN)}
+    removed = {r["comment_id"]: r["reason"] for r in vc.read_csv(vc.REMOVED)}
+    assert removed == {"C000006": "repeat_in_video", "C000007": "spam_ads"}, removed
+    assert kept["C000004"]["comment_text"] == "Liên hệ [PHONE] nha"
+    assert kept["C000002"]["parent_comment_id"] == "C000001"
+    assert kept["C000001"]["video_title"] == "Du lịch Hạ Long 0"
+    review = vc.read_csv(vc.REVIEW)
+    assert [r["comment_id"] for r in review] == ["C000001"]
+    review[0]["masked_text"] = "Biển đẹp quá, mình tên là [PERSON]"
+    vc.write_csv(vc.REVIEW, vc.REVIEW_COLS, review)
+    vc.cmd_clean(ns())  # apply-review
+    assert vc.read_jsonl(vc.CLEAN)[0]["comment_text"].endswith("[PERSON]")
+    assert vc.read_csv(vc.REVIEW) == []
+    with open(vc.STATS, encoding="utf-8-sig") as f:
+        all_row = list(csv.DictReader(f))[-1]
+    assert all_row["raw"] == "7" and all_row["kept"] == "5"
+
+    vc.cmd_report(ns())
+    vc.cmd_pilot(ns(n=4, max_per_video=3, seed=1))
+    pilot = vc.read_jsonl("clean/pilot_4.jsonl")
+    assert len(pilot) == 3 and pilot[0]["selection_strategy"] == "STRATIFIED"
+    print("OK")
+
+
+if __name__ == "__main__":
+    test_rules()
+    test_flow()
