@@ -21,6 +21,17 @@ def _load(path):
     return cfg
 
 
+def _load_env(path):
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            name, separator, value = line.partition("=")
+            if separator and name.strip() in {"DATABASE_URL", "YOUTUBE_API_KEY"}:
+                value = value.strip()
+                if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+                    value = value[1:-1]
+                os.environ.setdefault(name.strip(), value)
+
+
 def main():
     p = argparse.ArgumentParser(prog="pipeline")
     p.add_argument("--config", default=ROOT / "configs/sampling.toml")
@@ -34,6 +45,7 @@ def main():
     sub.add_parser("stats")
     sub.add_parser("daily", help="one cron entry: refresh -> fetch-videos -> collect -> discover")
     a = p.parse_args()
+    _load_env(ROOT / ".env")
 
     conn = psycopg.connect(os.environ["DATABASE_URL"], autocommit=True)
     if a.cmd == "init-db":

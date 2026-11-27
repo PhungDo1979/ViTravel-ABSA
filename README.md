@@ -20,7 +20,6 @@ Repo này chỉ hiện thực phần thu thập dữ liệu (guideline Phần II
 
 ```bash
 cp .env.example .env            # điền POSTGRES_PASSWORD, DATABASE_URL, YOUTUBE_API_KEY
-set -a; . ./.env; set +a
 docker compose -f infra/docker-compose.yml --env-file .env up -d
 uv sync
 uv run python -m pipeline init-db
@@ -36,7 +35,7 @@ TEST_DATABASE_URL=postgresql://... uv run pytest   # DB test bị xóa sạch sc
 Cron (quota reset 0h giờ Pacific = 15h VN mùa đông / 14h mùa hè):
 
 ```cron
-30 15 * * * cd /path/to/ABSA_DuLich && set -a && . ./.env && set +a && uv run python -m pipeline daily >> data/daily.log 2>&1
+30 15 * * * cd /path/to/ABSA_DuLich && uv run python -m pipeline daily >> data/daily.log 2>&1
 ```
 
 ## Quy tắc vận hành
