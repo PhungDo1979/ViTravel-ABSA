@@ -1,6 +1,6 @@
 # ViTravel-ABSA — thu thập dữ liệu bình luận du lịch YouTube
 
-**Nguồn chuẩn:** `docs/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx` (hướng dẫn gán nhãn v1.3), `docs/Dan_y_paper1.docx`, `docs/[5]_Bai luan NCS_DoThiMinhPhung.pdf`.
+**Nguồn chuẩn:** `docs/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx` (hướng dẫn gán nhãn v1.3).
 
 **Cách chạy:** xem [GUIDE_CRAWLING.md](GUIDE_CRAWLING.md).
 
