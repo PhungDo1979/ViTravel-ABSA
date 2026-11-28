@@ -1,0 +1,57 @@
+{
+ "daily_quota": 10000,
+ "max_per_video": 3000,
+ "region_code": "VN",
+ "relevance_language": "vi",
+ "keywords": [
+  "du lịch",
+  "review",
+  "khám phá",
+  "trải nghiệm",
+  "ẩm thực",
+  "lịch trình",
+  "homestay",
+  "resort"
+ ],
+ "destinations": {
+  "HALONG": {
+   "region": "NORTH",
+   "name": "Hạ Long"
+  },
+  "SAPA": {
+   "region": "NORTH",
+   "name": "Sa Pa"
+  },
+  "NHATRANG": {
+   "region": "CENTRAL",
+   "name": "Nha Trang"
+  },
+  "DALAT": {
+   "region": "CENTRAL",
+   "name": "Đà Lạt"
+  },
+  "PHUQUOC": {
+   "region": "SOUTH",
+   "name": "Phú Quốc"
+  },
+  "CANTHO": {
+   "region": "SOUTH",
+   "name": "Cần Thơ"
+  },
+  "NINHBINH": {
+   "region": "NORTH",
+   "name": "Ninh Bình",
+   "fallback": true
+  },
+  "HUE": {
+   "region": "CENTRAL",
+   "name": "Huế",
+   "fallback": true
+  },
+  "HCMC": {
+   "region": "SOUTH",
+   "name": "Sài Gòn",
+   "fallback": true
+  }
+ }
+}
