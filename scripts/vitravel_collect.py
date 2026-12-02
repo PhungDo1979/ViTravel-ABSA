@@ -3,14 +3,17 @@
 vitravel_collect.py — Thu thập dữ liệu ViTravel-ABSA qua YouTube Data API v3
 (Phần II, Phần III và mục 10.7 của Annotation Guidelines v1.3). Xem GUIDE_CRAWLING.md.
 
-  python vitravel_collect.py init
-  python vitravel_collect.py search --dest HALONG CANTHO --pages 2 [--keywords ...] [--by-year 2019 2026]
-  python vitravel_collect.py finalize
-  python vitravel_collect.py collect [--max-per-video 3000]
-  python vitravel_collect.py clean
-  python vitravel_collect.py apply-review
-  python vitravel_collect.py report
-  python vitravel_collect.py pilot --n 300 [--seed 42]
+  python scripts/vitravel_collect.py init
+  python scripts/vitravel_collect.py search --dest HALONG CANTHO --pages 2 [--keywords ...] [--by-year 2019 2026]
+  python scripts/vitravel_collect.py finalize
+  python scripts/vitravel_collect.py collect [--max-per-video 3000]
+  python scripts/vitravel_collect.py clean
+  python scripts/vitravel_collect.py apply-review
+  python scripts/vitravel_collect.py report
+  python scripts/vitravel_collect.py recheck [--score]      # sàng lọc kép: người B xem lại ~20% video
+  python scripts/vitravel_collect.py qc [--score]
+  python scripts/vitravel_collect.py log                    # tạo/cập nhật meta/qc_log.md
+  python scripts/vitravel_collect.py pilot --n 300 [--seed 42]
 
 Chỉ dùng thư viện chuẩn (Python >= 3.8). Đặt cùng thư mục với validate_absa.py.
 API key: biến môi trường YT_API_KEY (hoặc dòng YT_API_KEY=... trong tệp .env của thư mục làm việc).
@@ -43,7 +46,7 @@ STATS = "meta/cleaning_stats.csv"
 CLEAN = "clean/comments_clean.jsonl"
 REMOVED = "clean/removed_for_qc.csv"
 REVIEW = "clean/review_pii.csv"
-REVIEW_COLS = ["comment_id", "video_id", "comment_text", "masked_text"]
+REVIEW_COLS = ["comment_id", "video_id", "destination", "comment_text", "masked_text", "done"]
 ID_MAP = "private/id_map.json"            # mã nội bộ <-> mã YouTube
 VIDEO_RAW = "private/video_info.json"     # thông tin video từ videos.list (kênh, tiêu đề, mô tả)
 CONTEXT = "private/video_context.jsonl"   # tiêu đề/mô tả video đã chốt
@@ -132,7 +135,7 @@ def write_csv(path, cols, rows):
 
 def load_config():
     if not os.path.exists(CONFIG):
-        sys.exit("Chưa có config.json. Chạy: python vitravel_collect.py init")
+        sys.exit("Chưa có config.json. Chạy: python scripts/vitravel_collect.py init")
     return load_json(CONFIG, None)
 
 
@@ -210,7 +213,7 @@ class Api:
                 pass
             if reason in ("quotaExceeded", "dailyLimitExceeded"):
                 raise QuotaOut(reason)
-            if not (status in (0, 429) or status >= 500 or reason in ("rateLimitExceeded", "backendError")):
+            if not (status in (0, 429) or status >= 500 or reason in ("rateLimitExceeded", "backendError", "processingFailure")):
                 raise ApiError(status, reason)
             time.sleep(2 ** attempt + random.random())
         raise ApiError(status, reason or "retries_exhausted")
@@ -564,8 +567,12 @@ def absorb_review(ids):
     rev = {v: k for k, v in ids["comments"].items()}
     for r in read_csv(REVIEW):
         m = nfc((r.get("masked_text") or "").strip())
-        if m and r["comment_id"] in rev:
+        if r["comment_id"] not in rev:
+            continue
+        if m:
             masks[rev[r["comment_id"]]] = m
+        elif (r.get("done") or "").strip():  # đã xem, không cần che thêm: "" = giữ bản che tự động
+            masks[rev[r["comment_id"]]] = ""
     save_json(MASKS, masks)
     return masks
 
@@ -623,7 +630,8 @@ def cmd_clean(args):
         if masked != text:
             stats[(v["destination"], "pii_masked")] += 1
         if c["id"] not in masks and PII_RE.search(masked):
-            review.append({"comment_id": cid, "video_id": v["video_id"], "comment_text": masked, "masked_text": ""})
+            review.append({"comment_id": cid, "video_id": v["video_id"], "destination": v["destination"],
+                           "comment_text": masked, "masked_text": "", "done": ""})
         ctx = context.get(v["video_id"], {})
         kept.append({"comment_id": cid, "video_id": v["video_id"],
                      "parent_comment_id": ids["comments"].get(c["parent_id"], "") if c["parent_id"] else "",
@@ -705,24 +713,35 @@ def cmd_report(args):
 
 # ============================================================ qc (GUIDE_CRAWLING.md, bước 4)
 QC = "clean/qc_sample.csv"
-QC_COLS = ["set", "destination", "comment_id", "reason", "text", "wrong"]
+QC_COLS = ["set", "destination", "comment_id", "reason", "text", "wrong", "aspect", "done"]
+QC_SCORE = "meta/qc_score.json"
 
 
 def cmd_qc(args):
     """Rút 100 bình luận bị loại + 100 được giữ mỗi điểm đến; --score chấm tỷ lệ quyết định sai (cột wrong = x)."""
     if args.score:
-        rows = read_csv(QC)
-        tot, bad = Counter(), Counter()
+        # chỉ tính dòng đã chấm (cột done); wrong trống nghĩa là đúng, nên dòng chưa chấm không được coi là đúng
+        rows = [r for r in read_csv(QC) if (r.get("done", "x") or "").strip()]
+        todo = Counter((r["destination"], r["set"]) for r in read_csv(QC) if not (r.get("done", "x") or "").strip())
+        tot, bad, asp = Counter(), Counter(), Counter()
         for r in rows:
             k = (r["destination"], r["set"])
             tot[k] += 1
             bad[k] += bool(r["wrong"].strip())
-        for k in sorted(tot):
-            rate = bad[k] / tot[k]
-            print(f"  {k[0]:10s} {k[1]:8s} {tot[k]:4d} mẫu, sai {bad[k]:3d} ({rate:.1%}){'  ! ≥ 5%' if rate >= 0.05 else ''}")
+            asp[k] += bool((r.get("aspect") or "").strip())
+        for k in sorted(set(tot) | set(todo)):
+            rate = bad[k] / tot[k] if tot[k] else 0
+            print(f"  {k[0]:10s} {k[1]:8s} {tot[k]:4d} mẫu, sai {bad[k]:3d} ({rate:.1%})"
+                  f"{'  ! ≥ 5%' if rate >= 0.05 else ''}{f'  ! {todo[k]} dòng chưa chấm' if todo[k] else ''}")
+        for d in sorted({d for d, s in tot if s == "kept"}):
+            print(f"  {d:10s} r (tỷ lệ bình luận có khía cạnh, tập kept) = {asp[(d, 'kept')] / tot[(d, 'kept')]:.0%}")
         wrong = Counter(r["reason"] for r in rows if r["set"] == "removed" and r["wrong"].strip())
         if wrong:
             print("Lý do loại bị sai nhiều nhất:", dict(wrong.most_common()))
+        save_json(QC_SCORE, {"date": date.today().isoformat(), "wrong_reasons": dict(wrong),
+                             "rows": [{"destination": d, "set": s, "n": tot[(d, s)], "wrong": bad[(d, s)],
+                                       "aspect": asp[(d, s)], "unchecked": todo[(d, s)]}
+                                      for d, s in sorted(set(tot) | set(todo))]})
         return
     if os.path.exists(QC) and not args.force:
         sys.exit(f"{QC} đã có (có thể đã đánh dấu). --force để rút mẫu mới, --score để chấm.")
@@ -741,15 +760,145 @@ def cmd_qc(args):
                  "text": c["comment_text"], "wrong": ""} for c in rnd.sample(kept[d], min(args.n, len(kept[d])))]
     write_csv(QC, QC_COLS, out)
     print(f"Đã rút {len(out)} dòng vào {QC}. Đánh x vào cột wrong cho ca quyết định sai, lưu UTF-8, "
-          f"rồi chạy: python vitravel_collect.py qc --score")
+          f"rồi chạy: python scripts/vitravel_collect.py qc --score")
+
+
+# ============================================================ recheck (sàng lọc kép, GUIDE_CRAWLING.md bước 2)
+RECHECK = "meta/recheck.csv"
+RECHECK_SCORE = "meta/recheck_score.json"
+RECHECK_COLS = ["youtube_id", "destination", "url", "title", "channel", "a_keep", "a_video_type", "a_data_tier",
+                "a_note", "b_keep", "b_video_type", "b_data_tier", "b_note"]
+
+
+def is_yes(s):
+    return (s or "").strip().upper() == "Y"
+
+
+def cmd_recheck(args):
+    """Rút ~20% video đã sàng lọc mỗi điểm đến + mọi video ghi phân vân cho người B xem lại; --score đếm bất đồng."""
+    if args.score:
+        rows = read_csv(RECHECK)
+        done = [r for r in rows if r["b_keep"].strip()]
+        if not done:
+            sys.exit(f"Người B chưa điền cột b_keep (Y hoặc N) dòng nào trong {RECHECK}.")
+        if len(done) < len(rows):
+            print(f"Lưu ý: {len(rows) - len(done)} dòng chưa điền b_keep, chưa được tính.")
+        res = {"date": date.today().isoformat(), "checked": len(done), "keep": 0, "video_type": 0, "data_tier": 0}
+        for r in done:
+            a, b = is_yes(r["a_keep"]), is_yes(r["b_keep"])
+            if a != b:
+                res["keep"] += 1
+            elif a:
+                res["video_type"] += r["a_video_type"].strip().upper() != r["b_video_type"].strip().upper()
+                res["data_tier"] += r["a_data_tier"].strip().upper() != r["b_data_tier"].strip().upper()
+        save_json(RECHECK_SCORE, res)
+        print(f"Đã so {res['checked']} video. Bất đồng: giữ/loại {res['keep']}, loại video {res['video_type']}, "
+              f"GOLD/POOL {res['data_tier']}. Thống nhất các ca bất đồng, sửa candidates (hoặc file sàng lọc), "
+              f"rồi chạy lại finalize.")
+        return
+    if os.path.exists(RECHECK) and not args.force:
+        sys.exit(f"{RECHECK} đã có (có thể B đã điền). --force để rút mẫu mới, --score để so kết quả.")
+    # chỉ video đã được xem (keep Y hoặc N); video bị bỏ sẵn (Shorts, không bình luận) không cần xem lại
+    seen = [r for r in read_csv(CANDIDATES) if r["keep"].strip().upper() in ("Y", "N")]
+    if not seen:
+        sys.exit(f"Chưa có video nào được sàng lọc trong {CANDIDATES}.")
+    rnd = random.Random(args.seed)
+    picked = []
+    for d in sorted({r["destination"] for r in seen}):
+        rows = [r for r in seen if r["destination"] == d]
+        unsure = [r for r in rows if "?" in r["note"] or r["note"].strip().upper().startswith("UNSURE")]
+        rest = [r for r in rows if r not in unsure]
+        picked += unsure + rnd.sample(rest, min(len(rest), round(len(rows) * args.share)))
+    write_csv(RECHECK, RECHECK_COLS, [{"youtube_id": r["youtube_id"], "destination": r["destination"], "url": r["url"],
+                                       "title": r["title"], "channel": r["channel"], "a_keep": r["keep"],
+                                       "a_video_type": r["video_type"], "a_data_tier": r["data_tier"],
+                                       "a_note": r["note"]} for r in picked])
+    print(f"Đã rút {len(picked)} video vào {RECHECK}. Người B ẩn các cột a_*, điền b_keep (Y/N), b_video_type, "
+          f"b_data_tier, lưu UTF-8, rồi chạy: python scripts/vitravel_collect.py recheck --score")
+
+
+# ============================================================ log (meta/qc_log.md)
+QC_LOG = "meta/qc_log.md"
+LOG_END = "<!-- AUTO-END: phần trên do lệnh log tạo; phần dưới tự điền, script không ghi đè -->"
+LOG_MANUAL = """
+## Ghi chú thủ công
+
+- Quy tắc làm sạch đã sửa và lý do:
+- Cảnh báo của report được chấp nhận và lý do:
+- Điểm đến dự phòng đã dùng (nếu có):
+- Ghi chú khác:
+"""
+
+
+def cmd_log(args):
+    """Tạo/cập nhật meta/qc_log.md từ các kết quả đã có; giữ nguyên phần ghi chú thủ công."""
+    import io
+    from contextlib import redirect_stdout
+    cands, videos = read_csv(CANDIDATES), read_jsonl(VIDEOS)
+    dates = sorted(v["collected_date"] for v in videos if v.get("collected_date"))
+    L = ["# Biên bản thu thập và làm sạch dữ liệu ViTravel-ABSA", "",
+         f"Cập nhật tự động lúc {datetime.now():%Y-%m-%d %H:%M} (`python scripts/vitravel_collect.py log`).", "",
+         "## 1. Thu thập", "",
+         f"- Ngày thu thập bình luận: {dates[0] + ' đến ' + dates[-1] if dates else 'chưa thu thập'}",
+         "- Nguồn: YouTube Data API v3", "",
+         "| Điểm đến | Ứng viên | Đã xem | Giữ | GOLD | POOL | Kênh GOLD |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for d in sorted({r["destination"] for r in cands} | {v["destination"] for v in videos}):
+        cd = [r for r in cands if r["destination"] == d]
+        vs = [v for v in videos if v["destination"] == d]
+        gold = [v for v in vs if v["data_tier"] == "GOLD"]
+        L.append(f"| {d} | {len(cd)} | {sum(r['keep'].strip().upper() in ('Y', 'N') for r in cd)} | {len(vs)} | "
+                 f"{len(gold)} | {len(vs) - len(gold)} | {len({v['channel_id'] for v in gold})} |")
+    L += ["", "## 2. Sàng lọc kép (người B xem lại)", ""]
+    r = load_json(RECHECK_SCORE, None)
+    L += [f"- Ngày so: {r['date']}; số video B xem lại: {r['checked']}",
+          f"- Bất đồng giữ/loại: {r['keep']} ({r['keep'] / r['checked']:.1%}); "
+          f"loại video: {r['video_type']}; GOLD/POOL: {r['data_tier']}"] if r else \
+        ["- Chưa có (chạy `recheck` rồi `recheck --score`)."]
+    L += ["", "## 3. Làm sạch", ""]
+    stats = read_csv(STATS)
+    if stats:
+        cols = list(stats[0])
+        L += ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+        L += ["| " + " | ".join(s[c] for c in cols) + " |" for s in stats]
+        L += ["", f"- Số bình luận che tay: {sum(1 for m in load_json(MASKS, {}).values() if m)}"]
+    else:
+        L.append("- Chưa chạy `clean`.")
+    L += ["", "## 4. Kiểm tra mẫu làm sạch", ""]
+    q = load_json(QC_SCORE, None)
+    if q:
+        L += [f"Ngày chấm: {q['date']}", "",
+              "| Điểm đến | Tập | Số mẫu | Sai | Tỷ lệ sai | r (có khía cạnh) | Chưa chấm |", "|---|---|---:|---:|---:|---:|---:|"]
+        L += [f"| {x['destination']} | {x['set']} | {x['n']} | {x['wrong']} | "
+              f"{x['wrong'] / x['n'] if x['n'] else 0:.1%} | "
+              f"{format(x['aspect'] / x['n'], '.0%') if x['set'] == 'kept' and x['n'] else '—'} | {x.get('unchecked', 0)} |"
+              for x in q["rows"]]
+    else:
+        L.append("- Chưa có (chạy `qc` rồi `qc --score`).")
+    L += ["", "## 5. Ràng buộc lấy mẫu (kết quả `report`)", ""]
+    if videos:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            cmd_report(args)
+        L += ["```", buf.getvalue().rstrip(), "```"]
+    else:
+        L.append("- Chưa chạy `finalize`.")
+    manual = LOG_MANUAL
+    if os.path.exists(QC_LOG):
+        old = open(QC_LOG, encoding="utf-8").read()
+        if LOG_END in old:
+            manual = old.split(LOG_END, 1)[1]
+    with open(QC_LOG, "w", encoding="utf-8") as f:
+        f.write("\n".join(L) + "\n\n" + LOG_END + manual)
+    print(f"Đã cập nhật {QC_LOG}. Mục 'Ghi chú thủ công' ở cuối tệp tự điền; script không ghi đè.")
 
 
 # ============================================================ pilot (mục 14.1)
 def cmd_pilot(args):
-    comments = read_jsonl(CLEAN)
-    if not comments:
-        sys.exit(f"Chưa có {CLEAN}. Chạy clean trước.")
     vinfo = {v["video_id"]: v for v in read_jsonl(VIDEOS)}
+    # gán nhãn thử lấy từ GOLD: cùng phân bố với tập kiểm tra
+    comments = [c for c in read_jsonl(CLEAN) if vinfo[c["video_id"]]["data_tier"] == "GOLD"]
+    if not comments:
+        sys.exit(f"Chưa có bình luận GOLD trong {CLEAN}. Chạy clean trước.")
     rnd = random.Random(args.seed)
     rnd.shuffle(comments)
     strata = defaultdict(lambda: defaultdict(list))  # điểm đến -> loại video -> bình luận
@@ -804,13 +953,20 @@ def main():
     q.add_argument("--score", action="store_true")
     q.add_argument("--force", action="store_true")
     q.add_argument("--seed", type=int, default=2026)
+    rc = sub.add_parser("recheck", help="rút ~20%% video đã sàng lọc cho người B xem lại; --score đếm bất đồng")
+    rc.add_argument("--share", type=float, default=0.2)
+    rc.add_argument("--score", action="store_true")
+    rc.add_argument("--force", action="store_true")
+    rc.add_argument("--seed", type=int, default=2026)
+    sub.add_parser("log", help="tạo/cập nhật meta/qc_log.md")
     p = sub.add_parser("pilot")
     p.add_argument("--n", type=int, default=300)
     p.add_argument("--max-per-video", type=int, default=10)
     p.add_argument("--seed", type=int, default=42)
     a = ap.parse_args()
     {"init": cmd_init, "search": cmd_search, "finalize": cmd_finalize, "collect": cmd_collect, "clean": cmd_clean,
-     "apply-review": cmd_clean, "report": cmd_report, "qc": cmd_qc, "pilot": cmd_pilot}[a.cmd](a)
+     "apply-review": cmd_clean, "report": cmd_report, "qc": cmd_qc, "recheck": cmd_recheck, "log": cmd_log,
+     "pilot": cmd_pilot}[a.cmd](a)
 
 
 if __name__ == "__main__":

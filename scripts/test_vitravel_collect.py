@@ -1,4 +1,4 @@
-"""Kiểm thử offline (giả lập YouTube API): python test_vitravel_collect.py"""
+"""Kiểm thử offline (giả lập YouTube API): python scripts/test_vitravel_collect.py"""
 import argparse
 import csv
 import json
@@ -97,6 +97,10 @@ def test_flow():
     vc.cmd_clean(ns())  # apply-review
     assert vc.read_jsonl(vc.CLEAN)[0]["comment_text"].endswith("[PERSON]")
     assert vc.read_csv(vc.REVIEW) == []
+    # dòng đã xem, không cần che (done = x, masked_text trống): không quay lại review, giữ bản che tự động
+    vc.write_csv(vc.REVIEW, vc.REVIEW_COLS, [{"comment_id": "C000004", "masked_text": "", "done": "x"}])
+    masks = vc.absorb_review(vc.load_ids())
+    assert masks["a3"] == "" and len(masks) == 2
     with open(vc.STATS, encoding="utf-8-sig") as f:
         all_row = list(csv.DictReader(f))[-1]
     assert all_row["raw"] == "7" and all_row["kept"] == "5" and all_row["pii_masked"] == "2"
@@ -105,11 +109,36 @@ def test_flow():
     vc.cmd_qc(ns(score=False, force=False, n=100, seed=1))
     qc = vc.read_csv(vc.QC)
     assert sorted(r["set"] for r in qc) == ["kept"] * 5 + ["removed"] * 2
+    for r in qc[:-1]:  # dòng cuối chưa chấm: không được tính là đúng
+        r["done"] = "x"
     qc[0]["wrong"] = "x"
+    qc[2]["aspect"] = "x"
     vc.write_csv(vc.QC, vc.QC_COLS, qc)
     vc.cmd_qc(ns(score=True))
+    score = {(x["destination"], x["set"]): x for x in vc.load_json(vc.QC_SCORE, {})["rows"]}
+    assert qc[0]["set"] == "removed" and qc[-1]["set"] == "kept" and qc[2]["set"] == "kept"
+    assert score[("HALONG", "kept")]["n"] == 4 and score[("HALONG", "kept")]["unchecked"] == 1
+    assert score[("HALONG", "kept")]["aspect"] == 1 and score[("HALONG", "removed")]["wrong"] == 1
+
+    vc.cmd_recheck(ns(score=False, force=False, share=1.0, seed=1))
+    rc = vc.read_csv(vc.RECHECK)
+    assert [r["youtube_id"] for r in rc] == ["yt0", "yt1"]  # yt2 chưa được xem: không rút
+    rc[0].update(b_keep="Y", b_video_type="VLOG", b_data_tier="POOL")
+    rc[1].update(b_keep="N")
+    vc.write_csv(vc.RECHECK, vc.RECHECK_COLS, rc)
+    vc.cmd_recheck(ns(score=True))
+    assert {k: vc.load_json(vc.RECHECK_SCORE, {})[k] for k in ("checked", "keep", "data_tier")} == \
+        {"checked": 2, "keep": 1, "data_tier": 1}
 
     vc.cmd_report(ns())
+    vc.cmd_log(ns())
+    with open(vc.QC_LOG, "a", encoding="utf-8") as f:
+        f.write("- ghi tay\n")
+    vc.cmd_log(ns())  # chạy lại: phần tự điền được giữ
+    log = open(vc.QC_LOG, encoding="utf-8").read()
+    assert "Bất đồng giữ/loại: 1 (50.0%)" in log and "| HALONG | removed | 2 | 1 | 50.0% | — | 0 |" in log
+    assert "Số bình luận che tay: 1" in log  # bản "đã xem, không che" không tính
+    assert log.count("- ghi tay") == 1 and log.count("## Ghi chú thủ công") == 1
     vc.cmd_pilot(ns(n=4, max_per_video=3, seed=1))
     pilot = vc.read_jsonl("clean/pilot_4.jsonl")
     assert len(pilot) == 3 and pilot[0]["selection_strategy"] == "STRATIFIED"

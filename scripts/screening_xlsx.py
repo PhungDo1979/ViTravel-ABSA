@@ -1,9 +1,9 @@
 """Xuất meta/candidates.csv ra một file Excel (mỗi điểm đến một trang) để 3 nhóm sàng lọc video, rồi gộp kết quả về.
 
-  python screening_xlsx.py export    # tạo screening/sang_loc_video.xlsx (bỏ Shorts, video không bình luận)
-  python screening_xlsx.py import    # ghi keep/destination/video_type/data_tier/note từ screening/*.xlsx về candidates.csv
+  python scripts/screening_xlsx.py export    # tạo screening/sang_loc_video.xlsx (bỏ Shorts, video không bình luận)
+  python scripts/screening_xlsx.py import    # ghi keep/destination/video_type/data_tier/note từ screening/*.xlsx về candidates.csv
 Nhiều bản sao (mỗi nhóm gửi một bản) gộp được: dòng có keep trống (chưa xem) không ghi đè.
-Sau import chạy: python vitravel_collect.py finalize. Cần openpyxl (chỉ chủ nhiệm chạy).
+Sau import chạy: python scripts/vitravel_collect.py finalize. Cần openpyxl (chỉ chủ nhiệm chạy).
 """
 import argparse
 import glob
@@ -195,7 +195,7 @@ def cmd_import(args):
         print("Bỏ qua mã không có trong candidates.csv:\n  " + "\n  ".join(unknown))
     vc.write_csv(vc.CANDIDATES, vc.CAND_COLS, rows)
     print(f"Đã cập nhật {changed} dòng trong {vc.CANDIDATES} từ {len(files)} file. "
-          f"Giữ: {sum(r['keep'] == 'Y' for r in rows)}. Tiếp theo: python vitravel_collect.py finalize")
+          f"Giữ: {sum(r['keep'] == 'Y' for r in rows)}. Tiếp theo: python scripts/vitravel_collect.py finalize")
 
 
 def main():

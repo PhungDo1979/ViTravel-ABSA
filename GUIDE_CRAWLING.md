@@ -4,7 +4,7 @@
 
 Việc đầu tiên của kế hoạch (27/11 – 10/12/2026): tìm và chốt video, thu thập bình luận, làm sạch, kiểm tra ràng buộc lấy mẫu và rút 300 bình luận gán nhãn thử, để đợt đào tạo người gán nhãn bắt đầu ngày 11/12.
 
-Script `vitravel_collect.py` theo Phần II, Phần III và mục 10.7 của hướng dẫn gán nhãn v1.3, chỉ dùng thư viện chuẩn của Python 3.8 trở lên.
+Script `scripts/vitravel_collect.py` theo Phần II, Phần III và mục 10.7 của hướng dẫn gán nhãn v1.3, chỉ dùng thư viện chuẩn của Python 3.8 trở lên.
 
 ## Sản phẩm cần có trước 10/12
 
@@ -30,10 +30,10 @@ Script `vitravel_collect.py` theo Phần II, Phần III và mục 10.7 của hư
 2. Đặt key vào biến môi trường, hoặc dòng `YT_API_KEY=...` trong tệp `.env` của thư mục làm việc (`.env` đã nằm trong `.gitignore`, không đưa lên GitHub):
    - macOS/Linux: `export YT_API_KEY=...`
    - Windows (cmd): `set YT_API_KEY=...`
-3. Đặt `vitravel_collect.py`, `validate_absa.py`, `absa_labelstudio.py` trong cùng một thư mục làm việc, rồi chạy:
+3. Mọi script nằm trong `scripts/` và phải ở cùng nhau (`scripts/vitravel_collect.py` dùng `scripts/validate_absa.py`). Chạy mọi lệnh **từ thư mục gốc của repo**: các thư mục dữ liệu `meta/`, `raw/`, `clean/`, `private/` và `config.json` được tạo ở thư mục đang đứng:
 
 ```
-python vitravel_collect.py init
+python scripts/vitravel_collect.py init
 ```
 
 Lệnh này tạo `config.json` (điểm đến, từ khóa, hạn mức) và các thư mục:
@@ -53,9 +53,9 @@ Mỗi điểm đến × 8 từ khóa × 2 trang ≈ 1.600 đơn vị; 6 điểm 
 
 ```
 # Lượt 1 (sau 15:00 ngày thứ nhất)
-python vitravel_collect.py search --dest HALONG CANTHO SAPA NHATRANG --pages 2
+python scripts/vitravel_collect.py search --dest HALONG CANTHO SAPA NHATRANG --pages 2
 # Lượt 2 (sau 15:00 ngày thứ hai)
-python vitravel_collect.py search --dest DALAT PHUQUOC --pages 2
+python scripts/vitravel_collect.py search --dest DALAT PHUQUOC --pages 2
 ```
 
 Hạn mức còn lại của lượt 2 dùng để tìm bổ sung cho điểm đến ít kênh:
@@ -63,8 +63,8 @@ Hạn mức còn lại của lượt 2 dùng để tìm bổ sung cho điểm đ
 - **Theo địa danh cụ thể**, ví dụ:
 
   ```
-  python vitravel_collect.py search --dest HALONG --keywords "vịnh Hạ Long" "Bãi Cháy" "Tuần Châu"
-  python vitravel_collect.py search --dest CANTHO --keywords "chợ nổi Cái Răng" "bến Ninh Kiều" "ăn gì Cần Thơ"
+  python scripts/vitravel_collect.py search --dest HALONG --keywords "vịnh Hạ Long" "Bãi Cháy" "Tuần Châu"
+  python scripts/vitravel_collect.py search --dest CANTHO --keywords "chợ nổi Cái Răng" "bến Ninh Kiều" "ăn gì Cần Thơ"
   ```
 
   Từ khóa địa danh dễ kéo về toàn video tham quan; cân lại bằng từ khóa ẩm thực, lưu trú.
@@ -72,7 +72,7 @@ Hạn mức còn lại của lượt 2 dùng để tìm bổ sung cho điểm đ
 - **Theo từng năm**, khi video dồn vào 1–2 năm gần đây. Tốn thêm 100 đơn vị mỗi năm cho mỗi từ khóa, nên chỉ dùng 1–2 từ khóa:
 
   ```
-  python vitravel_collect.py search --dest HALONG --keywords "du lịch" --by-year 2019 2026
+  python scripts/vitravel_collect.py search --dest HALONG --keywords "du lịch" --by-year 2019 2026
   ```
 
 Kết quả nằm trong `meta/candidates.csv`. Chạy `search` nhiều lần không tạo dòng trùng.
@@ -84,13 +84,13 @@ Kết quả nằm trong `meta/candidates.csv`. Chạy `search` nhiều lần kh�
 **Cách làm của nhóm (chia 3 nhóm theo miền, cần `pip install openpyxl`):**
 
 ```
-python screening_xlsx.py export     # tạo screening/sang_loc_video.xlsx, đã bỏ Shorts và video không có bình luận
+python scripts/screening_xlsx.py export     # tạo screening/sang_loc_video.xlsx, đã bỏ Shorts và video không có bình luận
 ```
 
 File có trang Hướng dẫn, trang Tiến độ (tự kiểm tiêu chí GOLD cho cả 6 điểm đến) và một trang cho mỗi điểm đến, kèm danh sách thả xuống. Mỗi nhóm chỉ điền 2 trang của mình, **không sửa cột `url`, `youtube_id`, `destination`** (trừ khi video thực ra thuộc điểm đến khác). Khi nhận lại các bản sao, chép hết vào `screening/` rồi chạy:
 
 ```
-python screening_xlsx.py import     # ghi keep/destination/video_type/data_tier/note về meta/candidates.csv
+python scripts/screening_xlsx.py import     # ghi keep/destination/video_type/data_tier/note về meta/candidates.csv
 ```
 
 Dòng chưa xem không ghi đè bản khác. Nếu sửa trực tiếp `candidates.csv` thay vì dùng file xlsx, mở đúng cách như dưới đây.
@@ -132,25 +132,47 @@ Không đổi tên hay thứ tự cột.
 
 ### Hai người cùng làm
 
-Người A sàng lọc toàn bộ; người B xem lại khoảng 20% (chọn ngẫu nhiên) và mọi video A ghi phân vân. Ghi số ca bất đồng để đưa vào `qc_log.md`.
+Người A là nhóm đã sàng lọc điểm đến đó. Người B xem lại khoảng 20% video mà A đã xem, cùng mọi video A ghi phân vân (`?` hoặc mã `UNSURE` trong `note`). Số ca bất đồng được đưa vào `qc_log.md`.
+
+1. Rút mẫu cho người B:
+
+   ```
+   python scripts/vitravel_collect.py recheck
+   ```
+
+   Script chỉ rút từ video đã được xem (`keep` = Y hoặc N), ghi vào `meta/recheck.csv` theo từng điểm đến. Cột `a_*` là quyết định của A; cột `b_*` để trống.
+2. **Người B là người của nhóm khác:** nhóm Bắc xem lại phần của nhóm Trung, Trung xem lại phần của Nam, Nam xem lại phần của Bắc. Mở `meta/recheck.csv` (như cách ở trên), **ẩn các cột `a_*`** để không bị ảnh hưởng, rồi điền:
+   - `b_keep`: `Y` hoặc `N`. Bắt buộc, kể cả khi loại.
+   - `b_video_type`, `b_data_tier`: chỉ điền khi `b_keep` = `Y`.
+   - `b_note`: lý do, nếu cần.
+3. Lưu UTF-8, rồi đếm bất đồng:
+
+   ```
+   python scripts/vitravel_collect.py recheck --score
+   ```
+
+   Lệnh in số ca bất đồng về giữ/loại, loại video và GOLD/POOL, rồi lưu vào `meta/recheck_score.json` cho lệnh `log`.
+4. A và B cùng xem các dòng bất đồng và thống nhất. Sửa lại file sàng lọc rồi chạy `scripts/screening_xlsx.py import`, hoặc sửa thẳng `candidates.csv`. Sau đó chạy lại `finalize`. Tệp `recheck.csv` chỉ dùng để đếm, không dùng khi chốt.
+
+Không chạy lại `recheck` sau khi B đã điền: script sẽ từ chối. Chỉ dùng `--force` khi muốn rút mẫu mới.
 
 ### Chốt
 
 ```
-python vitravel_collect.py finalize
+python scripts/vitravel_collect.py finalize
 ```
 
-`finalize` cần `private/video_info.json` do lệnh `search` tạo ra, nên phải chạy trên **cùng máy đã chạy `search`** (máy của chủ nhiệm).
+`finalize` dùng thông tin video trong `private/video_info.json` do lệnh `search` tạo ra. Nếu chạy trên máy khác hoặc thư mục `private/` trống, script tự lấy lại thông tin cho các video `keep` = Y qua API, tốn 1 đơn vị cho mỗi 50 video. Vì vậy cần có API key.
 
 Script kiểm tra các cột, báo dòng điền sai, gán mã `V001…` cho video và `CH001…` cho kênh, ghi `meta/videos.jsonl` đúng 11 trường của mục 3.4. Có thể sửa `candidates.csv` và chạy lại `finalize` nhiều lần; mã đã cấp được giữ nguyên.
 
-**Mốc 03/12:** nếu Hạ Long hoặc Cần Thơ vẫn dưới 10 kênh GOLD, dùng điểm dự phòng cùng miền (`NINHBINH` cho miền Bắc, `HCMC` cho miền Nam; miền Trung là `HUE`) và báo để cập nhật hướng dẫn gán nhãn và `validate_absa.py`.
+**Mốc 03/12:** nếu Hạ Long hoặc Cần Thơ vẫn dưới 10 kênh GOLD, dùng điểm dự phòng cùng miền (`NINHBINH` cho miền Bắc, `HCMC` cho miền Nam; miền Trung là `HUE`) và báo để cập nhật hướng dẫn gán nhãn và `scripts/validate_absa.py`.
 
 ## 3. Thu thập bình luận (03 – 06/12)
 
 ```
-python vitravel_collect.py collect --tier GOLD    # thu GOLD trước (khoảng 850–3.400 đơn vị), chạy clean + report để đo sớm
-python vitravel_collect.py collect                # sau đó thu phần còn lại (POOL)
+python scripts/vitravel_collect.py collect --tier GOLD    # thu GOLD trước (khoảng 850–3.400 đơn vị), chạy clean + report để đo sớm
+python scripts/vitravel_collect.py collect                # sau đó thu phần còn lại (POOL)
 ```
 
 - Lấy bình luận cấp cao nhất và toàn bộ bình luận trả lời; mặc định tối đa 3.000 bình luận mỗi video (`--max-per-video` để đổi). Mỗi trang 100 bình luận tốn 1 đơn vị, thêm 1 đơn vị cho mỗi bình luận có hơn 5 trả lời. Với danh sách đã chốt (203 GOLD, 1.286 POOL, khoảng 200.000 bình luận theo `comment_count`) ước tính 3.000–11.600 đơn vị, tức 1–2 ngày hạn mức.
@@ -164,7 +186,7 @@ python vitravel_collect.py collect                # sau đó thu phần còn l�
 ### Làm sạch
 
 ```
-python vitravel_collect.py clean
+python scripts/vitravel_collect.py clean
 ```
 
 | Quyết định | Trường hợp |
@@ -186,10 +208,14 @@ Tệp đầu ra:
 ### Kiểm tra mẫu
 
 ```
-python vitravel_collect.py qc
+python scripts/vitravel_collect.py qc
 ```
 
-Lệnh rút ngẫu nhiên 100 bình luận bị loại và 100 bình luận được giữ mỗi điểm đến vào `clean/qc_sample.csv`. Mở file (như ở bước 2), đánh `x` vào cột `wrong` cho các ca quyết định sai:
+Lệnh rút ngẫu nhiên 100 bình luận bị loại và 100 bình luận được giữ mỗi điểm đến vào `clean/qc_sample.csv`. Nhóm thường làm trên Google Sheet chung (`KE_HOACH_DEN_10-12.md`, quy trình S1–S2). Với mỗi dòng:
+
+- Đánh `x` vào cột **`done`** cho **mọi** dòng đã đọc. Dòng thiếu `done` không được tính và bị `qc --score` báo "chưa chấm".
+- Với dòng `kept`, đánh `x` vào cột **`aspect`** nếu bình luận nhắc ít nhất một khía cạnh của điểm đến. `qc --score` dùng cột này để in tỷ lệ r.
+- Đánh `x` vào cột **`wrong`** cho các ca quyết định sai:
 
 - bình luận thật về du lịch bị loại, hoặc
 - quảng cáo, rác vẫn được giữ.
@@ -197,23 +223,23 @@ Lệnh rút ngẫu nhiên 100 bình luận bị loại và 100 bình luận đư
 Lưu UTF-8, rồi tính tỷ lệ sai:
 
 ```
-python vitravel_collect.py qc --score
+python scripts/vitravel_collect.py qc --score
 ```
 
 Nếu một dòng có dấu `!` (tỷ lệ sai ≥ 5%), xem lý do loại bị sai nhiều nhất ở cuối kết quả, sửa quy tắc tương ứng trong script (`ADS_RE`, `CONTACT_RE`, `SELL_RE` hoặc danh sách từ), chạy lại `clean`, rồi `qc --force` để rút mẫu mới và kiểm tra lại. Mã bình luận và bản che tay được giữ nguyên khi chạy lại `clean`.
 
 ### Che thông tin cá nhân
 
-Trong `clean/review_pii.csv`, điền bản đã che vào cột `masked_text`:
+Trong `clean/review_pii.csv`, đánh `x` vào cột **`done`** cho **mọi** dòng đã xem, rồi điền bản đã che vào cột `masked_text` nếu cần. Dòng có `done` mà `masked_text` để trống nghĩa là "đã xem, không cần che". Dòng này không quay lại `review_pii.csv` ở lần chạy sau. Đã duyệt hết khi `apply-review` báo **0 bình luận cần xem tay**.
 
 - Che tên người thường bằng `[PERSON]`, địa chỉ nhà riêng bằng `[ADDRESS]`.
 - **Giữ nguyên** tên quán, khách sạn, địa danh, thương hiệu: đó là khía cạnh cần gán nhãn.
-- Dòng không cần che: để trống `masked_text`.
+- Dòng không cần che: để trống `masked_text` nhưng vẫn đánh `x` vào `done`.
 
 Lưu file, rồi chạy:
 
 ```
-python vitravel_collect.py apply-review
+python scripts/vitravel_collect.py apply-review
 ```
 
 Các bản che tay được lưu vào `private/manual_masks.json` và tự áp dụng lại mỗi lần chạy `clean` (`apply-review` chính là chạy lại `clean`).
@@ -223,7 +249,7 @@ Các bản che tay được lưu vào `private/manual_masks.json` và tự áp d
 ### Kiểm tra ràng buộc lấy mẫu
 
 ```
-python vitravel_collect.py report
+python scripts/vitravel_collect.py report
 ```
 
 Lệnh in số video GOLD/POOL, số kênh, tỷ lệ kênh lớn nhất, số năm, số mùa, số bình luận và các loại video còn thiếu của từng điểm đến. Mỗi dòng `!` là một việc cần xử lý:
@@ -243,23 +269,32 @@ Sau mỗi thay đổi, chạy lại theo thứ tự: `finalize` → `collect` �
 
 `meta/cleaning_stats.csv` có số bình luận gốc, giữ lại, số bị loại theo từng lý do (trùng, đường dẫn, quảng cáo, spam lặp, ngôn ngữ khác, vô nghĩa, rỗng) và số đã che, theo từng điểm đến. Đây là số liệu cho bảng thống kê ở mục 3 của bài 1.
 
-Ghi thêm `meta/qc_log.md`, bài báo cần các thông tin này để mô tả quy trình:
+Biên bản `meta/qc_log.md` do script tạo. Bài báo cần các thông tin trong đó để mô tả quy trình:
+
+```
+python scripts/vitravel_collect.py log
+```
+
+Lệnh tổng hợp từ các kết quả đã có:
 
 - khoảng ngày thu thập;
-- số video ứng viên, số video được giữ (GOLD/POOL) mỗi điểm đến;
-- số ca bất đồng giữa hai người sàng lọc;
-- tỷ lệ quyết định sai trong kiểm tra mẫu (kết quả `qc --score`);
-- các quy tắc làm sạch đã sửa và lý do;
-- số bình luận đã che tay;
-- các cảnh báo `report` còn lại và lý do chấp nhận.
+- số video ứng viên, đã xem, được giữ, GOLD, POOL và số kênh GOLD mỗi điểm đến;
+- số ca bất đồng giữa hai người sàng lọc (từ `recheck --score`);
+- bảng thống kê làm sạch và số bình luận che tay;
+- tỷ lệ quyết định sai trong kiểm tra mẫu (từ `qc --score`);
+- kết quả `report`.
+
+Phần nào chưa có dữ liệu sẽ ghi "Chưa có". Có thể chạy `log` bất cứ lúc nào; mỗi lần chạy, phần tự động được cập nhật.
+
+Cuối tệp có mục **Ghi chú thủ công** để tự điền những gì script không biết: quy tắc làm sạch đã sửa và lý do, các cảnh báo `report` được chấp nhận và lý do, điểm đến dự phòng (nếu có). Chạy lại `log` không ghi đè mục này.
 
 ### Rút mẫu gán nhãn thử
 
-Rút 300 bình luận, phân tầng theo điểm đến và loại video, tối đa 10 bình luận mỗi video (`--seed` mặc định 42):
+Rút 300 bình luận **từ video GOLD** (cùng phân bố với tập kiểm tra), phân tầng theo điểm đến và loại video, tối đa 10 bình luận mỗi video (`--seed` mặc định 42):
 
 ```
-python vitravel_collect.py pilot --n 300
-python absa_labelstudio.py tasks --comments clean/pilot_300.jsonl --videos meta/videos.jsonl --out tasks_pilot.json
+python scripts/vitravel_collect.py pilot --n 300
+python scripts/absa_labelstudio.py tasks --comments clean/pilot_300.jsonl --videos meta/videos.jsonl --out tasks_pilot.json
 ```
 
 Import `tasks_pilot.json` vào Label Studio cho đợt đào tạo bắt đầu 11/12.
@@ -269,7 +304,8 @@ Import `tasks_pilot.json` vào Label Studio cho đợt đào tạo bắt đầu 
 - [ ] `report` không còn dòng `!`, hoặc các dòng còn lại đã ghi lý do trong `qc_log.md`
 - [ ] `qc --score`: tỷ lệ sai < 5% cho mọi điểm đến
 - [ ] `review_pii.csv` đã duyệt hết và đã chạy `apply-review`
-- [ ] Có `meta/cleaning_stats.csv` và `meta/qc_log.md`
+- [ ] `recheck --score` đã chạy; các ca bất đồng đã thống nhất
+- [ ] Có `meta/cleaning_stats.csv`; đã chạy `log` lần cuối và điền mục Ghi chú thủ công trong `meta/qc_log.md`
 - [ ] `tasks_pilot.json` đã import vào Label Studio
 - [ ] `raw/` và `private/` chỉ chủ nhiệm giữ, không chia sẻ
 - [ ] Cập nhật trạng thái việc này trong bảng kế hoạch thành "Hoàn thành"
