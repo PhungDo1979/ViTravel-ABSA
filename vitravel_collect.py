@@ -332,6 +332,11 @@ def cmd_finalize(args):
     cfg = load_config()
     rows = read_csv(CANDIDATES)
     info = load_json(VIDEO_RAW, {})
+    missing = [r["youtube_id"] for r in rows if r.get("keep", "").strip().upper() == "Y" and r["youtube_id"] not in info]
+    if missing:  # mất private/ hoặc video thêm tay: lấy lại qua videos.list (1 đơn vị/50 video)
+        print(f"Lấy thông tin {len(missing)} video chưa có trong {VIDEO_RAW}...")
+        info.update(fetch_video_info(Api(cfg), missing))
+        save_json(VIDEO_RAW, info)
     errors = []
     kept = []
     for n, r in enumerate(rows, 2):  # dòng 1 là tiêu đề
@@ -347,7 +352,7 @@ def cmd_finalize(args):
         if r["data_tier"] not in DATA_TIERS:
             errors.append(f"dòng {n}: data_tier '{r['data_tier']}' phải là GOLD hoặc POOL")
         if r["youtube_id"] not in info:
-            errors.append(f"dòng {n}: {r['youtube_id']} không có thông tin video (chỉ giữ video do lệnh search tìm ra)")
+            errors.append(f"dòng {n}: {r['youtube_id']} đã bị xóa hoặc chuyển riêng tư: đổi keep thành N")
         kept.append(r)
     if errors:
         print("\n".join(errors))
@@ -435,7 +440,7 @@ def cmd_collect(args):
     try:
         for v in videos:
             yt = rev[v["video_id"]]
-            if yt in collected:
+            if yt in collected or (args.tier and v["data_tier"] != args.tier):
                 continue
             try:
                 comments = collect_video(api, yt, cap)
@@ -481,6 +486,8 @@ SELL_RE = re.compile(
     r"chuyên (?:cung cấp|tour|cho thuê)|cho thuê|cho thue|giá (?:tốt|rẻ nhất|ưu đãi|sốc)|khuyến mãi|ưu đãi|"
     r"combo|đặt tour|book tour", re.I)
 CONTACT_RE = re.compile(r"liên hệ|lien he|\blh\b|inbox|\bib\b|zalo|hotline|sđt|\bsdt\b|nhắn tin|fanpage|website", re.I)
+# ponytail: chỉ bắt @handle không dấu cách; tên hiển thị kiểu cũ "@Nguyễn Văn A" chỉ che được từ đầu
+MENTION_RE = re.compile(r"(?<![\w.])@[\w.\-]+")
 PII_RE = re.compile(
     r"tên (?:mình|em|tôi|tui|tao|anh|chị) là|(?:mình|em|tôi|tui) tên (?:là )?|số nhà|địa chỉ|"
     r"\b(?:hẻm|ngõ|ngách|kiệt|tổ|ấp|thôn) \d|\bsố \d+\w? (?:đường|phố)|\b(?:phường|quận|p\.|q\.) ?\d", re.I)
@@ -502,8 +509,8 @@ def norm(text):
 
 
 def mask_pii(text):
-    """Che số điện thoại, email. Script tải lại khi phát hành phải dùng đúng hàm này."""
-    return PHONE_RE.sub("[PHONE]", EMAIL_RE.sub("[EMAIL]", text))
+    """Che số điện thoại, email, @tên người dùng. Script tải lại khi phát hành phải dùng đúng hàm này."""
+    return MENTION_RE.sub("[USER]", PHONE_RE.sub("[PHONE]", EMAIL_RE.sub("[EMAIL]", text)))
 
 
 def other_language(text):
@@ -531,6 +538,8 @@ def gibberish(text):
 
 def removal_reason(text):
     """Lý do loại theo nội dung một bình luận (chưa tính lặp lại); None nếu giữ."""
+    if not text.strip():
+        return "empty"
     if URL_RE.search(text) and not re.search(r"\w", URL_RE.sub("", text)):
         return "link_only"
     if ADS_RE.search(text):
@@ -546,7 +555,7 @@ def removal_reason(text):
 
 
 REASONS = ["duplicate", "repeat_in_video", "repeat_across_videos", "link_only", "spam_ads", "travel_ad_contact",
-           "other_language", "gibberish"]
+           "other_language", "gibberish", "empty"]
 
 
 def absorb_review(ids):
@@ -611,6 +620,8 @@ def cmd_clean(args):
             continue
         stats[(v["destination"], "kept")] += 1
         masked = masks.get(c["id"]) or mask_pii(text)
+        if masked != text:
+            stats[(v["destination"], "pii_masked")] += 1
         if c["id"] not in masks and PII_RE.search(masked):
             review.append({"comment_id": cid, "video_id": v["video_id"], "comment_text": masked, "masked_text": ""})
         ctx = context.get(v["video_id"], {})
@@ -623,7 +634,7 @@ def cmd_clean(args):
     write_csv(REMOVED, ["comment_id", "video_id", "destination", "reason", "comment_text"], removed)
     write_csv(REVIEW, REVIEW_COLS, review)
     dests = sorted({d for d, _ in stats})
-    cols = ["destination", "raw", "kept"] + REASONS
+    cols = ["destination", "raw", "kept"] + REASONS + ["pii_masked"]
     rows = [dict(destination=d, **{k: stats[(d, k)] for k in cols[1:]}) for d in dests]
     rows.append(dict(destination="ALL", **{k: sum(stats[(d, k)] for d in dests) for k in cols[1:]}))
     write_csv(STATS, cols, rows)
@@ -679,7 +690,7 @@ def cmd_report(args):
         if missing:
             warn.append(f"thiếu loại video gold: {missing}")
         if gold_n < 2500:
-            warn.append(f"bình luận gold {gold_n} (cần khoảng 2.500)")
+            warn.append(f"bình luận gold {gold_n} (cần khoảng 2.500, tối thiểu 1.200)")
         if pool_n < 10000:
             warn.append(f"bình luận pool {pool_n} (cần ≥ 10.000)")
         for v in vs:
@@ -690,6 +701,47 @@ def cmd_report(args):
                 warn.append(f"{v['video_id']} chưa thu thập bình luận")
         for w in warn:
             print("  ! " + w)
+
+
+# ============================================================ qc (GUIDE_CRAWLING.md, bước 4)
+QC = "clean/qc_sample.csv"
+QC_COLS = ["set", "destination", "comment_id", "reason", "text", "wrong"]
+
+
+def cmd_qc(args):
+    """Rút 100 bình luận bị loại + 100 được giữ mỗi điểm đến; --score chấm tỷ lệ quyết định sai (cột wrong = x)."""
+    if args.score:
+        rows = read_csv(QC)
+        tot, bad = Counter(), Counter()
+        for r in rows:
+            k = (r["destination"], r["set"])
+            tot[k] += 1
+            bad[k] += bool(r["wrong"].strip())
+        for k in sorted(tot):
+            rate = bad[k] / tot[k]
+            print(f"  {k[0]:10s} {k[1]:8s} {tot[k]:4d} mẫu, sai {bad[k]:3d} ({rate:.1%}){'  ! ≥ 5%' if rate >= 0.05 else ''}")
+        wrong = Counter(r["reason"] for r in rows if r["set"] == "removed" and r["wrong"].strip())
+        if wrong:
+            print("Lý do loại bị sai nhiều nhất:", dict(wrong.most_common()))
+        return
+    if os.path.exists(QC) and not args.force:
+        sys.exit(f"{QC} đã có (có thể đã đánh dấu). --force để rút mẫu mới, --score để chấm.")
+    rnd = random.Random(args.seed)
+    vdest = {v["video_id"]: v["destination"] for v in read_jsonl(VIDEOS)}
+    removed, kept = defaultdict(list), defaultdict(list)
+    for r in read_csv(REMOVED):
+        removed[r["destination"]].append(r)
+    for c in read_jsonl(CLEAN):
+        kept[vdest[c["video_id"]]].append(c)
+    out = []
+    for d in sorted(set(removed) | set(kept)):
+        out += [{"set": "removed", "destination": d, "comment_id": r["comment_id"], "reason": r["reason"],
+                 "text": r["comment_text"], "wrong": ""} for r in rnd.sample(removed[d], min(args.n, len(removed[d])))]
+        out += [{"set": "kept", "destination": d, "comment_id": c["comment_id"], "reason": "",
+                 "text": c["comment_text"], "wrong": ""} for c in rnd.sample(kept[d], min(args.n, len(kept[d])))]
+    write_csv(QC, QC_COLS, out)
+    print(f"Đã rút {len(out)} dòng vào {QC}. Đánh x vào cột wrong cho ca quyết định sai, lưu UTF-8, "
+          f"rồi chạy: python vitravel_collect.py qc --score")
 
 
 # ============================================================ pilot (mục 14.1)
@@ -743,16 +795,22 @@ def main():
     sub.add_parser("finalize")
     c = sub.add_parser("collect")
     c.add_argument("--max-per-video", type=int)
+    c.add_argument("--tier", choices=["GOLD", "POOL"], help="chỉ thu video GOLD hoặc POOL (thu GOLD trước để đo sớm)")
     sub.add_parser("clean")
     sub.add_parser("apply-review")
     sub.add_parser("report")
+    q = sub.add_parser("qc")
+    q.add_argument("--n", type=int, default=100, help="số mẫu mỗi tập (bị loại / được giữ) mỗi điểm đến")
+    q.add_argument("--score", action="store_true")
+    q.add_argument("--force", action="store_true")
+    q.add_argument("--seed", type=int, default=2026)
     p = sub.add_parser("pilot")
     p.add_argument("--n", type=int, default=300)
     p.add_argument("--max-per-video", type=int, default=10)
     p.add_argument("--seed", type=int, default=42)
     a = ap.parse_args()
     {"init": cmd_init, "search": cmd_search, "finalize": cmd_finalize, "collect": cmd_collect, "clean": cmd_clean,
-     "apply-review": cmd_clean, "report": cmd_report, "pilot": cmd_pilot}[a.cmd](a)
+     "apply-review": cmd_clean, "report": cmd_report, "qc": cmd_qc, "pilot": cmd_pilot}[a.cmd](a)
 
 
 if __name__ == "__main__":

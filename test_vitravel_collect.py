@@ -21,6 +21,7 @@ def test_rules():
     for t, r in drop.items():
         assert vc.removal_reason(t) == r, (t, vc.removal_reason(t))
     assert vc.mask_pii("gọi 0912.345.678 hoặc a.b@gmail.com") == "gọi [PHONE] hoặc [EMAIL]"
+    assert vc.mask_pii("@lan-nguyen99 đúng rồi") == "[USER] đúng rồi"
     assert vc.parse_duration("PT1H2M3S") == 3723 and vc.parse_duration("PT45S") == 45
 
 
@@ -74,7 +75,9 @@ def test_flow():
     assert [v["video_id"] for v in videos] == ["V001", "V002"]
     assert list(videos[0]) == vc.VIDEO_FIELDS and videos[0]["channel_id"] == "CH001"
 
-    vc.cmd_collect(ns(max_per_video=None))
+    vc.cmd_collect(ns(max_per_video=None, tier="POOL"))  # không có video POOL: không thu gì
+    assert not vc.load_json(vc.COLLECTED, {})
+    vc.cmd_collect(ns(max_per_video=None, tier=None))
     raw = vc.read_jsonl("raw/yt0.jsonl")
     assert [c["id"] for c in raw] == ["a1", "a2", "a7", "a3", "a4", "a5", "a6"]
     assert vc.load_json(vc.COLLECTED, {})["yt1"]["status"] == "comments_disabled"
@@ -96,7 +99,15 @@ def test_flow():
     assert vc.read_csv(vc.REVIEW) == []
     with open(vc.STATS, encoding="utf-8-sig") as f:
         all_row = list(csv.DictReader(f))[-1]
-    assert all_row["raw"] == "7" and all_row["kept"] == "5"
+    assert all_row["raw"] == "7" and all_row["kept"] == "5" and all_row["pii_masked"] == "2"
+    assert vc.removal_reason("   ") == "empty"
+
+    vc.cmd_qc(ns(score=False, force=False, n=100, seed=1))
+    qc = vc.read_csv(vc.QC)
+    assert sorted(r["set"] for r in qc) == ["kept"] * 5 + ["removed"] * 2
+    qc[0]["wrong"] = "x"
+    vc.write_csv(vc.QC, vc.QC_COLS, qc)
+    vc.cmd_qc(ns(score=True))
 
     vc.cmd_report(ns())
     vc.cmd_pilot(ns(n=4, max_per_video=3, seed=1))

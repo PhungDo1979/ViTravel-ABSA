@@ -8,3 +8,7 @@ raw/
 private/
 clean/
 tasks_*.json
+
+
+# CLAUDE
+CLAUDE.md

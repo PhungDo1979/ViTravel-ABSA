@@ -63,3 +63,19 @@ Giờ ghi nhận theo lần lưu danh sách ứng viên. Đã hoàn tất 18 tra
 | **Tổng** | **4.611** | **813** | **5.424** | **18** | **146** |
 
 Đã đối chiếu 5.424 dòng với 5.424 YouTube ID riêng biệt. Lượt này dùng 1.818 đơn vị theo bộ đếm của script, lũy kế 4.747/10.000 trong ngày. Có 0 video được đánh dấu giữ và 0 bình luận thô.
+
+## 02/12/2026, 21:18 — Hoàn tất sàng lọc video
+
+Ba nhóm đã điền xong file `screening/Tập GOLD ABSA DU LỊCH.xlsx` (bỏ Shorts và video không có bình luận) và đã chạy `python screening_xlsx.py import` vào `meta/candidates.csv`. Chưa chạy `finalize` vì máy chạy lệnh chưa có API key; chưa có bình luận thô.
+
+| Điểm đến | Video đã xem | Giữ (Y) | GOLD | POOL | Kênh GOLD | Tổng `comment_count` GOLD |
+|---|---:|---:|---:|---:|---:|---:|
+| Hạ Long | 476 | 364 | 36 | 328 | 28 | 14.844 |
+| Sa Pa | 277 | 201 | 34 | 167 | 26 | 14.814 |
+| Nha Trang | 434 | 192 | 34 | 158 | 28 | 12.074 |
+| Đà Lạt | 457 | 342 | 31 | 311 | 25 | 12.093 |
+| Phú Quốc | 243 | 189 | 36 | 153 | 26 | 3.198 |
+| Cần Thơ | 242 | 201 | 32 | 169 | 26 | 24.648 |
+| **Tổng** | **2.129** | **1.489** | **203** | **1.286** | | |
+
+Mọi điểm đến đạt 30–40 video GOLD, ≥ 10 kênh, ≥ 3 năm, đủ 4 mùa, đủ 6 loại video. Còn lại: Phú Quốc có tổng `comment_count` GOLD dưới 4.000, cần đổi thêm video POOL nhiều bình luận sang GOLD trước khi thu bình luận.
