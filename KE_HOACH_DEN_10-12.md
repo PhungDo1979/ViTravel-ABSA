@@ -9,6 +9,7 @@ Cách đọc tệp này:
 - **Mục 5**: cách làm từng việc, gọi là quy trình S1–S7.
 - **Mục 6**: nếu không đạt thì làm gì.
 - **Mục 8**: nghiệm thu: ai kiểm, kiểm bằng gì, khi nào, không đạt thì sao.
+- **Mục 9**: quy tắc dùng repo GitHub và dữ liệu riêng tư.
 - Lệnh của script giải thích chi tiết trong `GUIDE_CRAWLING.md`.
 
 ---
@@ -53,31 +54,44 @@ Ghi chú:
 
 ---
 
-## 2. Hiện trạng (02/12)
+## 2. Hiện trạng (cập nhật 03/12, 15:20)
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Script thu thập, làm sạch, QC, recheck, log, pilot | Xong (`scripts/vitravel_collect.py`, có kiểm thử offline) |
+| Script thu thập, làm sạch, QC, recheck, log, pilot | Xong (`scripts/vitravel_collect.py`, có kiểm thử offline). Đã push lên GitHub |
 | Tìm video ứng viên | Xong: 5.424 video |
-| Sàng lọc video (lượt A) | Xong: 2.129 video đã xem; 1.489 giữ, gồm 203 GOLD và 1.286 POOL; đã import vào `meta/candidates.csv` |
-| Sàng lọc kép (`recheck`) | **Chưa làm** |
-| `finalize`, `collect`, `clean` | **Chưa chạy**: máy chạy lệnh chưa có API key; `private/` đang trống |
-| Việc P1–P6 (dòng 8–13 của kế hoạch) | Chưa có dấu vết, coi như chưa bắt đầu |
+| Sàng lọc video (lượt A) | Xong: 2.129 video đã xem; 1.489 giữ (203 GOLD, 1.286 POOL) |
+| `finalize` | ✅ 02/12 22:51: 1.489 video, không video nào bị xóa hay chuyển riêng tư. Ràng buộc GOLD đạt ở cả 6 điểm đến |
+| Thu bình luận GOLD | ✅ 203/203 video, 74.399 bình luận thô. Tốn 1.042/10.000 đơn vị hạn mức |
+| `clean` lần 1 (chỉ GOLD) | ✅ Giữ 72.735 (97,8%); loại 1.664; 444 dòng cần xem tay (PII) |
+| Mốc D1 | ✅ **Đạt cả 6 điểm đến** (bảng dưới) |
+| Thu bình luận POOL | ✅ 03/12: 1.286/1.286 video, không video nào tắt bình luận hay bị xóa. Tốn ~1.300 đơn vị |
+| `clean` lần 2 (GOLD + POOL) | ✅ 202.328 thô → giữ 196.975; loại 5.353; 1.104 dòng PII cần xem tay. GOLD giảm 1–4 bình luận/điểm đến (lọc trùng tính cả POOL); POOL mỗi điểm đến 11.913–30.177 |
+| `qc` | ✅ `clean/qc_sample.csv`: 1.200 dòng (200/điểm đến), chờ đưa lên Sheet |
+| Sàng lọc kép (`recheck`) | ✅ Đã rút 426 video (20% tất cả) vào `meta/recheck.csv`; ⏳ chờ đưa lên Sheet |
+| S6 | ✅ Đã in 20 bình luận đầu (bản đã che PII) của 7 ứng viên vào `clean/s6_phuquoc.md`; ⏳ gửi N1 |
+| Sao lưu | ✅ 3 bản: sau `finalize`, sau khi thu GOLD, sau khi thu POOL (đã thử mở lại), tại `~/UIT_Thesis/vitravel_backups/`. **Cần chép thêm ra ổ ngoài hoặc Drive cá nhân** |
+| Việc P1–P3 | Đã soạn nháp ở `docs/ban_nhap_02-12.md`, chưa gửi |
+| Việc P4–P6 | Chưa bắt đầu |
 
-**Ước tính bình luận GOLD.** Mỗi video tính tối đa 150 bình luận, lấy theo `comment_count`, trước khi làm sạch:
+**Kết quả D1: bình luận GOLD sạch**, mỗi video tính tối đa 150 bình luận:
 
-| Điểm đến | Số video GOLD | Bình luận GOLD (tối đa 150/video) | Nếu làm sạch giữ lại 70% | Đánh giá |
-|---|---:|---:|---:|---|
-| Hạ Long | 36 | 3.826 | ≈ 2.680 | Sát mức 2.500 |
-| Sa Pa | 34 | 4.137 | ≈ 2.900 | Ổn |
-| Nha Trang | 34 | 4.366 | ≈ 3.060 | Ổn |
-| Đà Lạt | 31 | 3.961 | ≈ 2.770 | Sát mức 2.500 |
-| Phú Quốc | 36 | **2.815** | **≈ 1.970** | **Thiếu, xử lý ngay (S6)** |
-| Cần Thơ | 32 | 3.506 | ≈ 2.450 | Sát mức 2.500 |
+| Điểm đến | Video GOLD | Bình luận GOLD sạch | So với mức 2.500 | Kênh GOLD | Kênh lớn nhất | Số năm | Số mùa |
+|---|---:|---:|---|---:|---:|---:|---:|
+| Hạ Long | 36 | 3.749 | ✅ | 28 | 8% | 8 | 4 |
+| Sa Pa | 34 | 4.115 | ✅ | 26 | 11% | 9 | 4 |
+| Nha Trang | 34 | 4.306 | ✅ | 28 | 10% | 7 | 4 |
+| Đà Lạt | 31 | 3.886 | ✅ | 25 | 9% | 7 | 4 |
+| Phú Quốc | 36 | **2.745** | ✅ biên chỉ 245 | 26 | 10% | 7 | 4 |
+| Cần Thơ | 32 | 3.484 | ✅ | 26 | 9% | 10 | 4 |
 
-Tỷ lệ giữ 70% chỉ là giả định. Số thật có ở mốc D1 (03/12).
+Làm sạch giữ lại 97,8%, cao hơn nhiều so với mức 70% giả định trước đây. Phú Quốc đạt mức bình luận nhưng biên mỏng. Hướng dẫn v1.3 còn đặt mục tiêu **≥ 2.000 khía cạnh** mỗi điểm đến; nếu bình luận Phú Quốc nói nhiều về vlogger thì chỉ tiêu này có thể hụt. Vì vậy vẫn làm S6, nhưng không còn gấp: hạn dời sang 04/12.
 
-**Hạn mức API cho bước thu thập:** khoảng 200.000 bình luận, ước tính 3.000–11.600 đơn vị, tức 1–2 ngày hạn mức. Hạn mức đặt lại lúc 15:00 giờ Việt Nam.
+**Ba quyết định CN cần chốt trước 03/12 12:00:**
+
+1. **Phạm vi recheck (S4–S5):** chỉ video GOLD (khoảng 41 video, đề xuất), bỏ hẳn, hay 20% tất cả (khoảng 425 video). Plan hiện ghi phương án 20% tất cả.
+2. **Phạm vi duyệt PII (S3):** chỉ GOLD bây giờ (444 dòng, đề xuất), hay cả POOL (ước tính khoảng 1.500 dòng).
+3. **Thời điểm thu POOL:** ngay khi CN đồng ý (hạn mức hôm nay còn khoảng 8.950 đơn vị đến 15:00 ngày 03/12), hay sau 15:00 ngày 03/12.
 
 ---
 
@@ -117,9 +131,9 @@ Tỷ lệ giữ 70% chỉ là giả định. Số thật có ở mốc D1 (03/12
 
 | Ngày | CN | B1, B2, T1, T2, N2 | N1 | MH |
 |---|---|---|---|---|
-| 02/12 (T4) | Gỡ chặn API key; `finalize`; sao lưu 1; `collect --tier GOLD` | Đọc S2–S5 (15 phút) | Đọc S2–S6; bắt đầu chọn video bổ sung cho Phú Quốc (S6) | Bắt đầu P5 |
-| 03/12 (T5) | D1; `collect` POOL; áp danh sách Phú Quốc; `recheck` → tạo Sheet recheck (S1) | | Gửi danh sách S6 cho CN (HC 12:00) | P5 |
-| 04/12 (T6) | Thu xong; `clean` → `qc`; tạo Sheet QC và PII (S1); sao lưu 2 | Bắt đầu S4 (recheck) | Bắt đầu S4 (recheck) | P5 |
+| 02/12 (T4) | ✅ API key; ✅ `finalize`; ✅ sao lưu 1; ✅ `collect --tier GOLD`; ✅ D1 | Nhận plan, đọc mục 1 và mục 5 | Nhận plan, đọc mục 1 và mục 5 | Bắt đầu P5 |
+| 03/12 (T5) | Chốt 3 quyết định ở mục 2; `collect` POOL; `recheck` → tạo Sheet recheck (S1); G1 | Bắt đầu S4 khi có Sheet | Bắt đầu S4 khi có Sheet | P5 |
+| 04/12 (T6) | Thu xong; `clean` → `qc`; tạo Sheet QC và PII (S1); sao lưu 2; in 20 bình luận đầu của 7 video ứng viên cho N1 (S6); áp danh sách S6 | S4; bắt đầu S2, S3 | S4; **S6 (HC 18:00)**; bắt đầu S2, S3 | P5 |
 | 05/12 (T7) | Trả lời câu hỏi trong kênh chung; theo dõi tiến độ Sheet | S2 (QC), S3 (PII), S4 | S2, S3, S4 | P5 |
 | 06/12 (CN) | 12:00 tải Sheet về; `qc --score` (D2); `apply-review`; `recheck --score`; đánh dấu bất đồng | S2–S4 xong (HC 12:00); S5 thống nhất (HC 18:00) | S2–S4 xong (HC 12:00); S5 (HC 18:00) | P5 (mốc kiểm tra 07/12) |
 | 07/12 (T2) | Áp kết quả S5; vòng sửa nếu cần; `log` bản nháp | Chấm lại QC nếu CN yêu cầu (HC 21:00) | Chấm lại QC nếu CN yêu cầu (HC 21:00) | Mốc: chia tập + baseline chạy được |
@@ -136,40 +150,41 @@ Tỷ lệ giữ 70% chỉ là giả định. Số thật có ở mốc D1 (03/12
 
 Mỗi lần mất khoảng 20–30 phút.
 
-**Ước tính thời gian của mỗi người B1–N2:** khoảng 3–4 giờ, rải trong 04–06/12:
+**Ước tính thời gian của mỗi người B1–N2:** khoảng 2–4 giờ, rải trong 03–06/12, tùy các quyết định ở mục 2:
 
 | Việc | Khối lượng | Thời gian |
 |---|---|---|
 | S2 | 200 dòng QC | ~40 phút |
-| S3 | ~100–150 dòng PII (số thật có sau `clean`) | ~30 phút |
-| S4 | ~70–80 video | ~90 phút |
+| S3 | Chỉ GOLD: khoảng 75 dòng (444 dòng chia 6 người); cả POOL: khoảng 250 dòng | ~20 phút; cả POOL thì ~1 giờ |
+| S4 | Chỉ GOLD: khoảng 7 video; 20% tất cả: 48–95 video (xem bảng ở S4) | 10–15 phút; 20% tất cả thì 1–2 giờ |
 | S5 | Các ca bất đồng | ~20 phút |
 
 ### 4.2. CN: runbook từng ngày
 
 Mọi lệnh chạy **từ thư mục gốc của repo**. Viết tắt `VC` = `python scripts/vitravel_collect.py`.
 
-**02/12 (T4)**
+**02/12 (T4): đã xong**
 
-1. Đặt `YT_API_KEY=...` vào tệp `.env` ở thư mục gốc. Chạy `VC init` (giữ nguyên `config.json`, chỉ tạo các thư mục còn thiếu).
-2. Chạy `VC finalize`. Tốn khoảng 30 đơn vị vì phải lấy lại thông tin video. Kiểm tra dòng cuối: 203 GOLD, 1.286 POOL.
-3. Sao lưu lần 1 theo R7, rồi chép bản sao ra ổ ngoài hoặc Drive cá nhân.
-4. Chạy `VC collect --tier GOLD`. Nếu hết hạn mức, chạy lại sau 15:00 hôm sau.
-5. Điền bảng tên ở mục 1, gửi tệp này vào kênh chung, nhắc mọi người đọc mục 5.
-6. Việc song song: gửi email cho thầy (P3); bắt đầu soạn hồ sơ (P2) và danh sách người (P1).
+1. ✅ Key đã có trong `.env` (biến `YT_API_KEY`). Đã chạy `VC init`.
+2. ✅ `VC finalize`: 1.489 video, tốn 30 đơn vị.
+3. ✅ Sao lưu lần 1 và 1b (sau khi thu GOLD), tại `~/UIT_Thesis/vitravel_backups/`. ⏳ Chép ra ổ ngoài hoặc Drive cá nhân.
+4. ✅ `VC collect --tier GOLD`: 203/203 video. 4 video bị lỗi tạm thời `processingFailure`, chạy lại là được; script nay tự thử lại khi gặp lỗi này.
+5. ✅ `VC clean` → `VC report`: D1 đạt (mục 2).
+6. ⏳ Điền bảng tên ở mục 1, chọn NT, gửi plan vào kênh chung.
+7. ⏳ Gửi email P3 và đăng tin P1 (bản nháp ở `docs/ban_nhap_02-12.md`).
 
 **03/12 (T5)**
 
-1. Xong GOLD thì chạy `VC clean`, rồi `VC report`. Ghi số bình luận GOLD sạch của từng điểm đến.
-2. **D1**: điểm đến nào dưới 2.500 thì xử lý theo R1.
-3. Nhận danh sách S6 của N1 (trước 12:00). Sửa trang PHUQUOC trong `screening/Tập GOLD ABSA DU LỊCH.xlsx`. Chạy `python scripts/screening_xlsx.py import`, rồi `VC finalize`. Không cần `collect` lại, vì video POOL đã nằm trong danh sách thu.
-4. Sau 15:00, chạy `VC collect` để thu phần POOL.
-5. Chạy `VC recheck`. Đưa `meta/recheck.csv` lên Google Sheet theo S1, **ẩn các cột `a_*`**, chia sẻ cho B1–N2.
-6. **Cổng G1**: chạy `VC log`, commit `meta/`, gửi bằng chứng G1 (mục 8.2) cho NT.
+1. Chốt 3 quyết định ở mục 2.
+2. Chạy `VC recheck` **trước** khi đổi bất kỳ video nào giữa GOLD và POOL, để cột `a_*` giữ đúng quyết định gốc. Nếu chọn "chỉ GOLD" thì cần thêm tùy chọn `--tier GOLD` cho lệnh này trước. Đưa `meta/recheck.csv` lên Google Sheet theo S1, **ẩn các cột `a_*`**, chia sẻ cho B1–N2.
+3. Chạy `VC collect` để thu POOL. Nếu hết hạn mức giữa chừng, chạy tiếp sau 15:00.
+4. **Cổng G1**: chạy `VC log`, commit `meta/`, gửi bằng chứng G1 (mục 8.2) cho NT. Mọi video GOLD đã thu nên G1 chỉ còn chờ commit.
+5. Việc song song: P3 (gửi email), P1 (chốt người), P2 (bắt đầu hồ sơ).
 
 **04/12 (T6)**
 
 1. Chạy tiếp `VC collect` nếu còn dở. Video báo `comments_disabled` hoặc `not_found` thì xử lý theo R4.
+1b. In 20 bình luận đầu của 7 video ứng viên Phú Quốc từ `raw/` gửi N1 (S6). Nhận danh sách lúc 18:00, sửa trang PHUQUOC trong `screening/Tập GOLD ABSA DU LỊCH.xlsx`, chạy `python scripts/screening_xlsx.py import`, rồi `VC finalize` và `VC clean`. Không cần thu lại, vì bình luận POOL đã có.
 2. Chạy `VC clean`, rồi `VC qc`. Đưa `clean/qc_sample.csv` và `clean/review_pii.csv` lên Google Sheet theo S1. Các cột cần điền (`wrong`, `aspect`, `masked_text`, `done`) script đã tạo sẵn.
 3. Đăng thông báo trong kênh chung: link 3 Sheet, hạn **12:00 ngày 06/12**.
 4. Sao lưu lần 2.
@@ -226,7 +241,7 @@ Mỗi người làm cùng một bộ việc, cho **điểm đến chính** và *
 
 | Khi nào | Việc | Làm thế nào | Gửi gì, cho ai | HC |
 |---|---|---|---|---|
-| 02–03/12 | Đọc quy trình | Đọc S1–S5 và S7 | — | 03/12 |
+| 02–03/12 | Đọc quy trình | Đọc mục 1 và S1–S5, S7 | — | 03/12 |
 | 03–06/12 | Xem lại video của nhóm khác (48–95 video, xem bảng giao việc ở S4) | S4, trên Sheet recheck, chỉ các dòng của **điểm đến xem lại** | Điền xong cột `b_*` | **06/12 12:00** |
 | 04–06/12 | Chấm QC | S2, trên Sheet QC, chỉ các dòng của **điểm đến chính** | Điền xong cột `wrong`, `aspect` | **06/12 12:00** |
 | 04–06/12 | Che thông tin cá nhân | S3, trên Sheet PII, chỉ các dòng của **điểm đến chính** | Điền xong cột `masked_text` | **06/12 12:00** |
@@ -240,7 +255,7 @@ Mỗi người làm cùng một bộ việc, cho **điểm đến chính** và *
 
 | Khi nào | Việc | Làm thế nào | Gửi gì, cho ai | HC |
 |---|---|---|---|---|
-| 02–03/12 | Chọn video bổ sung GOLD cho Phú Quốc | S6 | Danh sách video (mã YouTube, loại video, lý do) cho CN | **03/12 12:00** |
+| 04/12 | Chọn video bổ sung GOLD cho Phú Quốc | S6, dùng 20 bình luận đầu CN in sẵn từ dữ liệu đã thu (không cần mở YouTube) | Danh sách video cho CN | **04/12 18:00** |
 
 ### 4.5. MH: code benchmark (P5)
 
@@ -425,11 +440,11 @@ CN tô vàng các dòng bất đồng trên Sheet recheck. Mỗi điểm đến 
 3. A điền cột `chot` theo dạng `Y/VLOG/GOLD` hoặc `N`.
 4. Đến 18:00 vẫn không thống nhất thì ghi `?`; CN quyết định.
 
-### S6. Chọn video bổ sung GOLD cho Phú Quốc (N1, hạn 03/12 12:00)
+### S6. Chọn video bổ sung GOLD cho Phú Quốc (N1, hạn 04/12 18:00)
 
-Mục tiêu: Phú Quốc đạt khoảng 3.900 bình luận GOLD thô, để còn ≥ 2.500 sau khi làm sạch.
+Mục tiêu: tăng biên an toàn cho Phú Quốc. Hiện có 2.745 bình luận GOLD sạch; nhắm khoảng 3.300–3.500 để đủ mục tiêu ≥ 2.000 khía cạnh.
 
-1. Mở 7 video ứng viên trong bảng ở R1. Với mỗi video, đọc 20 bình luận đầu và đếm số bình luận nói về Phú Quốc: cảnh, đồ ăn, giá, dịch vụ, chỗ ở, đi lại.
+1. CN gửi 20 bình luận đầu của 7 video ứng viên trong bảng ở R1. Với mỗi video, đếm số bình luận nói về Phú Quốc: cảnh, đồ ăn, giá, dịch vụ, chỗ ở, đi lại.
 2. **Chọn tối đa 4 video có từ 10/20 bình luận trở lên nói về Phú Quốc**, ưu tiên video nhiều bình luận. Bỏ video mà bình luận chủ yếu nói về người làm video.
 3. Thêm nếu được: chọn tối đa 4 video GOLD có ít bình luận nhất (dưới 30) để đưa xuống POOL. Thay bằng video POOL có 300–900 bình luận, **cùng loại video**.
 4. Kiểm tra không vượt các ràng buộc:
@@ -454,7 +469,7 @@ Mục tiêu: Phú Quốc đạt khoảng 3.900 bình luận GOLD thô, để cò
 
 Mỗi rủi ro có các phương án làm theo thứ tự. Phương án sau chỉ dùng khi phương án trước không đủ. Trừ khi ghi khác, **CN** là người quyết định và thực hiện.
 
-### R1. Thiếu bình luận GOLD (Phú Quốc chắc chắn thiếu; Hạ Long, Đà Lạt, Cần Thơ sát mức)
+### R1. Thiếu bình luận GOLD (D1 ngày 02/12 đạt cả 6 điểm đến; Phú Quốc biên mỏng)
 
 **Kích hoạt:** D1 hoặc D3 có điểm đến dưới 2.500 bình luận GOLD sạch.
 
@@ -514,11 +529,9 @@ Mỗi rủi ro có các phương án làm theo thứ tự. Phương án sau ch�
 | Ngày 04/12 vẫn chưa thu xong POOL | Thu GOLD là ưu tiên. POOL thu tiếp đến 07/12. POOL không cần cho pilot nên không chặn 11/12 |
 | Lỗi 403 sai key hoặc API chưa bật | Kiểm tra trong Google Cloud Console: đã bật YouTube Data API v3, key không bị giới hạn sai |
 
-### R6. Chưa có API key (đang chặn)
+### R6. API key bị khóa hoặc hết hiệu lực
 
-1. CN tạo key trong project Google Cloud hiện có ngay ngày 02/12.
-2. Nếu đến 03/12 vẫn chưa có thì lịch lùi 1 ngày, ăn vào vùng đệm 07/12. Việc của B1–N2 không đổi hạn, vì Sheet QC và PII chỉ cần có trước 05/12.
-3. Nếu đến 04/12 vẫn chưa có: báo thầy; khóa dữ liệu dời sang 09/12, pilot làm sáng 10/12.
+Đã gỡ ngày 02/12: key có sẵn trong `.env`. Nếu key bị khóa hoặc thu hồi giữa chừng: CN tạo key mới **trong cùng project** Google Cloud. Không tạo project mới để lấy thêm hạn mức.
 
 ### R7. Mất dữ liệu `private/` hoặc `raw/`
 
@@ -531,6 +544,7 @@ Mỗi rủi ro có các phương án làm theo thứ tự. Phương án sau ch�
   ```
 - Kiểm tra mỗi bản sao: giải nén ra thư mục tạm, chạy `python scripts/vitravel_collect.py report` từ thư mục đó.
 - Không xóa hay ghi đè `private/` trên máy chính. `init` an toàn: lệnh này không ghi đè gì.
+- Thư mục `private/` một mình **không đủ** để dựng lại dữ liệu: thiếu `raw/` thì `clean` không chạy được. Luôn sao lưu và gửi **cả gói `.tgz`**. Người giữ bản sao lưu thứ hai: ______ (đề xuất: thầy hướng dẫn). Chỉ gửi qua kênh riêng, không qua nhóm chat chung.
 
 ### R8. Label Studio chưa sẵn sàng ngày 09/12
 
@@ -641,3 +655,26 @@ CN ghi kết quả từng người vào `meta/nghiem_thu.md`, theo dạng `B1 | 
 - [ ] P4: `tasks_pilot.json` đã import; 9 tài khoản đăng nhập được; thử export thành công
 - [ ] P6: GPU và ngân sách API đã xác nhận, hoặc ghi rõ ngày sẽ có
 - [ ] `docs/Kế hoạch 4 tháng.xlsx` cập nhật trạng thái dòng 7–13
+
+---
+
+## 9. Quy tắc dùng repo GitHub và dữ liệu riêng tư
+
+**Trên GitHub có:** code (`scripts/`), tài liệu, `meta/` (danh sách video, thống kê, biên bản), `screening/`.
+
+**Không bao giờ có:** `.env`, `raw/`, `private/`, `clean/`, `tasks_*.json`. Các thư mục này đã nằm trong `.gitignore`.
+
+| Ai | Được làm | Không được làm |
+|---|---|---|
+| CN | Chạy mọi lệnh của `scripts/vitravel_collect.py` và `scripts/screening_xlsx.py`; commit `meta/`, `screening/`, `docs/Kế hoạch 4 tháng.xlsx` | Commit `clean/` hoặc file tải về từ Sheet PII |
+| B1–N2 | Pull để đọc plan và hướng dẫn. Làm việc trên Google Sheet | Chạy `vitravel_collect.py` (`init`, `search`, `finalize`, `collect`, `clean`…) bằng key riêng; sửa và push `meta/`, `screening/`, các file `.xlsx` |
+| MH | Pull; dùng `scripts/validate_absa.py`; viết code benchmark trong thư mục riêng (ví dụ `benchmark/`) hoặc trên nhánh riêng, mở pull request cho CN duyệt | Sửa `scripts/` hay `meta/` khi chưa báo CN |
+
+Lý do:
+
+- Chạy `vitravel_collect.py` ở máy khác sẽ tạo bộ mã V/C khác, rồi push đè lên `meta/videos.jsonl` của CN.
+- Git không gộp được file Excel. Hai người cùng sửa thì một bản bị mất.
+- Bảng đối chiếu sang mã YouTube (`private/`) chỉ CN giữ, theo mục 2.5 của hướng dẫn v1.3.
+
+Trước khi push, CN chạy `git status` và kiểm tra không có `raw/`, `private/`, `clean/`, `.env` trong danh sách.
+

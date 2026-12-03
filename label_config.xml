@@ -1,0 +1,125 @@
+<View>
+  <!-- Ngữ cảnh: chỉ đọc (nguyên tắc 9) -->
+  <Header value="Tiêu đề video: $video_title"/>
+  <Text name="desc" value="$video_description"/>
+  <Header value="Bình luận ($comment_id)"/>
+  <!-- granularity="symbol": chọn span theo từng ký tự -->
+  <Text name="text" value="$comment_text" granularity="symbol"/>
+
+  <!-- Span: khía cạnh tường minh, khía cạnh ẩn (đặt lên chính opinion span), ý kiến, bằng chứng -->
+  <Labels name="label" toName="text">
+    <Label value="ASPECT" background="#1f77b4"/>
+    <Label value="IMPLICIT_ASPECT" background="#17becf"/>
+    <Label value="OPINION" background="#d62728"/>
+    <Label value="EVIDENCE" background="#bcbd22"/>
+  </Labels>
+
+  <!-- Thuộc tính của khía cạnh (hiện khi chọn một vùng ASPECT hoặc IMPLICIT_ASPECT) -->
+  <View visibleWhen="region-selected" whenTagName="label" whenLabelValue="ASPECT,IMPLICIT_ASPECT">
+    <Header value="aspect_category"/>
+    <Choices name="aspect_category" toName="text" perRegion="true" choice="single-radio" showInline="true">
+      <Choice value="OVERALL"/>
+      <Choice value="SCENERY"/>
+      <Choice value="WEATHER"/>
+      <Choice value="ENVIRONMENT"/>
+      <Choice value="ATTRACTION"/>
+      <Choice value="TRANSPORT"/>
+      <Choice value="LOCATION"/>
+      <Choice value="ACCOMMODATION"/>
+      <Choice value="CLEANLINESS"/>
+      <Choice value="FACILITIES"/>
+      <Choice value="FOOD"/>
+      <Choice value="SERVICE"/>
+      <Choice value="PRICE"/>
+      <Choice value="ACTIVITY"/>
+      <Choice value="SAFETY"/>
+      <Choice value="CROWDING"/>
+      <Choice value="LOCAL_CULTURE"/>
+      <Choice value="VIDEO_QUALITY"/>
+    </Choices>
+    <Header value="target"/>
+    <Choices name="target" toName="text" perRegion="true" choice="single-radio" showInline="true">
+      <Choice value="DESTINATION"/>
+      <Choice value="SERVICE"/>
+      <Choice value="VIDEO"/>
+    </Choices>
+    <Header value="sentiment (cấp khía cạnh)"/>
+    <Choices name="aspect_sentiment" toName="text" perRegion="true" choice="single-radio" showInline="true">
+      <Choice value="positive"/>
+      <Choice value="negative"/>
+      <Choice value="neutral"/>
+      <Choice value="mixed"/>
+      <Choice value="undetermined"/>
+    </Choices>
+  </View>
+
+  <!-- Cảm xúc của ý kiến, dùng cho links.sentiment (hiện khi chọn vùng OPINION) -->
+  <View visibleWhen="region-selected" whenTagName="label" whenLabelValue="OPINION">
+    <Header value="links.sentiment (cấp ý kiến)"/>
+    <Choices name="link_sentiment" toName="text" perRegion="true" choice="single-radio" showInline="true">
+      <Choice value="positive"/>
+      <Choice value="negative"/>
+      <Choice value="undetermined"/>
+    </Choices>
+  </View>
+
+  <!-- Nhãn cấp bình luận (comments_meta.jsonl) -->
+  <Header value="comment_type"/>
+    <Choices name="comment_type" toName="text" choice="single-radio" required="true" showInline="true">
+      <Choice value="OPINION"/>
+      <Choice value="VIDEO_OPINION"/>
+      <Choice value="QUESTION"/>
+      <Choice value="INFORMATION"/>
+      <Choice value="OTHER"/>
+    </Choices>
+  <Header value="sarcasm"/>
+    <Choices name="sarcasm" toName="text" choice="single-radio" required="true" showInline="true">
+      <Choice value="NO"/>
+      <Choice value="YES"/>
+    </Choices>
+  <Header value="dialect_markers"/>
+    <Choices name="dialect_markers" toName="text" choice="single-radio" required="true" showInline="true">
+      <Choice value="NONE"/>
+      <Choice value="NORTH"/>
+      <Choice value="CENTRAL"/>
+      <Choice value="SOUTH"/>
+      <Choice value="MIXED"/>
+    </Choices>
+  <Header value="dialect_terms (viết thường, cách nhau bằng dấu phẩy)"/>
+  <TextArea name="dialect_terms" toName="text" rows="1" maxSubmissions="1"/>
+  <Header value="question_aspects (chỉ khi comment_type = QUESTION)"/>
+    <Choices name="question_aspects" toName="text" choice="multiple" showInline="true">
+      <Choice value="OVERALL"/>
+      <Choice value="SCENERY"/>
+      <Choice value="WEATHER"/>
+      <Choice value="ENVIRONMENT"/>
+      <Choice value="ATTRACTION"/>
+      <Choice value="TRANSPORT"/>
+      <Choice value="LOCATION"/>
+      <Choice value="ACCOMMODATION"/>
+      <Choice value="CLEANLINESS"/>
+      <Choice value="FACILITIES"/>
+      <Choice value="FOOD"/>
+      <Choice value="SERVICE"/>
+      <Choice value="PRICE"/>
+      <Choice value="ACTIVITY"/>
+      <Choice value="SAFETY"/>
+      <Choice value="CROWDING"/>
+      <Choice value="LOCAL_CULTURE"/>
+      <Choice value="VIDEO_QUALITY"/>
+    </Choices>
+  <Header value="context_used (chỉ khi ngữ cảnh làm thay đổi nhãn)"/>
+    <Choices name="context_used" toName="text" choice="multiple" showInline="true">
+      <Choice value="TITLE"/>
+      <Choice value="DESCRIPTION"/>
+      <Choice value="TRANSCRIPT"/>
+    </Choices>
+  <Header value="transcript_segment_ids (cách nhau bằng dấu phẩy)"/>
+  <TextArea name="transcript_segment_ids" toName="text" rows="1" maxSubmissions="1"/>
+  <Header value="Ghi chú / cần phân xử"/>
+    <Choices name="status" toName="text" choice="single-radio" required="true" showInline="true">
+      <Choice value="DONE"/>
+      <Choice value="NEEDS_ADJUDICATION"/>
+    </Choices>
+  <TextArea name="note" toName="text" rows="2" maxSubmissions="1"/>
+</View>

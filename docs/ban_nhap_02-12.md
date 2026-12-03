@@ -15,7 +15,7 @@ Nhóm ViTravel-ABSA xin báo cáo tiến độ và xin lịch góp ý cho bài b
 Tiến độ đến 02/12/2026:
 
 - Đã sàng lọc xong 2.129 video. Giữ 1.489 video cho 6 điểm đến (203 GOLD, 1.286 POOL); mỗi điểm đến có 25–28 kênh GOLD, trải ≥ 3 năm, đủ 4 mùa và 6 loại video.
-- Đang thu thập và làm sạch bình luận. Dữ liệu sẽ khóa ngày 08/12; đào tạo người gán nhãn bắt đầu 11/12/2026.
+- Đã thu xong bình luận của 203 video GOLD (74.399 bình luận) và làm sạch lần đầu: mỗi điểm đến có 2.745–4.306 bình luận GOLD sạch, đều vượt mục tiêu 2.500. Đang thu phần POOL. Dữ liệu sẽ khóa ngày 08/12; đào tạo người gán nhãn bắt đầu 11/12/2026.
 
 Theo kế hoạch, bản thảo hoàn chỉnh v1.0 xong ngày 04/03/2027. Nhóm xin [thầy/cô] dành **một vòng góp ý trong hai tuần 05/03 – 18/03/2027**. Nhóm sẽ gửi bản thảo trước ngày 05/03 và hoàn thành sửa theo góp ý trong tuần 19/03 – 25/03.
 
