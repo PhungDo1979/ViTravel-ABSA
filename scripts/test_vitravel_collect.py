@@ -108,17 +108,21 @@ def test_flow():
 
     vc.cmd_qc(ns(score=False, force=False, n=100, seed=1))
     qc = vc.read_csv(vc.QC)
-    assert sorted(r["set"] for r in qc) == ["kept"] * 5 + ["removed"] * 2
+    assert sorted(r["set"] for r in qc) == ["kept"] * 5 + ["removed"]  # repeat_in_video không vào mẫu (DEDUP)
     for r in qc[:-1]:  # dòng cuối chưa chấm: không được tính là đúng
         r["done"] = "x"
     qc[0]["wrong"] = "x"
     qc[2]["aspect"] = "x"
+    qc[3]["pii"] = "x"
     vc.write_csv(vc.QC, vc.QC_COLS, qc)
     vc.cmd_qc(ns(score=True))
     score = {(x["destination"], x["set"]): x for x in vc.load_json(vc.QC_SCORE, {})["rows"]}
     assert qc[0]["set"] == "removed" and qc[-1]["set"] == "kept" and qc[2]["set"] == "kept"
     assert score[("HALONG", "kept")]["n"] == 4 and score[("HALONG", "kept")]["unchecked"] == 1
     assert score[("HALONG", "kept")]["aspect"] == 1 and score[("HALONG", "removed")]["wrong"] == 1
+    assert score[("ALL", "kept")]["pii"] == 1 and score[("ALL", "removed")]["n"] == 1
+    assert round(vc.wilson(0, 100)[1], 3) == 0.037  # 0/100 sai: cận trên 3,7%
+    assert vc.kappa([(1, 1), (0, 0)]) == 1 and vc.kappa([]) is None
 
     vc.cmd_recheck(ns(score=False, force=False, share=1.0, seed=1))
     rc = vc.read_csv(vc.RECHECK)
@@ -129,6 +133,7 @@ def test_flow():
     vc.cmd_recheck(ns(score=True))
     assert {k: vc.load_json(vc.RECHECK_SCORE, {})[k] for k in ("checked", "keep", "data_tier")} == \
         {"checked": 2, "keep": 1, "data_tier": 1}
+    assert vc.load_json(vc.RECHECK_SCORE, {})["kappa_keep"] == 0  # đồng ý 50% đúng bằng mức ngẫu nhiên
 
     vc.cmd_report(ns())
     vc.cmd_log(ns())
@@ -136,7 +141,7 @@ def test_flow():
         f.write("- ghi tay\n")
     vc.cmd_log(ns())  # chạy lại: phần tự điền được giữ
     log = open(vc.QC_LOG, encoding="utf-8").read()
-    assert "Bất đồng giữ/loại: 1 (50.0%)" in log and "| HALONG | removed | 2 | 1 | 50.0% | — | 0 |" in log
+    assert "Bất đồng giữ/loại: 1 (50.0%)" in log and "| HALONG | removed | 1 | 1 | 100.0% | 20.7%–100.0% | — | — | 0 |" in log
     assert "Số bình luận che tay: 1" in log  # bản "đã xem, không che" không tính
     assert log.count("- ghi tay") == 1 and log.count("## Ghi chú thủ công") == 1
     vc.cmd_pilot(ns(n=4, max_per_video=3, seed=1))

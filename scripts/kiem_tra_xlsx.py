@@ -81,7 +81,8 @@ SHEETS = {
         ("text", "Bình luận", 70, "wrap", None),
         ("wrong", "① Máy làm SAI? (x)", 12, "edit", "x"),
         ("aspect", "② Nói về điểm đến? (x) — chỉ dòng GIỮ", 16, "edit", "x"),
-        ("done", "③ Đã đọc (x)", 10, "edit", "x"),
+        ("pii", "③ Lộ tên / địa chỉ người thường? (x) — chỉ dòng GIỮ", 16, "edit", "x"),
+        ("done", "④ Đã đọc (x)", 10, "edit", "x"),
         ("comment_id", "Mã (không sửa)", 11, "show", None)]),
     "S3 Che thông tin": dict(src=vc.REVIEW, cols=vc.REVIEW_COLS, key="comment_id", who=MAIN, done="done", spec=[
         ("who", "Người làm", 9, "show", None),
@@ -122,14 +123,17 @@ TASKS = [
       ["Hạ Long – Cát Bà 2N1Đ, mô tả ghi \"khám phá vịnh Hạ Long\"", "Y", "", "VLOG", "GOLD", "UNSURE có một phần Cát Bà"]],
      [2, 3, 4, 5, 6, 7]),
     ("S2 · CHẤM QC (~40 phút cho 200 dòng)",
-     "Mục đích: kiểm tra máy lọc rác sai bao nhiêu (cần dưới 5%) và ước lượng bao nhiêu bình luận thật sự nói về điểm đến.",
+     "Mục đích: kiểm tra máy lọc rác sai bao nhiêu (cần dưới 5%) và ước lượng bao nhiêu bình luận thật sự nói về điểm đến. "
+     "Bình luận bị loại vì trùng lặp không có trong mẫu (máy so khớp chính xác, đã kiểm bằng phần mềm).",
      ["Cột \"Máy đã\": LOẠI = máy cho là rác; GIỮ = máy cho là bình luận thật.",
       "① x khi máy SAI: LOẠI mà thật ra là bình luận tiếng Việt thật; GIỮ mà thật ra là rác "
       "(quảng cáo, rủ đăng ký kênh, chỉ có link, phần lớn tiếng nước ngoài, vô nghĩa). Máy đúng thì để trống.",
       "   Bình luận ngắn, chỉ emoji, khen vlogger (\"Đẹp quá\", \"😍\", \"Chúc kênh 1 triệu sub\") vẫn là bình luận thật: GIỮ là đúng.",
       "② Chỉ ở dòng GIỮ: x khi bình luận nhắc tới điểm đến (cảnh, đồ ăn, giá, dịch vụ, chỗ ở, đi lại, thời tiết, con người, an ninh, vệ sinh).",
-      "③ x cho MỌI dòng đã đọc, kể cả dòng máy làm đúng."],
-     ["Bình luận", "Máy đã", "① Máy làm SAI?", "② Nói về điểm đến?", "③ Đã đọc", "Vì sao"],
+      "③ Chỉ ở dòng GIỮ: x khi bình luận còn lộ tên người thường hoặc địa chỉ nhà riêng (như S3). Gần như luôn để trống; "
+      "cột này đo xem bước S3 có bỏ sót không.",
+      "④ x cho MỌI dòng đã đọc, kể cả dòng máy làm đúng."],
+     ["Bình luận", "Máy đã", "① Máy làm SAI?", "② Nói về điểm đến?", "④ Đã đọc", "Vì sao"],
      [["Tour Phú Quốc bao nhiêu tiền vậy ạ", "LOẠI", "x", "", "x", "Câu hỏi thật, máy loại nhầm"],
       ["Bên mình nhận đặt tour giá tốt, lh 09xx", "LOẠI", "", "", "x", "Quảng cáo, loại đúng"],
       ["Nice video bro", "LOẠI", "", "", "x", "Tiếng nước ngoài, loại đúng"],
@@ -210,7 +214,7 @@ def work_sheet(wb, tab, conf, ref):
             c = put(ws, i, j, v.get(key) or None, border=THIN, alignment=Alignment(
                 wrap_text=kind == "wrap", vertical="top"))
             if kind == "edit":
-                c.fill = GREY if key == "aspect" and r["set"] == "removed" else YELLOW
+                c.fill = GREY if key in ("aspect", "pii") and r.get("set") == "removed" else YELLOW
         ws.cell(i, 1).fill = BAND[v["who"]]
         ws.cell(i, 1).font = Font(bold=True)
     for j, (_, _, _, _, lst) in enumerate(spec, 1):

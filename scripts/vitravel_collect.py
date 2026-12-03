@@ -21,6 +21,7 @@ API key: biến môi trường YT_API_KEY (hoặc dòng YT_API_KEY=... trong t�
 import argparse
 import csv
 import json
+import math
 import os
 import random
 import re
@@ -713,7 +714,29 @@ def cmd_report(args):
 
 # ============================================================ qc (GUIDE_CRAWLING.md, bước 4)
 QC = "clean/qc_sample.csv"
-QC_COLS = ["set", "destination", "comment_id", "reason", "text", "wrong", "aspect", "done"]
+QC_COLS = ["set", "destination", "comment_id", "reason", "text", "wrong", "aspect", "done", "pii"]
+# luật trùng lặp là so khớp chính xác (có kiểm thử): người chấm không thấy bản kia nên không đưa vào mẫu QC
+DEDUP = ("duplicate", "repeat_in_video", "repeat_across_videos")
+
+
+def wilson(k, n, z=1.96):
+    """Khoảng tin cậy 95% Wilson cho tỷ lệ k/n."""
+    if not n:
+        return 0.0, 0.0
+    p, d = k / n, 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, c - h), min(1.0, c + h)
+
+
+def kappa(pairs):
+    """Cohen's kappa cho các cặp (A, B)."""
+    n = len(pairs)
+    if not n:
+        return None
+    po = sum(a == b for a, b in pairs) / n
+    ca, cb = Counter(a for a, _ in pairs), Counter(b for _, b in pairs)
+    pe = sum(ca[k] * cb[k] for k in ca) / (n * n)
+    return 1.0 if pe == 1 else (po - pe) / (1 - pe)
 QC_SCORE = "meta/qc_score.json"
 
 
@@ -723,16 +746,19 @@ def cmd_qc(args):
         # chỉ tính dòng đã chấm (cột done); wrong trống nghĩa là đúng, nên dòng chưa chấm không được coi là đúng
         rows = [r for r in read_csv(QC) if (r.get("done", "x") or "").strip()]
         todo = Counter((r["destination"], r["set"]) for r in read_csv(QC) if not (r.get("done", "x") or "").strip())
-        tot, bad, asp = Counter(), Counter(), Counter()
+        tot, bad, asp, pii = Counter(), Counter(), Counter(), Counter()
         for r in rows:
-            k = (r["destination"], r["set"])
-            tot[k] += 1
-            bad[k] += bool(r["wrong"].strip())
-            asp[k] += bool((r.get("aspect") or "").strip())
-        for k in sorted(set(tot) | set(todo)):
-            rate = bad[k] / tot[k] if tot[k] else 0
-            print(f"  {k[0]:10s} {k[1]:8s} {tot[k]:4d} mẫu, sai {bad[k]:3d} ({rate:.1%})"
+            for k in ((r["destination"], r["set"]), ("ALL", r["set"])):  # ALL: gộp 6 điểm đến, khoảng tin cậy hẹp hơn
+                tot[k] += 1
+                bad[k] += bool(r["wrong"].strip())
+                asp[k] += bool((r.get("aspect") or "").strip())
+                pii[k] += bool((r.get("pii") or "").strip())
+        for k in sorted(set(tot) | set(todo), key=lambda k: (k[0] == "ALL", k)):
+            rate, (lo, hi) = (bad[k] / tot[k] if tot[k] else 0), wilson(bad[k], tot[k])
+            print(f"  {k[0]:10s} {k[1]:8s} {tot[k]:4d} mẫu, sai {bad[k]:3d} ({rate:.1%}, KTC95% {lo:.1%}–{hi:.1%})"
                   f"{'  ! ≥ 5%' if rate >= 0.05 else ''}{f'  ! {todo[k]} dòng chưa chấm' if todo[k] else ''}")
+        lo, hi = wilson(pii[("ALL", "kept")], tot[("ALL", "kept")])
+        print(f"  Thông tin cá nhân lọt qua (tập kept): {pii[('ALL', 'kept')]}/{tot[('ALL', 'kept')]} (KTC95% {lo:.1%}–{hi:.1%})")
         for d in sorted({d for d, s in tot if s == "kept"}):
             print(f"  {d:10s} r (tỷ lệ bình luận có khía cạnh, tập kept) = {asp[(d, 'kept')] / tot[(d, 'kept')]:.0%}")
         wrong = Counter(r["reason"] for r in rows if r["set"] == "removed" and r["wrong"].strip())
@@ -740,8 +766,9 @@ def cmd_qc(args):
             print("Lý do loại bị sai nhiều nhất:", dict(wrong.most_common()))
         save_json(QC_SCORE, {"date": date.today().isoformat(), "wrong_reasons": dict(wrong),
                              "rows": [{"destination": d, "set": s, "n": tot[(d, s)], "wrong": bad[(d, s)],
-                                       "aspect": asp[(d, s)], "unchecked": todo[(d, s)]}
-                                      for d, s in sorted(set(tot) | set(todo))]})
+                                       "ci95": wilson(bad[(d, s)], tot[(d, s)]), "aspect": asp[(d, s)],
+                                       "pii": pii[(d, s)], "unchecked": todo[(d, s)]}
+                                      for d, s in sorted(set(tot) | set(todo), key=lambda k: (k[0] == "ALL", k))]})
         return
     if os.path.exists(QC) and not args.force:
         sys.exit(f"{QC} đã có (có thể đã đánh dấu). --force để rút mẫu mới, --score để chấm.")
@@ -749,13 +776,14 @@ def cmd_qc(args):
     vdest = {v["video_id"]: v["destination"] for v in read_jsonl(VIDEOS)}
     removed, kept = defaultdict(list), defaultdict(list)
     for r in read_csv(REMOVED):
-        removed[r["destination"]].append(r)
+        if r["reason"] not in DEDUP:
+            removed[r["destination"]].append(r)
     for c in read_jsonl(CLEAN):
         kept[vdest[c["video_id"]]].append(c)
     out = []
     for d in sorted(set(removed) | set(kept)):
         out += [{"set": "removed", "destination": d, "comment_id": r["comment_id"], "reason": r["reason"],
-                 "text": r["comment_text"], "wrong": ""} for r in rnd.sample(removed[d], min(args.n, len(removed[d])))]
+                 "text": mask_pii(r["comment_text"]), "wrong": ""} for r in rnd.sample(removed[d], min(args.n, len(removed[d])))]
         out += [{"set": "kept", "destination": d, "comment_id": c["comment_id"], "reason": "",
                  "text": c["comment_text"], "wrong": ""} for c in rnd.sample(kept[d], min(args.n, len(kept[d])))]
     write_csv(QC, QC_COLS, out)
@@ -791,10 +819,17 @@ def cmd_recheck(args):
             elif a:
                 res["video_type"] += r["a_video_type"].strip().upper() != r["b_video_type"].strip().upper()
                 res["data_tier"] += r["a_data_tier"].strip().upper() != r["b_data_tier"].strip().upper()
+        both = [r for r in done if is_yes(r["a_keep"]) and is_yes(r["b_keep"])]
+        res["kappa_keep"] = kappa([(is_yes(r["a_keep"]), is_yes(r["b_keep"])) for r in done])
+        res["kappa_video_type"] = kappa([(r["a_video_type"].strip().upper(), r["b_video_type"].strip().upper())
+                                         for r in both])
+        res["both_keep"] = len(both)
         save_json(RECHECK_SCORE, res)
         print(f"Đã so {res['checked']} video. Bất đồng: giữ/loại {res['keep']}, loại video {res['video_type']}, "
               f"GOLD/POOL {res['data_tier']}. Thống nhất các ca bất đồng, sửa candidates (hoặc file sàng lọc), "
               f"rồi chạy lại finalize.")
+        print(f"Cohen's kappa: giữ/loại {res['kappa_keep']:.2f} ({len(done)} video); "
+              f"loại video {res['kappa_video_type'] or 0:.2f} ({len(both)} video cả hai giữ).")
         return
     if os.path.exists(RECHECK) and not args.force:
         sys.exit(f"{RECHECK} đã có (có thể B đã điền). --force để rút mẫu mới, --score để so kết quả.")
@@ -851,6 +886,8 @@ def cmd_log(args):
     L += ["", "## 2. Sàng lọc kép (người B xem lại)", ""]
     r = load_json(RECHECK_SCORE, None)
     L += [f"- Ngày so: {r['date']}; số video B xem lại: {r['checked']}",
+          f"- Cohen's kappa: giữ/loại {r.get('kappa_keep') or 0:.2f}; loại video {r.get('kappa_video_type') or 0:.2f} "
+          f"(trên {r.get('both_keep', '?')} video cả hai giữ)",
           f"- Bất đồng giữ/loại: {r['keep']} ({r['keep'] / r['checked']:.1%}); "
           f"loại video: {r['video_type']}; GOLD/POOL: {r['data_tier']}"] if r else \
         ["- Chưa có (chạy `recheck` rồi `recheck --score`)."]
@@ -867,10 +904,15 @@ def cmd_log(args):
     q = load_json(QC_SCORE, None)
     if q:
         L += [f"Ngày chấm: {q['date']}", "",
-              "| Điểm đến | Tập | Số mẫu | Sai | Tỷ lệ sai | r (có khía cạnh) | Chưa chấm |", "|---|---|---:|---:|---:|---:|---:|"]
+              "Mẫu bị loại không gồm bình luận trùng lặp (so khớp chính xác, có kiểm thử tự động). "
+              "ALL = gộp 6 điểm đến. KTC95% = khoảng tin cậy Wilson.", "",
+              "| Điểm đến | Tập | Số mẫu | Sai | Tỷ lệ sai | KTC95% | r (có khía cạnh) | Lộ thông tin cá nhân | Chưa chấm |",
+              "|---|---|---:|---:|---:|---|---:|---:|---:|"]
         L += [f"| {x['destination']} | {x['set']} | {x['n']} | {x['wrong']} | "
               f"{x['wrong'] / x['n'] if x['n'] else 0:.1%} | "
-              f"{format(x['aspect'] / x['n'], '.0%') if x['set'] == 'kept' and x['n'] else '—'} | {x.get('unchecked', 0)} |"
+              + ("{:.1%}–{:.1%}".format(*x["ci95"]) if x.get("ci95") else "—") + " | "
+              f"{format(x['aspect'] / x['n'], '.0%') if x['set'] == 'kept' and x['n'] else '—'} | "
+              f"{x.get('pii', '—') if x['set'] == 'kept' else '—'} | {x.get('unchecked', 0)} |"
               for x in q["rows"]]
     else:
         L.append("- Chưa có (chạy `qc` rồi `qc --score`).")

@@ -306,6 +306,10 @@ Mỗi người làm cùng một bộ việc, cho **điểm đến chính** và *
 
 Mỗi điểm đến có 100 dòng `removed` (bị loại) và 100 dòng `kept` (được giữ).
 
+Mẫu `removed` không gồm bình luận bị loại vì trùng lặp: luật này so khớp chính xác và đã có kiểm thử, còn người chấm không thấy bản trùng nên không chấm được. `qc --score` báo tỷ lệ sai kèm khoảng tin cậy 95% (Wilson), cả theo điểm đến và gộp 6 điểm đến (ALL); 100 mẫu chỉ chứng minh được < 5% khi có tối đa 1 lỗi, nên con số đưa vào bài báo là dòng ALL.
+
+**Cột `pii`** (chỉ dòng `kept`): đánh `x` nếu bình luận còn lộ tên người thường hoặc địa chỉ nhà riêng. Cột này đo tỷ lệ thông tin cá nhân lọt qua bước S3, vì S3 chỉ duyệt các dòng máy gắn cờ.
+
 **Cột `wrong`**: đánh `x` khi script quyết định sai, để trống khi đúng.
 
 | Tập | Đánh `x` khi | Ví dụ đánh `x` | Ví dụ **không** đánh `x` |
@@ -427,7 +431,7 @@ Nhận Sheet: trưa 03/12. **Hạn: 12:00 ngày 06/12.** Nên chia làm 2–3 bu
 
 - Mọi dòng của điểm đến mình có `b_keep`; trang Tiến độ bằng 0.
 - Ở cổng G2, CN chọn ngẫu nhiên 10 dòng của mỗi người để kiểm tra (mục 8.3).
-- Số bất đồng do `recheck --score` tính sẽ được ghi vào `qc_log.md`.
+- Số bất đồng và Cohen's kappa (giữ/loại; loại video) do `recheck --score` tính sẽ được ghi vào `qc_log.md`. Kappa của GOLD/POOL không tính, vì người A còn cân nhắc cân bằng kênh, năm, mùa.
 
 Bất đồng về GOLD/POOL là chuyện bình thường. Người A đã tính cả cân bằng kênh, năm, mùa khi chọn GOLD, còn người B chỉ nhìn từng video. Ở bước S5, ca đáng xử lý là ca B ghi `POOL` vì lý do nội dung cho một video đang là GOLD.
 
