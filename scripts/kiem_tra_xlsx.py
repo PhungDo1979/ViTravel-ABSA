@@ -29,6 +29,7 @@ PEOPLE = [("B1", "Bắc", "HALONG", "NHATRANG"), ("B2", "Bắc", "SAPA", "DALAT"
           ("T1", "Trung", "NHATRANG", "PHUQUOC"), ("T2", "Trung", "DALAT", "CANTHO"),
           ("N1", "Nam", "PHUQUOC", "HALONG"), ("N2", "Nam", "CANTHO", "SAPA")]
 CODES = [p[0] for p in PEOPLE]
+NAMES = {"B1": "Nguyễn Thành Đức", "B2": "Định", "T1": "Thái Dương", "T2": "Ngọc Bích", "N1": "Hùng Võ", "N2": "Nghiệp"}
 MAIN = {p[2]: p[0] for p in PEOPLE}
 REVIEW = {p[3]: p[0] for p in PEOPLE}
 REASON = {"other_language": "Tiếng nước ngoài", "repeat_in_video": "Lặp lại trong cùng video",
@@ -312,7 +313,7 @@ def guide_sheet(g, data):
         line(h)
 
     heading("Phân công và tiến độ (cột \"Còn lại\" tự đếm, về 0 là xong)")
-    head = ["Mã", "Tên (chủ nhiệm điền)", "Miền", "S2 Chấm QC", "S3 Che thông tin", "S4 Xem lại video",
+    head = ["Mã", "Tên", "Miền", "S2 Chấm QC", "S3 Che thông tin", "S4 Xem lại video",
             "S6", "Còn lại S2", "Còn lại S3", "Còn lại S4"]
     r0 = grid(head, [])
     for i, (code, region, main, other) in enumerate(PEOPLE, r0 + 1):
@@ -325,7 +326,7 @@ def guide_sheet(g, data):
             col = lambda k: letter(spec.index(k) + 1)  # noqa: E731
             return (f"=COUNTIFS('{tab}'!{col('who')}:{col('who')},\"{code}\","
                     f"'{tab}'!{col(SHEETS[tab]['done'])}:{col(SHEETS[tab]['done'])},\"\")")
-        vals = [code, None, region, span("S2 Chấm QC"), span("S3 Che thông tin"), span("S4 Xem lại video"),
+        vals = [code, NAMES.get(code), region, span("S2 Chấm QC"), span("S3 Che thông tin"), span("S4 Xem lại video"),
                 "7 video" if code == "N1" else "—", left("S2 Chấm QC"), left("S3 Che thông tin"), left("S4 Xem lại video")]
         for j, v in enumerate(vals, 1):
             put(g, i, j, v, formula=j >= 8, border=THIN, alignment=Alignment(wrap_text=True, vertical="center",

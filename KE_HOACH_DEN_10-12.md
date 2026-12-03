@@ -21,12 +21,12 @@ Cách đọc tệp này:
 | Mã | Tên | Nhóm | Điểm đến chính (người A) | Điểm đến xem lại (người B) |
 |---|---|---|---|---|
 | CN | | Chủ nhiệm | — | — |
-| B1 | | Bắc | Hạ Long (HALONG) | Nha Trang (NHATRANG) |
-| B2 | | Bắc | Sa Pa (SAPA) | Đà Lạt (DALAT) |
-| T1 | | Trung | Nha Trang (NHATRANG) | Phú Quốc (PHUQUOC) |
-| T2 | | Trung | Đà Lạt (DALAT) | Cần Thơ (CANTHO) |
-| N1 | | Nam | Phú Quốc (PHUQUOC) | Hạ Long (HALONG) |
-| N2 | | Nam | Cần Thơ (CANTHO) | Sa Pa (SAPA) |
+| B1 | Nguyễn Thành Đức | Bắc | Hạ Long (HALONG) | Nha Trang (NHATRANG) |
+| B2 | Định | Bắc | Sa Pa (SAPA) | Đà Lạt (DALAT) |
+| T1 | Thái Dương | Trung | Nha Trang (NHATRANG) | Phú Quốc (PHUQUOC) |
+| T2 | Ngọc Bích | Trung | Đà Lạt (DALAT) | Cần Thơ (CANTHO) |
+| N1 | Hùng Võ | Nam | Phú Quốc (PHUQUOC) | Hạ Long (HALONG) |
+| N2 | Nghiệp | Nam | Cần Thơ (CANTHO) | Sa Pa (SAPA) |
 | MH | | Mô hình | — | — |
 | NT | | Nghiệm thu | — | — |
 
