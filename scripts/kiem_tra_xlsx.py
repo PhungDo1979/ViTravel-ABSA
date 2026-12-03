@@ -27,7 +27,8 @@ NAME = {"HALONG": "Hạ Long", "SAPA": "Sa Pa", "NHATRANG": "Nha Trang", "DALAT"
 # (mã trong plan, tên, điểm đến chính: S2 + S3, điểm đến xem lại: S4) — mục 1 của plan
 PEOPLE = [("B1", "Đức", "HALONG", "NHATRANG"), ("B2", "Định", "SAPA", "DALAT"),
           ("T1", "Thái Dương", "NHATRANG", "PHUQUOC"), ("T2", "Ngọc Bích", "DALAT", "CANTHO"),
-          ("N1", "Hùng Võ", "PHUQUOC", "HALONG"), ("N2", "Nghiệp", "CANTHO", "SAPA")]
+          ("N1", "Hùng Võ", "PHUQUOC", "SAPA"), ("N2", "Nghiệp", "CANTHO", "HALONG")]
+# 03/12: đổi N1/N2 ở S4 vì Hùng Võ đã phụ sàng lọc Hạ Long (không độc lập)
 NAMES = [p[1] for p in PEOPLE]
 MAIN = {p[2]: p[1] for p in PEOPLE}
 REVIEW = {p[3]: p[1] for p in PEOPLE}

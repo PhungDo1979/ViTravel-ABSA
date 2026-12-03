@@ -25,14 +25,15 @@ Cách đọc tệp này:
 | B2 | Định | Bắc | Sa Pa (SAPA) | Đà Lạt (DALAT) |
 | T1 | Thái Dương | Trung | Nha Trang (NHATRANG) | Phú Quốc (PHUQUOC) |
 | T2 | Ngọc Bích | Trung | Đà Lạt (DALAT) | Cần Thơ (CANTHO) |
-| N1 | Hùng Võ | Nam | Phú Quốc (PHUQUOC) | Hạ Long (HALONG) |
-| N2 | Nghiệp | Nam | Cần Thơ (CANTHO) | Sa Pa (SAPA) |
+| N1 | Hùng Võ | Nam | Phú Quốc (PHUQUOC) | Sa Pa (SAPA) |
+| N2 | Nghiệp | Nam | Cần Thơ (CANTHO) | Hạ Long (HALONG) |
 | MH | | Mô hình | — | — |
 | NT | | Nghiệm thu | — | — |
 
 Ghi chú:
 
 - Xem lại theo vòng: Bắc xem phần của Trung, Trung xem phần của Nam, Nam xem phần của Bắc. Không ai xem lại điểm đến do chính nhóm mình sàng lọc.
+- **Không ai xem lại điểm đến mà mình từng phụ sàng lọc.** 03/12: Hùng Võ đã phụ lọc Hạ Long nên N1 và N2 đổi điểm đến xem lại (N1 → Sa Pa, N2 → Hạ Long).
 - Nếu nhóm nào chỉ có 1 người, người đó nhận cả 2 điểm đến chính và 2 điểm đến xem lại của nhóm.
 - MH là người phụ trách code benchmark (việc P5). Nếu CN kiêm luôn thì ghi "CN".
 - NT là người nghiệm thu, **không phải CN**: thầy hướng dẫn hoặc một thành viên không chạy script. NT chỉ đọc bằng chứng và ghi kết quả vào `meta/nghiem_thu.md`, không sửa dữ liệu. Mục 8 nói rõ cách làm.
@@ -368,8 +369,8 @@ Mọi dòng trong bảng ví dụ trên đều có `done` = x.
 | B2 | Đà Lạt | 91 | ~1 giờ 50 phút |
 | T1 | Phú Quốc | 49 | ~1 giờ |
 | T2 | Cần Thơ | 48 | ~1 giờ |
-| N1 | Hạ Long | 95 | ~1 giờ 55 phút |
-| N2 | Sa Pa | 55 | ~1 giờ 5 phút |
+| N1 | Sa Pa | 55 | ~1 giờ 5 phút |
+| N2 | Hạ Long | 95 | ~1 giờ 55 phút |
 
 Nhận Sheet: trưa 03/12. **Hạn: 12:00 ngày 06/12.** Nên chia làm 2–3 buổi, mỗi buổi không quá 45 phút để giữ tập trung.
 
@@ -437,7 +438,7 @@ Bất đồng về GOLD/POOL là chuyện bình thường. Người A đã tính
 
 ### S5. Thống nhất bất đồng (06/12, 13:00 – 18:00)
 
-CN tô vàng các dòng bất đồng trên Sheet recheck. Mỗi điểm đến có một cặp: **A** là người có điểm đến đó là điểm đến chính, **B** là người có điểm đến đó là điểm đến xem lại. Ví dụ Hạ Long: A = B1, B = N1.
+CN tô vàng các dòng bất đồng trên Sheet recheck. Mỗi điểm đến có một cặp: **A** là người có điểm đến đó là điểm đến chính, **B** là người có điểm đến đó là điểm đến xem lại. Ví dụ Hạ Long: A = B1, B = N2.
 
 1. A bỏ ẩn cột `a_*` trong chế độ xem bộ lọc của mình. Lúc này B đã điền xong nên không còn ảnh hưởng.
 2. A và B trao đổi bằng nhận xét trên dòng đó. Nếu trên 10 dòng bất đồng thì gọi nhau 15 phút.
@@ -648,8 +649,8 @@ CN ghi kết quả từng người vào `meta/nghiem_thu.md`, theo dạng `B1 | 
 | B2 | S2 + S3 Sa Pa; S4 Đà Lạt; S5 Sa Pa (vai A) và Đà Lạt (vai B); đăng nhập Label Studio |
 | T1 | S2 + S3 Nha Trang; S4 Phú Quốc; S5 Nha Trang (vai A) và Phú Quốc (vai B); đăng nhập Label Studio |
 | T2 | S2 + S3 Đà Lạt; S4 Cần Thơ; S5 Đà Lạt (vai A) và Cần Thơ (vai B); đăng nhập Label Studio |
-| N1 | S6; S2 + S3 Phú Quốc; S4 Hạ Long; S5 Phú Quốc (vai A) và Hạ Long (vai B); đăng nhập Label Studio |
-| N2 | S2 + S3 Cần Thơ; S4 Sa Pa; S5 Cần Thơ (vai A) và Sa Pa (vai B); đăng nhập Label Studio |
+| N1 | S6; S2 + S3 Phú Quốc; S4 Sa Pa; S5 Phú Quốc (vai A) và Sa Pa (vai B); đăng nhập Label Studio |
+| N2 | S2 + S3 Cần Thơ; S4 Hạ Long; S5 Cần Thơ (vai A) và Hạ Long (vai B); đăng nhập Label Studio |
 | MH | P5: pipeline chạy hết trên dữ liệu giả, hoặc đã ghi rõ phần còn thiếu |
 
 **Chuẩn bị**
