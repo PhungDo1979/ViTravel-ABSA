@@ -13,7 +13,7 @@ vitravel_collect.py — Thu thập dữ liệu ViTravel-ABSA qua YouTube Data AP
   python scripts/vitravel_collect.py recheck [--score]      # sàng lọc kép: người B xem lại ~20% video
   python scripts/vitravel_collect.py qc [--score]
   python scripts/vitravel_collect.py log                    # tạo/cập nhật meta/qc_log.md
-  python scripts/vitravel_collect.py pilot --n 300 [--seed 42]
+  python scripts/vitravel_collect.py pilot --n 300 [--seed 42] [--max-per-channel 10]
 
 Chỉ dùng thư viện chuẩn (Python >= 3.8). Đặt cùng thư mục với validate_absa.py.
 API key: biến môi trường YT_API_KEY (hoặc dòng YT_API_KEY=... trong tệp .env của thư mục làm việc).
@@ -478,18 +478,22 @@ def cmd_collect(args):
 # Sửa các biểu thức dưới đây nếu QC thấy loại nhầm nhiều, rồi chạy lại clean.
 URL_RE = re.compile(r"https?://\S+|www\.\S+|\b[\w-]+\.(?:com|vn|net|org|me|ly|gl|io|link)(?:/\S*)?\b", re.I)
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-PHONE_RE = re.compile(r"(?<!\d)(?:\+84|84|0)(?:[\s.\-]?\d){9,10}(?!\d)")
+PHONE_RE = re.compile(r"(?<!\d)(?:\(?\+?84\)?|0)(?:[\s.\-]?\d){9,10}(?!\d)")  # nhận cả (+84), (84)
 ADS_RE = re.compile(
     r"kiếm tiền|kiem tien|thu nhập thụ động|việc làm (?:online|tại nhà)|làm việc tại nhà|inbox ngay|"
     r"sub chéo|sub cheo|sub lại|sub cho (?:mình|em|tui|mk)|"
     r"(?:đăng ký|đăng kí|dang ky|ghé|ghe|ủng hộ|ung ho|theo dõi) kênh (?:của )?(?:mình|em|tui|mk|minh)|"
     r"ghé (?:qua )?kênh|follow (?:mình|em|mk) (?:nhé|nha|với)|nhận quà|giveaway|"
-    r"tiền ảo|tien ao|crypto|forex|cá cược|nhà cái|casino|vay tiền|vay vốn", re.I)
+    r"tiền ảo|tien ao|crypto|forex|cá cược|nhà cái|casino|vay tiền|vay vốn|khách có nhu cầu vay", re.I)
 SELL_RE = re.compile(
     r"bên (?:mình|em|tôi|mk|minh) (?:có|nhận|chuyên|cung cấp|bán|cho thuê)|nhận (?:đặt|book|làm) (?:tour|phòng|vé)|"
     r"chuyên (?:cung cấp|tour|cho thuê)|cho thuê|cho thue|giá (?:tốt|rẻ nhất|ưu đãi|sốc)|khuyến mãi|ưu đãi|"
-    r"combo|đặt tour|book tour", re.I)
+    r"combo|đặt tour|book tour|(?:chuyên|hỗ trợ) đặt (?:phòng|vé)|cung cấp voucher|"
+    r"(?:nói|báo) (?:là )?xem kênh[^.!?\n]*được giảm \d", re.I)
 CONTACT_RE = re.compile(r"liên hệ|lien he|\blh\b|inbox|\bib\b|zalo|hotline|sđt|\bsdt\b|nhắn tin|fanpage|website", re.I)
+SALES_REDIRECT_RE = re.compile(
+    r"\bnhắn\s+(?:tin\s+)?(?:ad\b|zalo\s+(?:ad|sđt|sdt|số điện thoại)\b)"
+    r"[^!?\n]*\b(?:hỗ trợ|tư vấn)\b", re.I)
 # ponytail: chỉ bắt @handle không dấu cách; tên hiển thị kiểu cũ "@Nguyễn Văn A" chỉ che được từ đầu
 MENTION_RE = re.compile(r"(?<![\w.])@[\w.\-]+")
 PII_RE = re.compile(
@@ -548,8 +552,13 @@ def removal_reason(text):
         return "link_only"
     if ADS_RE.search(text):
         return "spam_ads"
-    if SELL_RE.search(text) and (CONTACT_RE.search(text) or PHONE_RE.search(text) or EMAIL_RE.search(text)
-                                 or URL_RE.search(text)):
+    has_phone = PHONE_RE.search(text)
+    if SELL_RE.search(text) and (CONTACT_RE.search(text) or has_phone or EMAIL_RE.search(text) or URL_RE.search(text)):
+        return "travel_ad_contact"
+    if has_phone and SALES_REDIRECT_RE.search(text):
+        return "travel_ad_contact"
+    # Khối liên hệ của đơn vị kinh doanh, kèm hotline và một kênh chính thức khác.
+    if has_phone and re.search(r"\bhotline\b", text, re.I) and (URL_RE.search(text) or EMAIL_RE.search(text)):
         return "travel_ad_contact"
     if other_language(text):
         return "other_language"
@@ -627,7 +636,7 @@ def cmd_clean(args):
                             "reason": reason, "comment_text": text})
             continue
         stats[(v["destination"], "kept")] += 1
-        masked = masks.get(c["id"]) or mask_pii(text)
+        masked = mask_pii(masks.get(c["id"]) or text)
         if masked != text:
             stats[(v["destination"], "pii_masked")] += 1
         if c["id"] not in masks and PII_RE.search(masked):
@@ -754,11 +763,18 @@ def cmd_qc(args):
                 asp[k] += bool((r.get("aspect") or "").strip())
                 pii[k] += bool((r.get("pii") or "").strip())
         for k in sorted(set(tot) | set(todo), key=lambda k: (k[0] == "ALL", k)):
-            rate, (lo, hi) = (bad[k] / tot[k] if tot[k] else 0), wilson(bad[k], tot[k])
+            if not tot[k]:
+                print(f"  {k[0]:10s} {k[1]:8s} chưa có tỷ lệ sai  ! {todo[k]} dòng chưa chấm")
+                continue
+            rate, (lo, hi) = bad[k] / tot[k], wilson(bad[k], tot[k])
             print(f"  {k[0]:10s} {k[1]:8s} {tot[k]:4d} mẫu, sai {bad[k]:3d} ({rate:.1%}, KTC95% {lo:.1%}–{hi:.1%})"
                   f"{'  ! ≥ 5%' if rate >= 0.05 else ''}{f'  ! {todo[k]} dòng chưa chấm' if todo[k] else ''}")
-        lo, hi = wilson(pii[("ALL", "kept")], tot[("ALL", "kept")])
-        print(f"  Thông tin cá nhân lọt qua (tập kept): {pii[('ALL', 'kept')]}/{tot[('ALL', 'kept')]} (KTC95% {lo:.1%}–{hi:.1%})")
+        kept_n, kept_pii = tot[("ALL", "kept")], pii[("ALL", "kept")]
+        if kept_n:
+            lo, hi = wilson(kept_pii, kept_n)
+            print(f"  Thông tin cá nhân lọt qua (tập kept): {kept_pii}/{kept_n} (KTC95% {lo:.1%}–{hi:.1%})")
+        else:
+            print("  Thông tin cá nhân lọt qua (tập kept): chưa có dòng đã chấm.")
         for d in sorted({d for d, s in tot if s == "kept"}):
             print(f"  {d:10s} r (tỷ lệ bình luận có khía cạnh, tập kept) = {asp[(d, 'kept')] / tot[(d, 'kept')]:.0%}")
         wrong = Counter(r["reason"] for r in rows if r["set"] == "removed" and r["wrong"].strip())
@@ -909,10 +925,10 @@ def cmd_log(args):
               "| Điểm đến | Tập | Số mẫu | Sai | Tỷ lệ sai | KTC95% | r (có khía cạnh) | Lộ thông tin cá nhân | Chưa chấm |",
               "|---|---|---:|---:|---:|---|---:|---:|---:|"]
         L += [f"| {x['destination']} | {x['set']} | {x['n']} | {x['wrong']} | "
-              f"{x['wrong'] / x['n'] if x['n'] else 0:.1%} | "
-              + ("{:.1%}–{:.1%}".format(*x["ci95"]) if x.get("ci95") else "—") + " | "
+              f"{format(x['wrong'] / x['n'], '.1%') if x['n'] else '—'} | "
+              + ("{:.1%}–{:.1%}".format(*x["ci95"]) if x['n'] and x.get("ci95") else "—") + " | "
               f"{format(x['aspect'] / x['n'], '.0%') if x['set'] == 'kept' and x['n'] else '—'} | "
-              f"{x.get('pii', '—') if x['set'] == 'kept' else '—'} | {x.get('unchecked', 0)} |"
+              f"{x.get('pii', '—') if x['set'] == 'kept' and x['n'] else '—'} | {x.get('unchecked', 0)} |"
               for x in q["rows"]]
     else:
         L.append("- Chưa có (chạy `qc` rồi `qc --score`).")
@@ -953,14 +969,22 @@ def cmd_pilot(args):
     for i, d in enumerate(dests):
         quota = args.n // len(dests) + (i < args.n % len(dests))
         buckets = [strata[d][t] for t in sorted(strata[d])]
+        per_channel = Counter()
         got = 0
         while got < quota and any(buckets):
             for b in buckets:  # lần lượt từng loại video để trải đều
-                while b and per_video[b[-1]["video_id"]] >= args.max_per_video:
+                while b:
+                    vid = b[-1]["video_id"]
+                    channel = vinfo[vid]["channel_id"]
+                    if per_video[vid] < args.max_per_video and (
+                        args.max_per_channel is None or per_channel[channel] < args.max_per_channel
+                    ):
+                        break
                     b.pop()
                 if b and got < quota:
                     c = b.pop()
                     per_video[c["video_id"]] += 1
+                    per_channel[vinfo[c["video_id"]]["channel_id"]] += 1
                     picked.append(dict(c, annotation_round=0, selection_strategy="STRATIFIED"))
                     got += 1
         if got < quota:
@@ -1004,6 +1028,7 @@ def main():
     p = sub.add_parser("pilot")
     p.add_argument("--n", type=int, default=300)
     p.add_argument("--max-per-video", type=int, default=10)
+    p.add_argument("--max-per-channel", type=int, help="số bình luận tối đa từ một kênh trong mỗi điểm đến")
     p.add_argument("--seed", type=int, default=42)
     a = ap.parse_args()
     {"init": cmd_init, "search": cmd_search, "finalize": cmd_finalize, "collect": cmd_collect, "clean": cmd_clean,

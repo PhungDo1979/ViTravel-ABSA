@@ -64,3 +64,9 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 - Cảnh báo của report được chấp nhận và lý do:
 - Điểm đến dự phòng đã dùng (nếu có):
 - Ghi chú khác:
+
+### Kiểm tra ngày 06/12/2026
+
+- Bản dữ liệu 03/12 có 582/196.975 bình luận giữ mang `[PHONE]` hoặc `[EMAIL]`, trên tổng 7.667 dòng được che theo mọi nhóm. Kiểm tra mẫu 50 dòng phát hiện mẫu quảng cáo lọt qua và một bình luận còn hai số dạng `(+84)` trong snapshot cũ. Đã chạy thử quy tắc hiện tại và mở rộng nhóm quảng cáo.
+- Lần chạy thử giữ 196.919/202.328 bình luận, loại thêm 56 so với snapshot 03/12. `report` xác nhận cả sáu điểm đến đạt chỉ tiêu GOLD sau cap, Phú Quốc còn 2.744 bình luận. Kết quả này lấy từ bản sao.
+- QC của nhóm chưa có bản đã điền tại chỗ. Kiểm tra sơ bộ 25 dòng `kept` mỗi điểm đến phát hiện 1 ca giữ nhầm ở Nha Trang và 1 ở Sa Pa. Chờ nhập kết quả của nhóm, kiểm tra lại dữ liệu sau sửa và ghi số nghiệm thu. [Kế hoạch và kết quả chi tiết](../KE_HOACH_DU_AN.md)

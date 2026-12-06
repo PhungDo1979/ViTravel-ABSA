@@ -11,6 +11,7 @@
 | `scripts/validate_absa.py`, `scripts/absa_labelstudio.py` | Script của hướng dẫn gán nhãn (kiểm tra dữ liệu, cầu nối Label Studio) |
 | `scripts/test_vitravel_collect.py` | Kiểm thử offline: `python scripts/test_vitravel_collect.py` |
 | `GUIDE_CRAWLING.md` | Hướng dẫn duy nhất cho thu thập, sàng lọc, làm sạch, nghiệm thu |
+| [Kế hoạch toàn dự án](KE_HOACH_DU_AN.md) | Tiến độ từ 06/12, kết quả kiểm tra dữ liệu, các mốc Paper 1 và bàn giao POOL cho Mục tiêu 2–3 |
 | `KE_HOACH_DEN_10-12.md` | Master plan giai đoạn chuẩn bị 02–10/12: lịch theo ngày, sản phẩm, rủi ro và phương án xử lý |
 | `THONG_KE_CRAWL.md` | Nhật ký các lượt crawl (số liệu theo ngày) |
 | `screening/` | File sàng lọc đã điền (tập GOLD/POOL) |

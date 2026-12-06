@@ -1,5 +1,6 @@
 .env
 .venv/
+.pytest_cache/
 __pycache__/
 *.pyc
 *.tmp
@@ -8,9 +9,7 @@ raw/
 private/
 clean/
 tasks_*.json
-
-
-# CLAUDE
 CLAUDE.md
+
 # file kiểm tra chứa bình luận: chỉ lên Google Drive trường, không lên GitHub
 screening/ViTravel_Kiem_tra*.xlsx

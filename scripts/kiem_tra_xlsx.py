@@ -92,7 +92,7 @@ HELP = {
          "•  Chỉ với dòng GIỮ:  \"Nói về điểm đến?\" x nếu có nhắc cảnh, đồ ăn, giá, dịch vụ, chỗ ở, đi lại, thời tiết, "
          "con người.  \"Lộ tên/địa chỉ?\" x nếu còn tên người thường hoặc địa chỉ nhà (hiếm gặp).\n"
          "•  Đã đọc: x cho mọi dòng bạn đọc xong, kể cả dòng máy làm đúng."),
-    T3: ("Máy đã che số điện thoại và email. Các bình luận dưới đây có thể còn tên người hoặc địa chỉ nhà, "
+    T3: ("Máy đã che phần lớn số điện thoại và email (thấy số hoặc email còn sót thì thay bằng [PHONE], [EMAIL]). Các bình luận dưới đây có thể còn tên người hoặc địa chỉ nhà, "
          "nhưng phần lớn là báo nhầm.\n"
          "•  Cần che: chép nguyên bình luận sang cột \"Bản đã che\", thay tên người thường bằng [PERSON], "
          "địa chỉ nhà bằng [ADDRESS].  Vd: \"Mình tên Lan, nhà ở hẻm 12 Trần Phú\" → \"Mình tên [PERSON], nhà ở [ADDRESS]\".\n"

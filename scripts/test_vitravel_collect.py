@@ -1,26 +1,33 @@
 """Kiểm thử offline (giả lập YouTube API): python scripts/test_vitravel_collect.py"""
 import argparse
 import csv
-import json
 import os
 import tempfile
+from unittest.mock import patch
 
 import vitravel_collect as vc
 
 
 def test_rules():
     keep = ["Đẹp quá", "😍😍😍", "Hello mọi người!", "dep qua di", "Video quay bằng máy gì vậy?",
-            "kkkkkk", "Khách sạn này phục vụ quá tệ.", "Tour Phú Quốc bao nhiêu tiền vậy ạ"]
+            "kkkkkk", "Khách sạn này phục vụ quá tệ.", "Tour Phú Quốc bao nhiêu tiền vậy ạ",
+            "Taxi điện đi rất êm, bạn gọi hãng ở số 0912 345 678 nhé."]
     drop = {"Kiếm tiền online tại nhà, inbox ngay!": "spam_ads",
             "Tour Phú Quốc bên mình giá tốt, liên hệ 0912 345 678 đặt tour!": "travel_ad_contact",
             "So beautiful, I want to go there!": "other_language",
             "https://example.com/abc": "link_only", "abcxyz123": "gibberish", "asdfghjkl": "gibberish",
-            "Nhớ ghé kênh mình nha mọi người": "spam_ads", "とても綺麗ですね": "other_language"}
+            "Nhớ ghé kênh mình nha mọi người": "spam_ads", "とても綺麗ですね": "other_language",
+            "Liên hệ 0912 345 678 để hỗ trợ đặt phòng ạ": "travel_ad_contact",
+            "Nhắn Zalo sđt: 0912 345 678 để được hỗ trợ chi tiết nhé!": "travel_ad_contact",
+            "Hotline: 0912 345 678. Email: hotel@example.com": "travel_ad_contact",
+            "Khách có nhu cầu vay liên hệ 0912 345 678": "spam_ads"}
     for t in keep:
         assert vc.removal_reason(t) is None, t
     for t, r in drop.items():
         assert vc.removal_reason(t) == r, (t, vc.removal_reason(t))
     assert vc.mask_pii("gọi 0912.345.678 hoặc a.b@gmail.com") == "gọi [PHONE] hoặc [EMAIL]"
+    assert vc.mask_pii("Gọi (+84) 91 234 5678") == "Gọi [PHONE]"
+    assert vc.mask_pii("Giá 1.500.000.000 đồng") == "Giá 1.500.000.000 đồng"
     assert vc.mask_pii("@lan-nguyen99 đúng rồi") == "[USER] đúng rồi"
     assert vc.parse_duration("PT1H2M3S") == 3723 and vc.parse_duration("PT45S") == 45
 
@@ -55,9 +62,17 @@ def fake_call(self, endpoint, cost, **p):
 
 
 def test_flow():
-    os.chdir(tempfile.mkdtemp())
-    os.environ["YT_API_KEY"] = "x"
-    vc.Api.call = fake_call
+    cwd = os.getcwd()
+    with tempfile.TemporaryDirectory(prefix="vitravel-test-") as workspace, \
+            patch.dict(os.environ, {"YT_API_KEY": "x"}), patch.object(vc.Api, "call", fake_call):
+        os.chdir(workspace)
+        try:
+            run_flow()
+        finally:
+            os.chdir(cwd)
+
+
+def run_flow():
     ns = argparse.Namespace
     vc.cmd_init(ns())
     vc.cmd_search(ns(dest=["HALONG"], pages=2, keywords=["du lịch"], by_year=None))
@@ -144,9 +159,11 @@ def test_flow():
     assert "Bất đồng giữ/loại: 1 (50.0%)" in log and "| HALONG | removed | 1 | 1 | 100.0% | 20.7%–100.0% | — | — | 0 |" in log
     assert "Số bình luận che tay: 1" in log  # bản "đã xem, không che" không tính
     assert log.count("- ghi tay") == 1 and log.count("## Ghi chú thủ công") == 1
-    vc.cmd_pilot(ns(n=4, max_per_video=3, seed=1))
+    vc.cmd_pilot(ns(n=4, max_per_video=3, max_per_channel=None, seed=1))
     pilot = vc.read_jsonl("clean/pilot_4.jsonl")
     assert len(pilot) == 3 and pilot[0]["selection_strategy"] == "STRATIFIED"
+    vc.cmd_pilot(ns(n=4, max_per_video=3, max_per_channel=2, seed=1))
+    assert len(vc.read_jsonl("clean/pilot_4.jsonl")) == 2
     print("OK")
 
 

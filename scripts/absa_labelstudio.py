@@ -29,7 +29,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from validate_absa import (CATEGORIES, TARGETS, COMMENT_TYPES, SARCASM, DIALECT_LABELS,
-                               CONTEXT_SOURCES, TOP_FIELDS, META_FIELDS)
+                               TOP_FIELDS, META_FIELDS)
 except ImportError:
     sys.exit("Không tìm thấy validate_absa.py. Hãy đặt absa_labelstudio.py cùng thư mục với validate_absa.py.")
 
