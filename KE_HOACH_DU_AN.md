@@ -66,7 +66,11 @@ Vòng QC dùng quy tắc S2 với đủ `done`, `wrong`, `aspect` và `pii`. Ch�
 
 ### Bàn giao cho đợt gán nhãn thử
 
-**Trạng thái 09/12.** Đã nhập kết quả nhóm, QC đạt dưới 5% ở mọi điểm đến, hàng đợi `review_pii.csv` trống, S5 đã chốt, pilot 300 và `tasks_pilot.json` đã tạo. Hash snapshot ghi trong `meta/qc_log.md`. `qc --score` nay đếm cả dòng chưa chấm ở dòng ALL; 9 dòng `removed` bị sót trước đó đã được CN chấm ngày 09/12, cả 9 loại đúng, `removed` ALL sai 12/552 = 2,2%. G3 còn commit freeze và bản sao lưu 3. `meta/nghiem_thu.md` do NT điền.
+**Trạng thái 09/12.** Đã nhập kết quả nhóm, QC đạt dưới 5% ở mọi điểm đến, hàng đợi `review_pii.csv` trống, S5 đã chốt, pilot 300 và `tasks_pilot.json` đã tạo. Hash snapshot ghi trong `meta/qc_log.md`. `qc --score` nay đếm cả dòng chưa chấm ở dòng ALL; 9 dòng `removed` bị sót trước đó đã được CN chấm ngày 09/12, cả 9 loại đúng, `removed` ALL sai 12/552 = 2,2%. G3 còn bản sao lưu 3.
+
+**Label Studio (P4), 09/12.** Đã chạy thử đầu-cuối trên Label Studio 1.23.0: tạo dự án từ `label_config.xml`, import, gán thử, export, `absa_labelstudio.py export`, `validate_absa.py` ĐẠT. Phát hiện và sửa lỗi span chạm emoji cuối câu bị lệch chỉ số UTF-16 (có test). Mỗi người gán một dự án riêng 300 task để κ đo độc lập; tạo bằng `scripts/labelstudio_pilot_projects.py`. Partner dựng trên VM theo [hướng dẫn deploy](docs/DEPLOY_LABEL_STUDIO.md). Đặt trên VM đám mây là đổi R8: CN ghi quyết định này và sửa câu về nơi đặt Label Studio trong hồ sơ P2 trước khi nộp.
+
+Việc G4 còn mở: partner dựng VM, chạy script, gửi link mời; 9 người đăng ký và nhắn "đăng nhập OK"; CN nộp P2, gửi P3 (bản nháp đã cập nhật số liệu 09/12 trong `docs/ban_nhap_02-12.md`); MH chạy P5; CN xác nhận P6. Việc nào chưa xong đến buổi họp 10/12 thì ghi người làm và hạn mới tại đây, không chặn đào tạo 11/12. `meta/nghiem_thu.md` do NT điền.
 
 1. CN tải workbook/Sheet mới nhất về, nhập bằng `scripts/kiem_tra_xlsx.py import`, chạy `qc --score` và `recheck --score`, rồi lưu kết quả của snapshot đang giao nhóm. Áp kết quả S5/S6 theo runbook. Duyệt hoàn tất `review_pii.csv` và kiểm tra các ca lộ PII phát hiện khi chấm QC.
 2. Chạy `clean` hoặc `apply-review` sau khi nhập bản che tay, rồi `report`. Lưu mẫu và kết quả QC cũ trước khi rút lại bằng `qc --force` cho bản đã sửa. Chấm lại trên dữ liệu sẽ nghiệm thu, chạy `log`, lưu phiên bản quy tắc và xác nhận GOLD trước khi khóa. Kết quả thử trong tài liệu này vẫn dùng bản sao.

@@ -162,7 +162,7 @@ def resolve_span(text, value, where):
     s, e, t = value.get("start"), value.get("end"), value.get("text")
     if not isinstance(s, int) or not isinstance(e, int):
         raise ConvertError(f"{where}: vùng không có start/end dạng số (kiểm tra granularity của thẻ Text)")
-    if t is None or text[s:e] == t:
+    if t is None or (e <= len(text) and text[s:e] == t):  # e > len: chỉ số UTF-16 (emoji), cắt chuỗi không báo lỗi
         return s, e
     conv = utf16_to_py(text, s, e)  # văn bản có emoji: Label Studio dùng chỉ số UTF-16
     if conv and text[conv[0]:conv[1]] == t:

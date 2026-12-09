@@ -9,6 +9,7 @@
 | `scripts/vitravel_collect.py` | Tìm video, chốt video, thu bình luận, làm sạch, kiểm tra mẫu (`qc`), sàng lọc kép (`recheck`), biên bản (`log`), report, rút mẫu pilot (Phần II, III, mục 10.7) |
 | `scripts/screening_xlsx.py` | Xuất/nhập file Excel sàng lọc video chia cho 3 nhóm |
 | `scripts/validate_absa.py`, `scripts/absa_labelstudio.py` | Script của hướng dẫn gán nhãn (kiểm tra dữ liệu, cầu nối Label Studio) |
+| `scripts/labelstudio_pilot_projects.py`, [`docs/DEPLOY_LABEL_STUDIO.md`](docs/DEPLOY_LABEL_STUDIO.md) | Dựng Label Studio cho nhóm, tạo 6 dự án pilot, sao lưu, export |
 | `scripts/test_vitravel_collect.py` | Kiểm thử offline: `python scripts/test_vitravel_collect.py` |
 | `GUIDE_CRAWLING.md` | Hướng dẫn duy nhất cho thu thập, sàng lọc, làm sạch, nghiệm thu |
 | [Kế hoạch toàn dự án](KE_HOACH_DU_AN.md) | Tiến độ từ 06/12, kết quả kiểm tra dữ liệu, các mốc Paper 1 và bàn giao POOL cho Mục tiêu 2–3 |

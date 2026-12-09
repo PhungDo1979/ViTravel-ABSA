@@ -12,10 +12,11 @@ Kính gửi [thầy/cô],
 
 Nhóm ViTravel-ABSA xin báo cáo tiến độ và xin lịch góp ý cho bài báo 1 (bộ dữ liệu ABSA bình luận YouTube du lịch). Bài dự kiến nộp tạp chí *Language Resources and Evaluation* trước **31/03/2027**.
 
-Tiến độ đến 02/12/2026:
+Tiến độ đến 09/12/2026:
 
-- Đã sàng lọc xong 2.129 video. Giữ 1.489 video cho 6 điểm đến (203 GOLD, 1.286 POOL); mỗi điểm đến có 25–28 kênh GOLD, trải ≥ 3 năm, đủ 4 mùa và 6 loại video.
-- Đã thu xong bình luận của 203 video GOLD (74.399 bình luận) và làm sạch lần đầu: mỗi điểm đến có 2.745–4.306 bình luận GOLD sạch, đều vượt mục tiêu 2.500. Đang thu phần POOL. Dữ liệu sẽ khóa ngày 08/12; đào tạo người gán nhãn bắt đầu 11/12/2026.
+- Đã sàng lọc tay video cho 6 điểm đến và giữ 1.495 video (196 GOLD để gán nhãn, 1.299 POOL chưa gán). Mỗi điểm đến có 24–29 kênh GOLD, trải ≥ 7 năm, đủ 4 mùa và 6 loại video; một người thứ hai ở miền khác xem lại độc lập 426 video (Cohen's kappa giữ/loại 0,54), các ca bất đồng đã được thống nhất.
+- Đã thu 202.556 bình luận và làm sạch, giữ 197.531. Kiểm tra mẫu 1.151 bình luận cho tỷ lệ quyết định sai 2,2% ở phần bị loại và 2,5% ở phần được giữ (dưới ngưỡng 5% ở cả 6 điểm đến). Dữ liệu đã khóa ngày 09/12; đào tạo người gán nhãn và gán thử 300 bình luận bắt đầu 11/12/2026.
+- Bản thảo v0.1 đã có đủ các mục chính.
 
 Theo kế hoạch, bản thảo hoàn chỉnh v1.0 xong ngày 04/03/2027. Nhóm xin [thầy/cô] dành **một vòng góp ý trong hai tuần 05/03 – 18/03/2027**. Nhóm sẽ gửi bản thảo trước ngày 05/03 và hoàn thành sửa theo góp ý trong tuần 19/03 – 25/03.
 
@@ -63,18 +64,18 @@ Gửi: [bộ phận pháp chế hoặc hội đồng đạo đức nghiên cứu
 - Mục đích: bộ dữ liệu và benchmark cho bài báo khoa học. Sau khi bài được nhận đăng, phát hành phần nhãn cho cộng đồng nghiên cứu.
 
 ### 2. Dữ liệu thu thập
-- **Nguồn:** bình luận công khai, tiêu đề và mô tả của 1.489 video YouTube về 6 điểm đến du lịch. Lấy qua YouTube Data API v3, theo điều khoản của YouTube và chính sách nhà phát triển của API.
+- **Nguồn:** bình luận công khai, tiêu đề và mô tả của 1.495 video YouTube về 6 điểm đến du lịch (Hạ Long, Sa Pa, Nha Trang, Đà Lạt, Phú Quốc, Cần Thơ). Lấy qua YouTube Data API v3, theo điều khoản của YouTube và chính sách nhà phát triển của API.
 - **Không** tải video hoặc âm thanh. **Không** lưu tên hiển thị, ảnh đại diện, đường dẫn hay mã kênh của người bình luận.
-- **Quy mô dự kiến:** khoảng [X] bình luận sau làm sạch. Điền số thật sau ngày 08/12.
+- **Quy mô:** 202.556 bình luận thu được; 197.531 giữ lại sau làm sạch (khóa ngày 09/12/2026). Khoảng 15.000 bình luận sẽ được gán nhãn; phần còn lại không gán nhãn.
 
 ### 3. Biện pháp bảo vệ dữ liệu cá nhân
 - Mã video, mã kênh, mã bình luận được thay bằng mã nội bộ (V001, CH001, C000001). Bảng đối chiếu với mã YouTube chỉ chủ nhiệm giữ, không chia sẻ.
-- Số điện thoại, email, `@tên người dùng` trong bình luận được che tự động thành `[PHONE]`, `[EMAIL]`, `[USER]`.
-- Tên người thường và địa chỉ nhà riêng được người duyệt che tay thành `[PERSON]`, `[ADDRESS]`. Việc che làm trước khi gán nhãn.
+- Số điện thoại, email, `@tên người dùng` trong bình luận được che tự động thành `[PHONE]`, `[EMAIL]`, `[USER]` (7.841 bình luận có ít nhất một đoạn bị che).
+- Tên người thường và địa chỉ nhà riêng được người duyệt che tay thành `[PERSON]`, `[ADDRESS]` (đã duyệt toàn bộ bình luận máy gắn cờ; 192 bình luận che tay). Việc che làm trước khi gán nhãn.
 - Phân quyền:
   - bình luận gốc từ API và bảng đối chiếu: chỉ chủ nhiệm;
   - bình luận đã làm sạch: nhóm nghiên cứu, qua thư mục Google Drive tài khoản trường, chia sẻ đích danh.
-- Người gán nhãn làm việc trên [Label Studio đặt tại máy chủ/máy của nhóm].
+- Người gán nhãn làm việc trên Label Studio do nhóm tự cài trên máy ảo [nhà cung cấp, vùng] do nhóm quản lý, không dùng dịch vụ gán nhãn của bên thứ ba; truy cập qua HTTPS, chỉ người được mời mới tạo được tài khoản; dữ liệu sao lưu hằng ngày.
 
 ### 4. Kế hoạch phát hành (theo mục 2.6 của hướng dẫn gán nhãn v1.3)
 - **Công khai:**

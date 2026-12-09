@@ -175,6 +175,17 @@ def run_flow():
     print("OK")
 
 
+def test_labelstudio_span():
+    import absa_labelstudio as ls
+    text = "Rat thich.😘 Đẹp 😍 quá"
+    # Label Studio trả chỉ số UTF-16: emoji chiếm 2 đơn vị
+    assert ls.resolve_span(text, {"start": 0, "end": 11, "text": "Rat thich.😘"}, "t") == (0, 11)
+    assert ls.resolve_span(text, {"start": 13, "end": 16, "text": "Đẹp"}, "t") == (12, 15)
+    end = "Rat thich.😘"  # span chạm cuối câu: text[0:12] vẫn khớp nhờ cắt chuỗi tự dừng
+    assert ls.resolve_span(end, {"start": 0, "end": 12, "text": end}, "t") == (0, 11)
+
+
 if __name__ == "__main__":
     test_rules()
+    test_labelstudio_span()
     test_flow()
