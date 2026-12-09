@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-09",
  "wrong_reasons": {
   "gibberish": 2,
   "other_language": 6,
@@ -23,15 +23,15 @@
   {
    "destination": "CANTHO",
    "set": "removed",
-   "n": 97,
+   "n": 99,
    "wrong": 3,
    "ci95": [
-    0.010573153364052894,
-    0.08702149011641547
+    0.010358451889070856,
+    0.08533823116525735
    ],
    "aspect": 0,
    "pii": 0,
-   "unchecked": 2
+   "unchecked": 0
   },
   {
    "destination": "DALAT",
@@ -101,15 +101,15 @@
   {
    "destination": "NHATRANG",
    "set": "removed",
-   "n": 99,
+   "n": 104,
    "wrong": 0,
    "ci95": [
     0.0,
-    0.03735453357396229
+    0.03562261687512055
    ],
    "aspect": 0,
    "pii": 0,
-   "unchecked": 5
+   "unchecked": 0
   },
   {
    "destination": "PHUQUOC",
@@ -127,15 +127,15 @@
   {
    "destination": "PHUQUOC",
    "set": "removed",
-   "n": 84,
+   "n": 86,
    "wrong": 3,
    "ci95": [
-    0.01221944777306612,
-    0.09981858432106694
+    0.011933581807332512,
+    0.09761032658254476
    ],
    "aspect": 0,
    "pii": 0,
-   "unchecked": 2
+   "unchecked": 0
   },
   {
    "destination": "SAPA",
@@ -179,11 +179,11 @@
   {
    "destination": "ALL",
    "set": "removed",
-   "n": 543,
+   "n": 552,
    "wrong": 12,
    "ci95": [
-    0.01268604041907205,
-    0.0382274233700764
+    0.012478492962878078,
+    0.03761059716639616
    ],
    "aspect": 1,
    "pii": 0,

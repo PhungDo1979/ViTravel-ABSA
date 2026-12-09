@@ -143,6 +143,7 @@ def run_flow():
     assert score[("HALONG", "kept")]["n"] == 4 and score[("HALONG", "kept")]["unchecked"] == 1
     assert score[("HALONG", "kept")]["aspect"] == 1 and score[("HALONG", "removed")]["wrong"] == 1
     assert score[("ALL", "kept")]["pii"] == 1 and score[("ALL", "removed")]["n"] == 1
+    assert score[("ALL", "kept")]["unchecked"] == 1
     assert round(vc.wilson(0, 100)[1], 3) == 0.037  # 0/100 sai: cận trên 3,7%
     assert vc.kappa([(1, 1), (0, 0)]) == 1 and vc.kappa([]) is None
 

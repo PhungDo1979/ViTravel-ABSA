@@ -758,7 +758,8 @@ def cmd_qc(args):
     if args.score:
         # chỉ tính dòng đã chấm (cột done); wrong trống nghĩa là đúng, nên dòng chưa chấm không được coi là đúng
         rows = [r for r in read_csv(QC) if (r.get("done", "x") or "").strip()]
-        todo = Counter((r["destination"], r["set"]) for r in read_csv(QC) if not (r.get("done", "x") or "").strip())
+        todo = Counter(k for r in read_csv(QC) if not (r.get("done", "x") or "").strip()
+                       for k in ((r["destination"], r["set"]), ("ALL", r["set"])))  # ALL cũng phải báo dòng chưa chấm (G3)
         tot, bad, asp, pii = Counter(), Counter(), Counter(), Counter()
         for r in rows:
             for k in ((r["destination"], r["set"]), ("ALL", r["set"])):  # ALL: gộp 6 điểm đến, khoảng tin cậy hẹp hơn

@@ -1,6 +1,6 @@
 # Biên bản thu thập và làm sạch dữ liệu ViTravel-ABSA
 
-Cập nhật tự động lúc 2026-12-08 09:58 (`python scripts/vitravel_collect.py log`).
+Cập nhật tự động lúc 2026-12-09 10:28 (`python scripts/vitravel_collect.py log`).
 
 ## 1. Thu thập
 
@@ -39,26 +39,26 @@ Cập nhật tự động lúc 2026-12-08 09:58 (`python scripts/vitravel_collec
 
 ## 4. Kiểm tra mẫu làm sạch
 
-Ngày chấm: 2026-12-07
+Ngày chấm: 2026-12-09
 
 Mẫu bị loại không gồm bình luận trùng lặp (so khớp chính xác, có kiểm thử tự động). ALL = gộp 6 điểm đến. KTC95% = khoảng tin cậy Wilson.
 
 | Điểm đến | Tập | Số mẫu | Sai | Tỷ lệ sai | KTC95% | r (có khía cạnh) | Lộ thông tin cá nhân | Chưa chấm |
 |---|---|---:|---:|---:|---|---:|---:|---:|
 | CANTHO | kept | 100 | 2 | 2.0% | 0.6%–7.0% | 20% | 1 | 0 |
-| CANTHO | removed | 97 | 3 | 3.1% | 1.1%–8.7% | — | — | 2 |
+| CANTHO | removed | 99 | 3 | 3.0% | 1.0%–8.5% | — | — | 0 |
 | DALAT | kept | 100 | 3 | 3.0% | 1.0%–8.5% | 13% | 3 | 0 |
 | DALAT | removed | 91 | 4 | 4.4% | 1.7%–10.8% | — | — | 0 |
 | HALONG | kept | 100 | 4 | 4.0% | 1.6%–9.8% | 20% | 4 | 0 |
 | HALONG | removed | 85 | 2 | 2.4% | 0.6%–8.2% | — | — | 0 |
 | NHATRANG | kept | 99 | 4 | 4.0% | 1.6%–9.9% | 14% | 0 | 0 |
-| NHATRANG | removed | 99 | 0 | 0.0% | 0.0%–3.7% | — | — | 5 |
+| NHATRANG | removed | 104 | 0 | 0.0% | 0.0%–3.6% | — | — | 0 |
 | PHUQUOC | kept | 100 | 1 | 1.0% | 0.2%–5.4% | 20% | 0 | 0 |
-| PHUQUOC | removed | 84 | 3 | 3.6% | 1.2%–10.0% | — | — | 2 |
+| PHUQUOC | removed | 86 | 3 | 3.5% | 1.2%–9.8% | — | — | 0 |
 | SAPA | kept | 100 | 1 | 1.0% | 0.2%–5.4% | 29% | 18 | 0 |
 | SAPA | removed | 87 | 0 | 0.0% | 0.0%–4.2% | — | — | 0 |
 | ALL | kept | 599 | 15 | 2.5% | 1.5%–4.1% | 19% | 26 | 0 |
-| ALL | removed | 543 | 12 | 2.2% | 1.3%–3.8% | — | — | 0 |
+| ALL | removed | 552 | 12 | 2.2% | 1.2%–3.8% | — | — | 0 |
 
 ## 5. Ràng buộc lấy mẫu (kết quả `report`)
 
@@ -81,10 +81,20 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 <!-- AUTO-END: phần trên do lệnh log tạo; phần dưới tự điền, script không ghi đè -->
 ## Ghi chú thủ công
 
-- Quy tắc làm sạch đã sửa và lý do:
-- Cảnh báo của report được chấp nhận và lý do:
-- Điểm đến dự phòng đã dùng (nếu có):
+- Quy tắc làm sạch đã sửa và lý do: 06/12 thêm `SALES_REDIRECT_RE` (mẫu quảng cáo bán phòng/tour, tư vấn qua Zalo lọt qua, xem mục 06/12); 07/12 thu hẹp `ADS_RE` vì `spam_ads` loại sai 42/72 trong QC (xem mục 07/12). Cả hai có kiểm thử trong `scripts/test_vitravel_collect.py`.
+- Cảnh báo của report được chấp nhận và lý do: không có. `report` ngày 09/12 không còn dòng `!` ở cả 6 điểm đến.
+- Điểm đến dự phòng đã dùng (nếu có): không. Phú Quốc đạt ngưỡng nhờ S6 (thêm 1 video GOLD), không cần R1.
 - Ghi chú khác:
+  - 2 dòng trong `meta/candidates.csv` có `destination` trống (cGK7pNpQo1I, D95V3tP_MGA). Cả hai `keep = N`, lạc đề, không vào dữ liệu; hiện thành dòng trống ở bảng mục 1.
+  - 09/12: sửa `qc --score` để dòng ALL đếm cả dòng chưa chấm (trước đó luôn báo 0); lỗi này làm sót **9 dòng `removed`** rút bổ sung cho `SALES_REDIRECT_RE` ngày 07/12, đều `travel_ad_contact`: Phú Quốc C006759, C097360; Cần Thơ C133677, C121712; Nha Trang C178613, C184515, C184453, C184409, C184437. **CN chấm ngày 09/12: cả 9 loại đúng** (người bán dịch vụ để lại liên hệ). Sau chấm: `removed` ALL sai 12/552 = 2,2% (KTC95% 1,2–3,8%), không còn dòng chưa chấm.
+  - Snapshot dữ liệu ngày 09/12 (sha256), dùng để đối chiếu khi khóa và khi tái tạo cho Zenodo. Nếu chạy lại `clean` hoặc `pilot`, phải ghi hash mới.
+
+    | Tệp | Dòng | sha256 |
+    |---|---:|---|
+    | `clean/comments_clean.jsonl` | 197.531 | `5ddcc0c0f8441f8a4529e6416472da9872e193c482cbf7a8b9744cbe9de83960` |
+    | `clean/pilot_300.jsonl` | 300 | `6c8e165b389cc4882497204a96201aec457855eb7e5ad3bfe86f1ad677d26e22` |
+    | `tasks_pilot.json` | 300 task | `0aeb8fd5d39991c438729e1908d65be7d11de1c6f48b40f0a99b0a99a6fdcc80` |
+    | `meta/videos.jsonl` | 1.495 | `ef39500b280ff406dec409319ec69a04079a4e23a5937dcb6536802051abc931` |
 
 ### Kiểm tra ngày 06/12/2026
 

@@ -21,6 +21,26 @@
 
 Kiểm tra sau gán nhãn còn phải đo **≥2.000 khía cạnh mỗi điểm đến**, độ phủ dấu hiệu phương ngữ, giới hạn theo kênh/video và nhóm video trong từng split. Dùng kết quả S6 của Phú Quốc và `ceil(2.000/(r×m))` sau pilot, với `r` là tỷ lệ bình luận có khía cạnh và `m` là số khía cạnh trung bình trên một bình luận có khía cạnh. Nếu dung lượng sau cap thiếu, ưu tiên video POOL đủ chuẩn đã được xem tay và đo lại. [Nhật ký QC](meta/qc_log.md)
 
+### Quy mô khía cạnh và cách lấy mẫu, chốt 09/12
+
+Lấy mẫu tự nhiên không đạt ≥2.000 khía cạnh/điểm đến. `r` lấy từ cột `aspect` của QC tập `kept` (100 mẫu/điểm đến, KTC khoảng ±8 điểm, người chấm chưa qua đào tạo gán nhãn); pilot sẽ đo lại `r` và `m`.
+
+| Điểm đến | GOLD sạch sau cap | Kho GOLD chưa cap | r (QC) | Bình luận có khía cạnh trong kho | m cần nếu gán hết GOLD sau cap |
+|---|---:|---:|---:|---:|---:|
+| Hạ Long | 3.761 | 10.970 | 20% | ~2.200 | 2,7 |
+| Sa Pa | 3.517 | 10.981 | 29% | ~3.200 | 2,0 |
+| Nha Trang | 4.181 | 11.661 | 14% | ~1.600 | 3,4 |
+| Đà Lạt | 3.766 | 10.933 | 13% | ~1.400 | 4,1 |
+| Phú Quốc | 2.577 | **3.641** | 20% | **~730** | 3,9 |
+| Cần Thơ | 3.184 | 19.367 | 20% | ~3.900 | 3,1 |
+
+`m` thường khoảng 1,3–2. CN đã chốt:
+
+1. **Dev và test lấy mẫu tự nhiên**, phân tầng theo video, trần 150/video. Đúng với bản thảo §3: *"Development and test comments are sampled from the natural distribution; only the training split is filtered to reduce uninformative comments."*
+2. **Train làm giàu khía cạnh.** MH làm bộ lọc "có khía cạnh" (LLM hoặc bộ phân loại) trong tuần 1–2, đo độ chính xác/độ phủ trên pilot 300 đã gán. Train chọn từ kho chưa cap của các video thuộc split train, lấy dư câu được đoán có khía cạnh nhưng giữ một phần câu không có để học lớp âm; trần 150/video áp cho câu được chọn. Lưu điểm của bộ lọc, tỷ lệ chọn từng tầng và trọng số lấy mẫu để báo trong §3.4 và `--check-sampling`.
+3. **Phú Quốc thêm video POOL lên GOLD** trước khi rút test (25/12). Kho hiện chỉ ~730 câu có khía cạnh. POOL Phú Quốc có 28 video ≥100 bình luận, 85 video thuộc kênh chưa có trong GOLD; 10 video nhiều bình luận nhất cho thêm ~12.600 bình luận vào kho (tối đa 1.500 câu được chọn sau trần). Ước tính khoảng 10 video, chốt số sau khi có `r, m` từ pilot. Ưu tiên kênh chưa có trong GOLD và giữ kênh lớn nhất ≤20%. Phú Quốc sẽ vượt mức 40 video GOLD: ghi ngoại lệ vào `meta/qc_log.md`. Sau khi đổi tier: `finalize`, `clean`, `report`, `log`, ghi hash mới; pilot 300 không đổi.
+4. Đà Lạt (r 13%) sát ngưỡng ngay cả khi làm giàu. Nếu pilot cho `r` hoặc `m` thấp hơn, áp cách 3 cho Đà Lạt.
+
 ### Lọc rác và tỷ lệ giữ nhầm
 
 - Snapshot 03/12 có **202.328 thô → 196.975 giữ → 5.353 loại (2,65%)** khi tính cả GOLD và POOL. Riêng GOLD trong lượt này có **1.697/74.399 bị loại (2,28%)**. Nhóm `spam_ads` và `travel_ad_contact` có **580/202.328 (0,29%)** theo quy tắc. Trong các lý do khác có 2.514 dòng ngôn ngữ khác và 1.648 dòng lặp. Các tỷ lệ này mô tả quyết định của script. [Thống kê làm sạch](meta/cleaning_stats.csv)
@@ -46,6 +66,8 @@ Vòng QC dùng quy tắc S2 với đủ `done`, `wrong`, `aspect` và `pii`. Ch�
 
 ### Bàn giao cho đợt gán nhãn thử
 
+**Trạng thái 09/12.** Đã nhập kết quả nhóm, QC đạt dưới 5% ở mọi điểm đến, hàng đợi `review_pii.csv` trống, S5 đã chốt, pilot 300 và `tasks_pilot.json` đã tạo. Hash snapshot ghi trong `meta/qc_log.md`. `qc --score` nay đếm cả dòng chưa chấm ở dòng ALL; 9 dòng `removed` bị sót trước đó đã được CN chấm ngày 09/12, cả 9 loại đúng, `removed` ALL sai 12/552 = 2,2%. G3 còn commit freeze và bản sao lưu 3. `meta/nghiem_thu.md` do NT điền.
+
 1. CN tải workbook/Sheet mới nhất về, nhập bằng `scripts/kiem_tra_xlsx.py import`, chạy `qc --score` và `recheck --score`, rồi lưu kết quả của snapshot đang giao nhóm. Áp kết quả S5/S6 theo runbook. Duyệt hoàn tất `review_pii.csv` và kiểm tra các ca lộ PII phát hiện khi chấm QC.
 2. Chạy `clean` hoặc `apply-review` sau khi nhập bản che tay, rồi `report`. Lưu mẫu và kết quả QC cũ trước khi rút lại bằng `qc --force` cho bản đã sửa. Chấm lại trên dữ liệu sẽ nghiệm thu, chạy `log`, lưu phiên bản quy tắc và xác nhận GOLD trước khi khóa. Kết quả thử trong tài liệu này vẫn dùng bản sao.
 3. Rút bằng `python3 scripts/vitravel_collect.py pilot --n 300 --max-per-channel 10`. Trên bản sao đã xác nhận **300 dòng GOLD, 50/điểm đến**, đủ 36 tầng điểm đến × loại video, tối đa **9/video, 10/kênh tại mỗi điểm đến**. Seed 42 cho **41/300 (13,7%)** dòng có tối đa ba token chữ/số, so với **9.940/72.702 (13,7%)** ở nguồn GOLD trước sửa. Tạm giữ cách lấy mẫu hiện hành theo độ dài. Nếu một tầng có quá nhiều câu ngắn vô khía cạnh, CN có thể chốt trần riêng cho pilot và ghi tỷ lệ trước/sau. Dùng mẫu tự nhiên hoặc trọng số lấy mẫu để tính quy mô từ `r×m` nếu thay đổi cách rút.
@@ -56,17 +78,20 @@ Vòng QC dùng quy tắc S2 với đủ `done`, `wrong`, `aspect` và `pii`. Ch�
 | Thời gian | Dữ liệu và gán nhãn | Benchmark | Paper 1 và phát hành |
 |---|---|---|---|
 | Đến **10/12** | CN và nhóm hoàn thành O1–O8, P1–P6, G1–G4. Khóa dữ liệu đầu vào pilot. | MH thử tách split theo video, chỉ số, bootstrap và baseline trên dữ liệu giả. | CN chốt người, lịch góp ý, hồ sơ đạo đức và tài nguyên. |
-| **11–24/12**, tuần 1–2 | Sáu người cùng gán pilot 300. Sát hạch κ và F1 span ≥0,70 theo lịch; đo IAA và `r,m` theo điểm đến. Nếu κ pilot <0,60, sửa hướng dẫn và chạy pilot lại, dự trù lùi khoảng hai tuần. | Chạy thử toàn quy trình trên pilot. | Cập nhật Related Work và §3. Đưa funnel lớp dữ liệu và kết quả QC đã chốt vào §3.3. |
-| **25–31/12**, tuần 3 | Khóa hướng dẫn v1.4 sau hiệu chỉnh. Ba người phân xử độc lập 50 ca rồi thống nhất quy tắc. Chốt split theo video, mục tiêu 70/10/20 và phương án gán dev. | Chốt nhiệm vụ, baseline, cấu hình, seed và protocol giữ test. | Viết §4.1–4.3, datasheet và data statement. |
+| **11–24/12**, tuần 1–2 | Sáu người cùng gán pilot 300. Sát hạch κ và F1 span ≥0,70 theo lịch; đo IAA và `r,m` theo điểm đến. Nếu κ pilot <0,60, sửa hướng dẫn và chạy pilot lại, dự trù lùi khoảng hai tuần. CN đưa khoảng 10 video POOL Phú Quốc lên GOLD trước **24/12**. | Chạy thử toàn quy trình trên pilot. Làm bộ lọc "có khía cạnh" cho train và đo trên pilot. | Cập nhật Related Work và §3. Đưa funnel lớp dữ liệu và kết quả QC đã chốt vào §3.3. |
+| **25–31/12**, tuần 3 | Khóa hướng dẫn v1.4 sau hiệu chỉnh. Ba người phân xử độc lập 50 ca rồi thống nhất quy tắc. Chốt split theo video, mục tiêu 70/10/20. Rút test/dev tự nhiên, train làm giàu theo bộ lọc. | Chốt nhiệm vụ, baseline, cấu hình và protocol giữ test. Seed: 5 cho bảng chính trong miền, 3 cho phần còn lại. | Viết §4.1–4.3, datasheet và data statement. |
 | **25/12–14/01**, tuần 3–5 | Gán tay kép ~3.000 test, khoảng 500/điểm đến. Phân xử trong 1–2 ngày và khóa test cuối tuần 5. | Chạy thử trên phần đã khóa. Dùng dev để chọn mô hình và siêu tham số. | Cập nhật thiết kế lấy mẫu theo quy mô đã chốt sau pilot. |
-| **01/01–04/02**, tuần 4–8 | Gán train/dev ~12.000, sửa đề xuất LLM ở phần đã duyệt, gán kép theo protocol và đối chứng bằng mẫu gán từ đầu. Người thứ sáu gán độc lập 600 test trong tuần 5–6. Đến **04/02** chạy validator với `--stats --check-sampling`, lưu IAA, thống kê phương ngữ và khóa toàn bộ GOLD. | Chạy xu hướng với khoảng 50% train ở tuần 6. Kiểm tra không dùng trùng video giữa train/dev/test và giữa miền nguồn/miền đích. | Viết §4.4–5 bằng số IAA, hiệu năng người, thời gian, nguồn nhãn và thống kê cuối. |
+| **01/01–04/02**, tuần 4–8 | Gán train/dev ~12.000: LLM gán trước một phần train, người sửa toàn bộ (`LLM_CORRECTED`); dev gán tay từ đầu; gán kép 10% train/dev và đối chứng bằng mẫu train gán từ đầu. Người thứ sáu gán độc lập 600 test trong tuần 5–6. Đến **04/02** chạy validator với `--stats --check-sampling`, lưu IAA, thống kê phương ngữ và khóa toàn bộ GOLD. | Chạy xu hướng với khoảng 50% train ở tuần 6. Kiểm tra không dùng trùng video giữa train/dev/test và giữa miền nguồn/miền đích. | Viết §4.4–5 bằng số IAA, hiệu năng người, thời gian, nguồn nhãn và thống kê cuối. |
 | **05–25/02**, tuần 9–11 | Bảo toàn snapshot GOLD đã gán và chuẩn bị gói tái tạo. | Chạy baseline đơn giản, encoder Việt/đa ngữ, seq2seq và LLM. Đánh giá trong miền, ma trận 6×6, bỏ một miền, phương ngữ và có/không ngữ cảnh. Báo kết quả theo seed, bootstrap 95%, kiểm định cặp có hiệu chỉnh và khoảng 200 lỗi. | Điền §6 và bảng phụ lục. |
 | **19/02–04/03**, tuần 11–12 | Chuẩn bị DOI, kiểm thử tải lại và đối chiếu hash trên mẫu. | Chạy thí nghiệm bổ sung đã chốt. | Hoàn thành bản thảo v1.0, thảo luận, giới hạn, đạo đức, công bố sử dụng LLM và phụ lục. |
 | **05–18/03**, tuần 13–14 | Hoàn thiện gói Paper 1 lưu hạn chế truy cập, giữ trước DOI. | Bàn giao cấu hình, mã, phiên bản mô hình, prompt và bảng chạy. | Thầy góp ý. Đối chiếu số liệu, nội dung đạo đức, đơn vị Faculty of Information Science and Engineering và mục Data/Code availability. |
 | **19–31/03**, tuần 15–16 | Sẵn sàng chia sẻ link kín nếu tạp chí yêu cầu. | Phục hồi kết quả từ artifact khi cần rà soát. | Sửa và nộp mục tiêu **25/03**, hạn cứng **31/03**. |
 | Sau nộp | Giữ gói ở chế độ hạn chế. Sau khi bài được chấp nhận và có xác nhận đạo đức/pháp chế, mở DOI và công bố phiên bản Paper 1, gồm mã định danh, nhãn, split, hash, hướng dẫn và mã tái tạo. | Chuẩn bị chạy lại theo thư quyết định. | Theo dõi và xử lý phản biện theo hạn thực tế. Các tuần 16–35 trong Excel là dự kiến. |
 
-**Các quyết định cần đồng bộ trước khi triển khai.** Bản thảo v0.1 dùng dev/test gán tay từ đầu, còn Excel nguồn dự kiến LLM gán trước train/dev. Kế hoạch cập nhật lấy dev/test gán tay làm phương án làm việc cho đến khi CN chốt và sửa cả hai tài liệu. Excel và ESM_4 ghi 3 seed, §6.1 ghi 5. Lập lịch GPU theo 3 seed, chốt số chính thức với CN/MH trước lượt chạy. Làm rõ tỷ lệ gán nhãn kép train/dev, hiện là 10% trong bảng và 10–15% trong bản thảo. [Bản thảo 06/12](updated_06122026/Paper_draft_v0.1_ViTravel-ABSA_LRE%20%281%29.docx)
+**Quyết định đã chốt 09/12.** (1) Nguồn nhãn theo bản thảo: LLM gán trước một phần train, người gán sửa toàn bộ và ghi `label_source = LLM_CORRECTED`; dev và test gán tay từ đầu. (2) Seed: 5 cho bảng chính trong miền, 3 cho ma trận 6×6, bỏ một miền, phương ngữ, ngữ cảnh và ablation. (3) Gán kép 10% train/dev. (4) Lấy mẫu theo mục 1 "Quy mô khía cạnh". Còn phải sửa cho khớp:
+
+- **Bảng Excel** `docs/Kế hoạch 4 tháng.xlsx`: dòng "Chốt nguồn nhãn train/dev và LLM gán trước…" đổi thành LLM chỉ cho train, dev gán tay; dòng "Chạy chính thức: 3 lần mỗi mô hình" đổi thành 5/3 seed; dòng "Khóa tỷ lệ gán kép…" ghi 10%; xóa các ghi chú "đồng bộ với CN".
+- **Bản thảo** [Paper1 v0.1](docs/Paper1_draft_v0.1_LRE.docx): §4 "10–15% of training and development comments" → 10% (cả phần Quality control trong phụ lục); §6.1 "averaged over five random seeds" và mục cài đặt "run with three seeds" → 5 seed cho bảng chính, 3 seed cho các thiết lập còn lại; ESM_4 ghi rõ số seed theo bảng; §3.4 mô tả bộ lọc train, tỷ lệ chọn và trọng số.
 
 ## 3. POOL song song và bàn giao Mục tiêu 2–3
 
@@ -83,10 +108,10 @@ Vòng QC dùng quy tắc S2 với đủ `done`, `wrong`, `aspect` và `pii`. Ch�
 - **Mục tiêu 2.** Sau khi có GOLD và benchmark tái lập, dùng các split đã khóa cho thí nghiệm học đa nhiệm có ngữ cảnh, so sánh bình luận đơn lẻ, tiêu đề/mô tả và bản chép lời trên tập chẩn đoán. Chuẩn bị manifest bản chép lời theo video và ghi phiên bản, khả dụng và quyền sử dụng.
 - **Mục tiêu 3.** Giữ POOL tách video với GOLD, snapshot theo miền và cố định test trước các lượt học chủ động. So sánh chọn mẫu, bán giám sát và thích ứng miền theo hiệu năng và thời gian gán nhãn. Lưu `label_source`, `annotation_round`, `selection_strategy` và `annotation_seconds`. Các tài liệu 06/12 chưa đặt lịch cho thí nghiệm Mục tiêu 2–3, ngoài mốc chuẩn bị POOL.
 
-Nguồn cập nhật: [Hướng dẫn thu thập 06/12](updated_06122026/HUONG_DAN_THU_THAP%20%282%29.md), [Bảng lịch 06/12](updated_06122026/Ke_hoach_Muc_tieu_1_han_31-03-2027.xlsx), [Tóm tắt thay đổi](updated_06122026/Nhung_thay_doi_so_voi_ban_cu_06122026.docx).
+Nguồn cập nhật: [Hướng dẫn thu thập, mục 6](GUIDE_CRAWLING.md), [Bảng lịch](docs/K%E1%BA%BF%20ho%E1%BA%A1ch%204%20th%C3%A1ng.xlsx), [script bản 05/12 có `channel-scan`, `autoscreen`](docs/ViTravel_thu_thap_du_lieu_0512.zip). Thay đổi của bản thảo 06/12 ghi ở mục Nguồn của [lộ trình tổng](docs/TIMELINE_MASTER.html).
 
 ## 4. Số liệu cần đưa vào Paper 1
 
 - **§3.3 Cleaning and privacy.** Dùng snapshot GOLD làm phạm vi chính, ghi mẫu số và ngày khóa. Nếu báo cáo cả GOLD + POOL để mô tả bước thu thập, ghi rõ phạm vi và tách khỏi số mẫu phát hành. Trình bày tổng thô, số loại theo lý do, tổng giữ, nhóm có `[USER]`, nhóm có `[PHONE]`/`[EMAIL]`, số cần duyệt và số che tay. Dùng cùng hàm che và phiên bản khi tái tạo để đối chiếu hash.
 - **Hiệu quả lọc.** Báo trực tiếp tỷ lệ bị loại tự động và tỷ lệ giữ nhầm/loại nhầm của QC với tử số, mẫu số và KTC95% theo điểm đến. Nếu cần ước lượng tỷ lệ spam/quảng cáo trong thô, ghi nhãn spam cụ thể trong các tầng giữ và loại, rồi nhân tỷ lệ audit từng tầng với kích thước tầng. Lấy mẫu riêng trong nhóm lặp nếu muốn suy rộng sang toàn bộ dữ liệu thô vì `qc` hiện loại nhóm lặp khỏi tầng `removed`. Dùng số đã chấm chính thức và ghi phương pháp lấy mẫu.
-- **§3.4, §4 và §5.** Báo quy mô GOLD thực tế sau giới hạn, số khía cạnh mỗi điểm đến, tỷ lệ bình luận không có khía cạnh, IAA, hiệu năng người, thời gian gán nhãn và độ phủ phương ngữ. Ghi dữ liệu dùng cho Paper 1, gói DOI hạn chế lúc phản biện và phần POOL hoặc bản chép lời giữ cho Mục tiêu 2–3 theo bản thảo cập nhật.
+- **§3.4, §4 và §5.** Báo bộ lọc "có khía cạnh" của train (độ chính xác/độ phủ trên pilot, tỷ lệ chọn mỗi tầng, trọng số), video POOL đưa lên GOLD ở Phú Quốc và lý do. Báo quy mô GOLD thực tế sau giới hạn, số khía cạnh mỗi điểm đến, tỷ lệ bình luận không có khía cạnh, IAA, hiệu năng người, thời gian gán nhãn và độ phủ phương ngữ. Ghi dữ liệu dùng cho Paper 1, gói DOI hạn chế lúc phản biện và phần POOL hoặc bản chép lời giữ cho Mục tiêu 2–3 theo bản thảo cập nhật.
