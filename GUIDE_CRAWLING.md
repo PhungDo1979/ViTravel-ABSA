@@ -1,8 +1,17 @@
 # Hướng dẫn thu thập và làm sạch dữ liệu ViTravel-ABSA
 
-> Hướng dẫn duy nhất cho việc thu thập, đã hợp nhất bản `HUONG_DAN_THU_THAP.md` (02/12/2026) của nhóm.
+> Hướng dẫn duy nhất cho việc thu thập, đã hợp nhất bản `HUONG_DAN_THU_THAP.md` của nhóm (02/12/2026) và bản cập nhật 06/12 (mục tiêu theo miền, mục 6).
 
-Việc đầu tiên của kế hoạch (27/11 – 10/12/2026): tìm và chốt video, thu thập bình luận, làm sạch, kiểm tra ràng buộc lấy mẫu và rút 300 bình luận gán nhãn thử, để đợt đào tạo người gán nhãn bắt đầu ngày 11/12.
+Việc đầu tiên của kế hoạch (27/11 – 10/12/2026): tìm và chốt video, thu thập bình luận, làm sạch, kiểm tra ràng buộc lấy mẫu và rút 300 bình luận gán nhãn thử, để đợt đào tạo người gán nhãn bắt đầu ngày 11/12. Sau đó (11/12/2026 – 31/01/2027), kho POOL được mở rộng song song với đợt gán nhãn (mục 6).
+
+**Mục tiêu số bình luận thô (chưa làm sạch) mỗi miền** (2 điểm đến), theo bản 06/12:
+
+| | Mỗi miền | Mỗi điểm đến (ước tính) | Mốc |
+|---|---|---|---|
+| Tập vàng thô (GOLD) | 5.000–8.000 | 2.500–4.000, từ 30–40 video, ≥ 10 kênh | 10/12/2026 |
+| Tổng kho thô (GOLD + POOL) | 50.000–80.000 | 25.000–40.000, khoảng 100–150 video | 31/01/2027 |
+
+Ngày 06/12 cả ba miền đã thu 24.000–26.000 GOLD thô, cao hơn dải trên; nghiệm thu GOLD theo ngưỡng GOLD sạch sau cap ở bảng dưới, không theo dải này (`KE_HOACH_DU_AN.md` mục 3).
 
 Script `scripts/vitravel_collect.py` theo Phần II, Phần III và mục 10.7 của hướng dẫn gán nhãn v1.3, chỉ dùng thư viện chuẩn của Python 3.8 trở lên.
 
@@ -23,6 +32,7 @@ Script `scripts/vitravel_collect.py` theo Phần II, Phần III và mục 10.7 c
 | 03 – 06/12 | Bước 3: thu thập bình luận |
 | 06 – 09/12 | Bước 4: làm sạch, kiểm tra mẫu, che thông tin cá nhân |
 | 09 – 10/12 | Bước 5: `report`, bổ sung chỗ thiếu, rút mẫu gán nhãn thử; nghiệm thu, bàn giao |
+| 11/12/2026 – 31/01/2027 | Mục 6: mở rộng kho POOL lên 50.000–80.000 bình luận thô mỗi miền, song song với đợt gán nhãn |
 
 ## 0. Chuẩn bị (một lần)
 
@@ -298,6 +308,55 @@ python scripts/absa_labelstudio.py tasks --comments clean/pilot_300.jsonl --vide
 ```
 
 Import `tasks_pilot.json` vào Label Studio cho đợt đào tạo bắt đầu 11/12.
+
+## 6. Mở rộng kho POOL (11/12/2026 – 31/01/2027)
+
+> **Chưa chạy được trên repo.** `channel-scan` và `autoscreen` chỉ có trong script bản 05/12 (`docs/ViTravel_thu_thap_du_lieu_0512.zip`), bản đó dùng `raw/V*.jsonl`, sơ đồ ID và cột CSV khác repo. Port hai lệnh vào `scripts/vitravel_collect.py`, thử `autoscreen --dry-run` trên bản sao và khóa GOLD trước khi chạy thật (xem `KE_HOACH_DU_AN.md` mục 3).
+
+POOL là kho chưa gán nhãn, phục vụ mục tiêu 2–3. Không cần xem từng video như GOLD, nên phần lớn việc được tự động.
+
+### 6.1. Quét video theo kênh (`channel-scan`)
+
+Lấy danh sách toàn bộ video của một kênh chỉ tốn **1 đơn vị cho 50 video**, rẻ hơn tìm kiếm khoảng 100 lần. Script giữ những video có tên **đúng một** điểm đến trong tiêu đề (nhận cả viết không dấu: "Da Lat", "Phu Quoc", và một số địa danh: "Bãi Cháy", "Tuần Châu", "Fansipan", "Cái Răng", "Ninh Kiều").
+
+```
+# quét các kênh đã có ít nhất 2 video ứng viên trong candidates.csv
+python scripts/vitravel_collect.py channel-scan --from-candidates --min-candidates 2
+# thêm kênh chị biết (mã UC... hoặc @handle)
+python scripts/vitravel_collect.py channel-scan --channels @tenkenh1 @tenkenh2 UCxxxxxxxxxxxxxxxx
+# chỉ lấy video của một số điểm đến
+python scripts/vitravel_collect.py channel-scan --from-candidates --dest CANTHO SAPA
+```
+
+- Mỗi kênh xét tối đa 1.000 video gần nhất (`--max-per-channel`).
+- Kênh đã quét được ghi trong `private/scanned_channels.json` và bỏ qua ở lần sau (`--rescan` để quét lại).
+- Video mới vào `meta/candidates.csv` với cột `queries` = `channel-scan`.
+- Để tìm thêm kênh mới, vẫn dùng `search` (mục 1) với từ khóa mới; kênh nào xuất hiện thì lần `channel-scan --from-candidates` sau sẽ quét.
+
+### 6.2. Sàng lọc POOL tự động (`autoscreen`)
+
+```
+python scripts/vitravel_collect.py autoscreen --dry-run    # chỉ đếm, chưa ghi
+python scripts/vitravel_collect.py autoscreen
+```
+
+Chỉ xét các dòng **chưa ai điền** (`keep`, `data_tier`, `note` đều trống); dòng đã sàng lọc tay không bị đụng tới. Video được giữ vào POOL nếu:
+
+- không tắt bình luận, dài ≥ 60 giây, có ≥ 10 bình luận (`--min-comments` để đổi);
+- tiêu đề nêu đúng một điểm đến (sửa cột `destination` theo tiêu đề nếu khác);
+- tiêu đề là tiếng Việt.
+
+Video được giữ: `keep` = Y, `data_tier` = POOL, `note` = `auto`, `video_type` đoán từ tiêu đề (homestay/resort → lưu trú; quán/món/ăn gì → ẩm thực; kinh nghiệm/lịch trình → hướng dẫn; lễ hội/chùa/văn hóa → văn hóa; review/đánh giá → review điểm đến; còn lại → vlog). Video bị loại có `note` = `auto-loại: <lý do>`; video có tiêu đề tiếng nước ngoài có thể xem tay rồi giữ lại nếu muốn.
+
+Loại video đoán từ tiêu đề chỉ dùng cho POOL. Muốn đưa một video `auto` lên GOLD: xem video, sửa `data_tier` = GOLD, kiểm tra `video_type`, xóa chữ `auto` trong `note`.
+
+Khi chạy `recheck` (mục 2), mẫu của người B có cả video `auto`, nên số bất đồng cũng cho biết độ chính xác của sàng lọc tự động.
+
+### 6.3. Thu thập và kiểm tra
+
+Sau mỗi đợt mở rộng: `finalize` → `collect` → `clean` → `report` → `log`. Lệnh `collect` chỉ lấy video mới. Theo dõi số bình luận thô theo miền cho tới khi mỗi miền đạt 50.000–80.000 (`report` hiện hành chỉ báo theo điểm đến: cộng hai điểm đến của miền).
+
+Chi phí ước tính cho 3 miền (khoảng 240.000 bình luận thô): quét kênh vài trăm đơn vị, thu bình luận khoảng 2.500–3.500 đơn vị; tức 1–2 ngày hạn mức. Google có biểu mẫu xin tăng hạn mức YouTube API (thường chờ vài tuần), nhưng với cách trên thì hạn mức mặc định đã đủ.
 
 ## Nghiệm thu (10/12)
 
