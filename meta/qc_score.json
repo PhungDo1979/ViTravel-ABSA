@@ -1,0 +1,193 @@
+{
+ "date": "2026-12-07",
+ "wrong_reasons": {
+  "gibberish": 2,
+  "other_language": 6,
+  "spam_ads": 1,
+  "travel_ad_contact": 3
+ },
+ "rows": [
+  {
+   "destination": "CANTHO",
+   "set": "kept",
+   "n": 100,
+   "wrong": 2,
+   "ci95": [
+    0.005501852234968185,
+    0.07001316294199365
+   ],
+   "aspect": 20,
+   "pii": 1,
+   "unchecked": 0
+  },
+  {
+   "destination": "CANTHO",
+   "set": "removed",
+   "n": 97,
+   "wrong": 3,
+   "ci95": [
+    0.010573153364052894,
+    0.08702149011641547
+   ],
+   "aspect": 0,
+   "pii": 0,
+   "unchecked": 2
+  },
+  {
+   "destination": "DALAT",
+   "set": "kept",
+   "n": 100,
+   "wrong": 3,
+   "ci95": [
+    0.010254338223414816,
+    0.08452078080402699
+   ],
+   "aspect": 13,
+   "pii": 3,
+   "unchecked": 0
+  },
+  {
+   "destination": "DALAT",
+   "set": "removed",
+   "n": 91,
+   "wrong": 4,
+   "ci95": [
+    0.017224087727905874,
+    0.10763251528174392
+   ],
+   "aspect": 1,
+   "pii": 0,
+   "unchecked": 0
+  },
+  {
+   "destination": "HALONG",
+   "set": "kept",
+   "n": 100,
+   "wrong": 4,
+   "ci95": [
+    0.015663050551848016,
+    0.09837217232607373
+   ],
+   "aspect": 20,
+   "pii": 4,
+   "unchecked": 0
+  },
+  {
+   "destination": "HALONG",
+   "set": "removed",
+   "n": 85,
+   "wrong": 2,
+   "ci95": [
+    0.0064763754542195365,
+    0.08178858150288165
+   ],
+   "aspect": 0,
+   "pii": 0,
+   "unchecked": 0
+  },
+  {
+   "destination": "NHATRANG",
+   "set": "kept",
+   "n": 99,
+   "wrong": 4,
+   "ci95": [
+    0.015822382974672186,
+    0.09932168323977801
+   ],
+   "aspect": 14,
+   "pii": 0,
+   "unchecked": 0
+  },
+  {
+   "destination": "NHATRANG",
+   "set": "removed",
+   "n": 99,
+   "wrong": 0,
+   "ci95": [
+    0.0,
+    0.03735453357396229
+   ],
+   "aspect": 0,
+   "pii": 0,
+   "unchecked": 5
+  },
+  {
+   "destination": "PHUQUOC",
+   "set": "kept",
+   "n": 100,
+   "wrong": 1,
+   "ci95": [
+    0.0017673865655472645,
+    0.0544875247609346
+   ],
+   "aspect": 20,
+   "pii": 0,
+   "unchecked": 0
+  },
+  {
+   "destination": "PHUQUOC",
+   "set": "removed",
+   "n": 84,
+   "wrong": 3,
+   "ci95": [
+    0.01221944777306612,
+    0.09981858432106694
+   ],
+   "aspect": 0,
+   "pii": 0,
+   "unchecked": 2
+  },
+  {
+   "destination": "SAPA",
+   "set": "kept",
+   "n": 100,
+   "wrong": 1,
+   "ci95": [
+    0.0017673865655472645,
+    0.0544875247609346
+   ],
+   "aspect": 29,
+   "pii": 18,
+   "unchecked": 0
+  },
+  {
+   "destination": "SAPA",
+   "set": "removed",
+   "n": 87,
+   "wrong": 0,
+   "ci95": [
+    0.0,
+    0.04228899535014795
+   ],
+   "aspect": 0,
+   "pii": 0,
+   "unchecked": 0
+  },
+  {
+   "destination": "ALL",
+   "set": "kept",
+   "n": 599,
+   "wrong": 15,
+   "ci95": [
+    0.01523318746354018,
+    0.040903615305213664
+   ],
+   "aspect": 116,
+   "pii": 26,
+   "unchecked": 0
+  },
+  {
+   "destination": "ALL",
+   "set": "removed",
+   "n": 543,
+   "wrong": 12,
+   "ci95": [
+    0.01268604041907205,
+    0.0382274233700764
+   ],
+   "aspect": 1,
+   "pii": 0,
+   "unchecked": 0
+  }
+ ]
+}

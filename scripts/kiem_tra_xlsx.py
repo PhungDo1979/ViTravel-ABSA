@@ -6,6 +6,8 @@ Trang tính: "1 Xem lại video" = S4, "2 Chấm lọc rác" = S2, "3 Che thông
 Mỗi trang: dòng 1 hướng dẫn, dòng 2 tiêu đề cột, dữ liệu từ dòng 3. Import tìm dòng tiêu đề, khớp theo mã (cột ẩn),
 chỉ ghi các cột cần điền. Trang S4 không có cột a_* nên người xem lại không thấy quyết định của người A.
 Sau import chạy: vitravel_collect.py qc --score, apply-review, recheck --score.
+  python scripts/kiem_tra_xlsx.py s5                 # S5: screening/ViTravel_S5.xlsx, các dòng A/B bất đồng
+  python scripts/kiem_tra_xlsx.py s5-import FILE.xlsx  # ghi cột Chốt vào file sàng lọc
 """
 import argparse
 import json
@@ -344,8 +346,9 @@ def cmd_import(args):
         for r in rows:
             v = got[r[conf["key"]]]
             if tab == T4:
-                r.update(b_keep=first_word(v["b_keep"])[:1], b_video_type=first_word(v["b_video_type"]),
-                         b_data_tier=first_word(v["b_data_tier"]),
+                y = first_word(v["b_keep"])[:1] == "Y"  # N mà vẫn chọn loại/GOLD: bỏ, chỉ giữ lý do
+                r.update(b_keep=first_word(v["b_keep"])[:1], b_video_type=first_word(v["b_video_type"]) if y else "",
+                         b_data_tier=first_word(v["b_data_tier"]) if y else "",
                          b_note=" ".join(x for x in (first_word(v["why"]), v["note"]) if x))
             else:
                 r.update({k: v[k] for k in need if k != conf["key"]})
@@ -359,13 +362,222 @@ def cmd_import(args):
         print("  " + " | ".join("" if x is None else str(x) for x in vals))
 
 
+S5_OUT, S5_TAB, SCREEN = "screening/ViTravel_S5.xlsx", "Thống nhất", "screening/Tập GOLD ABSA DU LỊCH.xlsx"
+# (khóa, tiêu đề, độ rộng); nhóm cột ở dòng 2 tô màu theo vai trò
+S5_SPEC = [("who", WHO, 14), ("partner", "Bàn với (B)", 12), ("dest", "Điểm đến", 10), ("why", "Lệch ở đâu", 13),
+           ("title", "Video (bấm để mở)", 46), ("a", "A đã chọn", 24), ("a_note", "Ghi chú của A", 22),
+           ("b", "B đã chọn", 24), ("b_note", "Ghi chú / lý do của B", 30),
+           ("keep", "Chốt: giữ", 9), ("type", "Chốt: loại video", 24), ("tier", "Chốt: GOLD/POOL", 11), ("id", "Mã", 12)]
+S5_GROUPS = [(1, 5, "Video và người làm", "2F5597"), (6, 7, "A: người chọn ban đầu", "548235"),
+             (8, 9, "B: người xem lại", "C55A11"), (10, 12, "A điền sau khi bàn với B", "BF8F00")]
+S5_FIRST = 4
+RED = PatternFill("solid", fgColor="F8D7DA")
+S5_GUIDE = [
+    "Mục đích: A (người chọn video) và B (người xem lại) đã quyết định khác nhau ở các video trong trang "
+    "\"Thống nhất\". Hai bạn cần chốt một đáp án cho mỗi video trước khi nhóm khóa dữ liệu.",
+    "•  A là cả nhóm miền đã sàng lọc điểm đến đó (cột \"Người làm\"); B là bạn ở nhóm khác đã xem lại "
+    "(cột \"Bàn với\"). Ô đỏ là chỗ A và B khác nhau.",
+    "•  Bấm vào tên video để mở, xem lại nếu cần. Trao đổi bằng nhận xét ngay trên dòng (chuột phải → Nhận xét). "
+    "Bạn nào có trên 10 dòng thì gọi nhau 15 phút cho nhanh.",
+    "•  Hai bạn trong nhóm A tự chia nhau điền 3 ô vàng. Chốt giữ: Y hoặc N. Nếu Y thì chọn thêm loại video và GOLD/POOL; nếu N thì để trống 2 ô kia.",
+    "•  GOLD nếu ít nhất nửa số bình luận nói về điểm đến; POOL nếu bình luận chủ yếu nói về người làm video.",
+    "•  Bàn rồi vẫn không thống nhất được thì chọn ? ở ô Chốt giữ; chủ nhiệm sẽ quyết.",
+    "•  Nhóm A điền ở phần của miền mình; bạn nào có tên ở cột \"Bàn với\" thì vào trả lời nhận xét. "
+    "Muốn chỉ thấy dòng của một điểm đến: Dữ liệu → Tạo chế độ xem bộ lọc. Đừng xóa hay sắp xếp lại dòng.",
+]
+LISTS["ynq"] = ["Y", "N", "?"]
+
+
+def s5_rows():
+    rows = []
+    for r in vc.read_csv(vc.RECHECK):
+        a, b = vc.is_yes(r["a_keep"]), vc.is_yes(r["b_keep"])
+        if a != b or (a and r["a_data_tier"].upper() == "GOLD" and r["b_data_tier"].upper() == "POOL"):
+            rows.append(r)
+    order = [p[2] for p in PEOPLE]  # theo nhóm: Bắc (Hạ Long, Sa Pa), Trung, Nam
+    return sorted(rows, key=lambda r: order.index(r["destination"]))
+
+
+# Nhóm miền theo mã người (B1, T1, N1…): (tên, màu dòng tiêu đề nhóm)
+REGION = {"B": ("Miền Bắc", "A9D08E"), "T": ("Miền Trung", "9BC2E6"), "N": ("Miền Nam", "F4B084")}
+
+
+TEAM = {}  # điểm đến -> (tên cả nhóm A, màu); regions() điền
+
+
+def regions():
+    """[(tên miền, màu, [người…], [điểm đến…])] theo thứ tự PEOPLE."""
+    out = {}
+    for code, name, main, _ in PEOPLE:
+        reg = out.setdefault(code[0], (*REGION[code[0]], [], []))
+        reg[2].append(name)
+        reg[3].append(main)
+    for title, color, names, dests in out.values():
+        for d in dests:
+            TEAM[d] = (" & ".join(names), BAND[names[0]])
+    return list(out.values())
+
+
+def region_row(ws, row, ncol, title, color, names, dests, n):
+    put(ws, row, 1, f"{title} ({', '.join(NAME[d] for d in dests)}): {' và '.join(names)}  ·  {n} video",
+        font=Font(bold=True, size=12), fill=PatternFill("solid", fgColor=color),
+        alignment=Alignment(vertical="center", indent=1))
+    ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=ncol)
+    ws.row_dimensions[row].height = 24
+
+
+WHY_VI = {w.split(" ")[0]: w for w in LISTS["why"]}  # NO_SPEECH -> "NO_SPEECH – chỉ có nhạc, không lời"
+
+
+def why_vi(note):
+    code, _, rest = (note or "").partition(" ")
+    return "\n".join(x for x in (WHY_VI[code], rest) if x) if code in WHY_VI else note
+
+
+def choice(keep, vtype, tier):
+    return f"Y · {vtype} · {tier}" if vc.is_yes(keep) else "N"
+
+
+def s5_row(ws, i, r, top):
+    d = r["destination"]
+    keep_diff = vc.is_yes(r["a_keep"]) != vc.is_yes(r["b_keep"])
+    v = dict(who=TEAM[d][0], partner=REVIEW[d], dest=NAME[d], why="Giữ hay loại" if keep_diff else "GOLD → POOL",
+             title=r["title"], a=choice(r["a_keep"], r["a_video_type"], r["a_data_tier"]), a_note=r["a_note"],
+             b=choice(r["b_keep"], r["b_video_type"], r["b_data_tier"]), b_note=why_vi(r["b_note"]), id=r["youtube_id"])
+    for j, (key, _, _) in enumerate(S5_SPEC, 1):
+        c = put(ws, i, j, v.get(key) or None, border=LINE, alignment=top)
+        if key in ("keep", "type", "tier"):
+            c.fill = YELLOW
+        elif key in ("a", "b"):
+            c.fill, c.font = RED, Font(bold=True)
+    put(ws, i, 1, v["who"], fill=TEAM[d][1], font=Font(bold=True), border=LINE, alignment=top)
+    t = ws.cell(i, 5)
+    t.hyperlink, t.font = r["url"], Font(color="0563C1", underline="single")
+    ws.row_dimensions[i].height = 16 * max(lines(r["title"], 42), lines(v["b_note"] or "", 28),
+                                           lines(r["a_note"] or "", 20), lines(v["a"], 22), lines(v["b"], 22))
+
+
+def s5_sheet(wb, ref, rows):
+    ws = wb.create_sheet(S5_TAB)
+    ncol = len(S5_SPEC) - 1  # cột Mã ẩn
+    for j, (_, _, w) in enumerate(S5_SPEC, 1):
+        ws.column_dimensions[letter(j)].width = w
+    ws.column_dimensions[letter(len(S5_SPEC))].hidden = True
+    banner(ws, 1, ncol, "Điền 3 ô vàng ở cột J–L. Ô đỏ là chỗ A và B khác nhau. "
+           "Hướng dẫn đầy đủ ở trang \"Bắt đầu ở đây\". Hạn: 18h thứ Ba 08/12.", bold=True)
+    for c1, c2, text, color in S5_GROUPS:
+        put(ws, 2, c1, text, font=Font(bold=True, color="FFFFFF"), fill=PatternFill("solid", fgColor=color),
+            alignment=Alignment(horizontal="center", vertical="center"))
+        ws.merge_cells(start_row=2, start_column=c1, end_row=2, end_column=c2)
+    ws.row_dimensions[2].height = 22
+    header(ws, 3, [h for _, h, _ in S5_SPEC])
+    ws.row_dimensions[3].height = 32
+    top = Alignment(wrap_text=True, vertical="top")
+    i = S5_FIRST - 1
+    for title, color, names, dests in regions():  # dòng tiêu đề nhóm không có Mã nên import bỏ qua
+        mine = [r for r in rows if r["destination"] in dests]
+        i += 1
+        region_row(ws, i, ncol, title, color, names, dests, len(mine))
+        for r in mine:
+            i += 1
+            s5_row(ws, i, r, top)
+    for col, lst in (("J", "ynq"), ("K", "type"), ("L", "tier")):
+        dropdown(ws, ref[lst], col, S5_FIRST, i)
+    ws.freeze_panes = f"B{S5_FIRST}"
+    ws.auto_filter.ref = f"A3:{letter(ncol)}{i}"
+    ws.page_setup.orientation, ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = "landscape", 1, 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.print_title_rows = "2:3"
+    return ws
+
+
+def s5_guide(g, rows):
+    for j, w in enumerate([12, 24, 14, 10, 10], 1):
+        g.column_dimensions[letter(j)].width = w
+    banner(g, 1, 5, "S5. Thống nhất video A và B chọn khác nhau", fill=PatternFill(), size=18, bold=True)
+    banner(g, 2, 5, "Hạn: 18h thứ Ba 08/12. Mỗi nhóm điền phần miền mình đã sàng lọc, "
+           "và trả lời nhận xét ở điểm đến mình xem lại.", fill=PatternFill(), size=12, bold=True, color="C00000")
+    r = 4
+    header(g, r, ["Điểm đến", "Người điền (nhóm A)", "Bàn với (B)", "Số video", "Còn lại"])
+    g.row_dimensions[r].height = 32
+    n = Counter(x["destination"] for x in rows)
+    for title, color, names, dests in regions():
+        r += 1
+        region_row(g, r, 5, title, color, names, dests, sum(n[d] for d in dests))
+        for d in dests:
+            r += 1
+            left = f"=COUNTIFS('{S5_TAB}'!C:C,\"{NAME[d]}\",'{S5_TAB}'!J:J,\"\")"
+            for j, val in enumerate([NAME[d], TEAM[d][0], REVIEW[d], n[d], left], 1):
+                put(g, r, j, val, formula=j == 5, border=LINE,
+                    alignment=Alignment(vertical="center", horizontal="left" if j <= 3 else "center"))
+            g.cell(r, 2).fill, g.cell(r, 2).font = TEAM[d][1], Font(bold=True)
+            g.row_dimensions[r].height = 22
+    r += 2
+    banner(g, r, 5, "Cách làm", fill=PatternFill(), bold=True, size=13)
+    for k, text in enumerate(S5_GUIDE, r + 1):
+        banner(g, k, 5, text, fill=PatternFill())
+    g.sheet_view.showGridLines = False
+
+
+def cmd_s5(args):
+    wb = Workbook()
+    g = wb.active
+    g.title = "Bắt đầu ở đây"
+    ref = lists_sheet(wb)
+    rows = s5_rows()
+    s5_sheet(wb, ref, rows)
+    s5_guide(g, rows)
+    wb.move_sheet(LIST_SHEET, offset=len(wb.sheetnames))
+    wb.active = 0
+    wb.save(S5_OUT)
+    print(f"Đã tạo {S5_OUT}: {len(rows)} dòng, " + ", ".join(f"{NAME[d]} {k}" for d, k in
+                                                                Counter(r["destination"] for r in rows).items()))
+
+
+def cmd_s5_import(args):
+    """Ghi các dòng đã chốt vào file sàng lọc (để screening_xlsx.py import không ghi đè lại)."""
+    head, it = table_rows(load_workbook(args.file, read_only=True, data_only=True)[S5_TAB])
+    got = {}
+    for vals in it:
+        v = dict(zip(head, ("" if x is None else str(x).strip() for x in vals)))
+        if v.get("Mã"):
+            got[v["Mã"]] = v
+    todo = [k for k, v in got.items() if first_word(v["Chốt: giữ"])[:1] not in ("Y", "N")]  # trống hoặc ?
+    if todo:
+        sys.exit(f"{len(todo)} dòng chưa chốt hoặc ghi ? (ví dụ {todo[:3]}); chủ nhiệm quyết rồi chạy lại. Không ghi gì.")
+    wb = load_workbook(SCREEN)
+    n = 0
+    for ws in (wb[s] for s in wb.sheetnames if s in NAME):
+        col = {h: j for j, h in enumerate(next(ws.iter_rows(max_row=1, values_only=True)), 1)}
+        for row in ws.iter_rows(min_row=2):
+            v = got.get(row[0].value)
+            if not v:
+                continue
+            y = first_word(v["Chốt: giữ"])[:1] == "Y"
+            new = {"keep": "Y" if y else "N", **({"destination": ws.title} if y else {}), "video_type": first_word(v["Chốt: loại video"]) if y else "",
+                   "data_tier": first_word(v["Chốt: GOLD/POOL"]) if y else ""}
+            if y and not (new["video_type"] and new["data_tier"]):
+                sys.exit(f"{row[0].value}: chốt Y nhưng thiếu loại video hoặc GOLD/POOL. Không ghi gì.")
+            for k, x in new.items():
+                row[col[k] - 1].value = x
+            note = row[col["note"] - 1]
+            note.value = "; ".join(x for x in (note.value, "S5 08/12") if x)
+            n += 1
+    if n != len(got):
+        sys.exit(f"Chỉ tìm thấy {n}/{len(got)} video trong {SCREEN}. Không ghi gì.")
+    wb.save(SCREEN)
+    print(f"Đã ghi {n} dòng chốt vào {SCREEN}. Tiếp: screening_xlsx.py import → vitravel_collect.py finalize → clean")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("export")
     sub.add_parser("import").add_argument("file")
+    sub.add_parser("s5", help="tạo screening/ViTravel_S5.xlsx: các dòng A/B bất đồng")
+    sub.add_parser("s5-import", help="ghi cột Chốt vào file sàng lọc").add_argument("file")
     args = p.parse_args()
-    {"export": cmd_export, "import": cmd_import}[args.cmd](args)
+    {"export": cmd_export, "import": cmd_import, "s5": cmd_s5, "s5-import": cmd_s5_import}[args.cmd](args)
 
 
 if __name__ == "__main__":

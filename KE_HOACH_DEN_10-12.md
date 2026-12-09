@@ -16,9 +16,9 @@ Cách đọc tệp này:
 
 ## 1. Phân công người
 
-Điền tên vào cột **Tên** trước 03/12. Mỗi người sàng lọc phụ trách **một điểm đến**, gọi là điểm đến **chính**. Ở bước sàng lọc kép, mỗi người xem lại **một điểm đến của nhóm khác**, gọi là điểm đến **xem lại**.
+Điền tên vào cột **Tên** trước 03/12. **Sàng lọc video (vai A) do cả nhóm miền làm chung:** hai bạn cùng nhóm sàng lọc cả 2 điểm đến của miền mình. Cột "Điểm đến chính" chỉ dùng để chia việc S2, S3 (mỗi người chấm QC và che thông tin cho một điểm đến). Ở bước sàng lọc kép, mỗi người xem lại **một điểm đến của nhóm khác** (vai B), gọi là điểm đến **xem lại**.
 
-| Mã | Tên | Nhóm | Điểm đến chính (người A) | Điểm đến xem lại (người B) |
+| Mã | Tên | Nhóm | Điểm đến chính (S2, S3) | Điểm đến xem lại (người B) |
 |---|---|---|---|---|
 | CN | | Chủ nhiệm | — | — |
 | B1 | Nguyễn Thành Đức | Bắc | Hạ Long (HALONG) | Nha Trang (NHATRANG) |
@@ -32,6 +32,7 @@ Cách đọc tệp này:
 
 Ghi chú:
 
+- Ghi nhận 07/12: thực tế mỗi miền do cả 2 bạn trong nhóm sàng lọc chung (Bắc: Đức và Định; Trung: Thái Dương và Ngọc Bích; Nam: Hùng Võ và Nghiệp), nên người A của một điểm đến là cả nhóm miền. Tính độc lập của sàng lọc kép không đổi, vì mọi người B thuộc miền khác.
 - Xem lại theo vòng: Bắc xem phần của Trung, Trung xem phần của Nam, Nam xem phần của Bắc. Không ai xem lại điểm đến do chính nhóm mình sàng lọc.
 - **Không ai xem lại điểm đến mà mình từng phụ sàng lọc.** 03/12: Hùng Võ đã phụ lọc Hạ Long nên N1 và N2 đổi điểm đến xem lại (N1 → Sa Pa, N2 → Hạ Long).
 - Nếu nhóm nào chỉ có 1 người, người đó nhận cả 2 điểm đến chính và 2 điểm đến xem lại của nhóm.
@@ -438,7 +439,7 @@ Bất đồng về GOLD/POOL là chuyện bình thường. Người A đã tính
 
 ### S5. Thống nhất bất đồng (06/12, 13:00 – 18:00)
 
-CN tô vàng các dòng bất đồng trên Sheet recheck. Mỗi điểm đến có một cặp: **A** là người có điểm đến đó là điểm đến chính, **B** là người có điểm đến đó là điểm đến xem lại. Ví dụ Hạ Long: A = B1, B = N2.
+CN tô vàng các dòng bất đồng trên Sheet recheck. Mỗi điểm đến có một cặp: **A** là cả nhóm miền đã sàng lọc điểm đến đó, **B** là người có điểm đến đó là điểm đến xem lại. Ví dụ Hạ Long: A = B1 và B2 (nhóm Bắc), B = N2. Dùng file `screening/ViTravel_S5.xlsx` (`python scripts/kiem_tra_xlsx.py s5`); xong thì chạy `s5-import`.
 
 1. A bỏ ẩn cột `a_*` trong chế độ xem bộ lọc của mình. Lúc này B đã điền xong nên không còn ảnh hưởng.
 2. A và B trao đổi bằng nhận xét trên dòng đó. Nếu trên 10 dòng bất đồng thì gọi nhau 15 phút.
@@ -645,12 +646,12 @@ CN ghi kết quả từng người vào `meta/nghiem_thu.md`, theo dạng `B1 | 
 
 | Người | Việc phải xong |
 |---|---|
-| B1 | S2 + S3 Hạ Long; S4 Nha Trang; S5 Hạ Long (vai A) và Nha Trang (vai B); đăng nhập Label Studio |
-| B2 | S2 + S3 Sa Pa; S4 Đà Lạt; S5 Sa Pa (vai A) và Đà Lạt (vai B); đăng nhập Label Studio |
-| T1 | S2 + S3 Nha Trang; S4 Phú Quốc; S5 Nha Trang (vai A) và Phú Quốc (vai B); đăng nhập Label Studio |
-| T2 | S2 + S3 Đà Lạt; S4 Cần Thơ; S5 Đà Lạt (vai A) và Cần Thơ (vai B); đăng nhập Label Studio |
-| N1 | S6; S2 + S3 Phú Quốc; S4 Sa Pa; S5 Phú Quốc (vai A) và Sa Pa (vai B); đăng nhập Label Studio |
-| N2 | S2 + S3 Cần Thơ; S4 Hạ Long; S5 Cần Thơ (vai A) và Hạ Long (vai B); đăng nhập Label Studio |
+| B1 | S2 + S3 Hạ Long; S4 Nha Trang; S5 Hạ Long và Sa Pa (vai A, cùng bạn trong nhóm) và Nha Trang (vai B); đăng nhập Label Studio |
+| B2 | S2 + S3 Sa Pa; S4 Đà Lạt; S5 Sa Pa và Hạ Long (vai A, cùng bạn trong nhóm) và Đà Lạt (vai B); đăng nhập Label Studio |
+| T1 | S2 + S3 Nha Trang; S4 Phú Quốc; S5 Nha Trang và Đà Lạt (vai A, cùng bạn trong nhóm) và Phú Quốc (vai B); đăng nhập Label Studio |
+| T2 | S2 + S3 Đà Lạt; S4 Cần Thơ; S5 Đà Lạt và Nha Trang (vai A, cùng bạn trong nhóm) và Cần Thơ (vai B); đăng nhập Label Studio |
+| N1 | S6; S2 + S3 Phú Quốc; S4 Sa Pa; S5 Phú Quốc và Cần Thơ (vai A, cùng bạn trong nhóm) và Sa Pa (vai B); đăng nhập Label Studio |
+| N2 | S2 + S3 Cần Thơ; S4 Hạ Long; S5 Cần Thơ và Phú Quốc (vai A, cùng bạn trong nhóm) và Hạ Long (vai B); đăng nhập Label Studio |
 | MH | P5: pipeline chạy hết trên dữ liệu giả, hoặc đã ghi rõ phần còn thiếu |
 
 **Chuẩn bị**

@@ -479,12 +479,16 @@ def cmd_collect(args):
 URL_RE = re.compile(r"https?://\S+|www\.\S+|\b[\w-]+\.(?:com|vn|net|org|me|ly|gl|io|link)(?:/\S*)?\b", re.I)
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 PHONE_RE = re.compile(r"(?<!\d)(?:\(?\+?84\)?|0)(?:[\s.\-]?\d){9,10}(?!\d)")  # nhận cả (+84), (84)
+# QC 07/12: "kiếm tiền", "casino", "tiền ảo", "vay tiền" đứng một mình và "đăng ký kênh của em" (người xem nói với
+# vlogger) loại nhầm 42/72 mẫu spam_ads. Nay chỉ bắt kiếm tiền kiểu rao vặt và lời rủ người khác vào kênh mình.
 ADS_RE = re.compile(
-    r"kiếm tiền|kiem tien|thu nhập thụ động|việc làm (?:online|tại nhà)|làm việc tại nhà|inbox ngay|"
+    r"(?:kiếm tiền|kiem tien) (?:online|onl|tại nhà|tai nha|trên mạng|qua mạng|bằng điện thoại|mỗi ngày|dễ dàng)|"
+    r"thu nhập thụ động|việc làm (?:online|tại nhà)|làm việc tại nhà|inbox ngay|"
     r"sub chéo|sub cheo|sub lại|sub cho (?:mình|em|tui|mk)|"
+    r"(?:hãy|mọi người|mn|các bạn|cả nhà|ae|anh em|team|mong)\b[^.!?\n]{0,25}"
     r"(?:đăng ký|đăng kí|dang ky|ghé|ghe|ủng hộ|ung ho|theo dõi) kênh (?:của )?(?:mình|em|tui|mk|minh)|"
     r"ghé (?:qua )?kênh|follow (?:mình|em|mk) (?:nhé|nha|với)|nhận quà|giveaway|"
-    r"tiền ảo|tien ao|crypto|forex|cá cược|nhà cái|casino|vay tiền|vay vốn|khách có nhu cầu vay", re.I)
+    r"crypto|forex|cá cược|nhà cái|vay vốn|khách có nhu cầu vay", re.I)
 SELL_RE = re.compile(
     r"bên (?:mình|em|tôi|mk|minh) (?:có|nhận|chuyên|cung cấp|bán|cho thuê)|nhận (?:đặt|book|làm) (?:tour|phòng|vé)|"
     r"chuyên (?:cung cấp|tour|cho thuê)|cho thuê|cho thue|giá (?:tốt|rẻ nhất|ưu đãi|sốc)|khuyến mãi|ưu đãi|"

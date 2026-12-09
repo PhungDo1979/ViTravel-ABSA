@@ -11,7 +11,12 @@ import vitravel_collect as vc
 def test_rules():
     keep = ["Đẹp quá", "😍😍😍", "Hello mọi người!", "dep qua di", "Video quay bằng máy gì vậy?",
             "kkkkkk", "Khách sạn này phục vụ quá tệ.", "Tour Phú Quốc bao nhiêu tiền vậy ạ",
-            "Taxi điện đi rất êm, bạn gọi hãng ở số 0912 345 678 nhé."]
+            "Taxi điện đi rất êm, bạn gọi hãng ở số 0912 345 678 nhé.",
+            # QC 07/12: các kiểu spam_ads loại nhầm (viết lại, không chép bình luận thật)
+            "Ráng kiếm tiền sau này về hưu lên Đà Lạt mua nhà", "Nghe nói kênh anh bị tắt kiếm tiền, buồn ghê",
+            "anh review casino Phú Quốc đi anh", "Scam tiền ảo thôi", "Cho vay tiền lừa đảo à",
+            "Anh ở Cần Thơ, luôn ủng hộ kênh của em nha", "Mình đã đăng ký kênh của em rồi, quay đẹp lắm",
+            "Dễ làm mất người đăng ký kênh mình đó"]
     drop = {"Kiếm tiền online tại nhà, inbox ngay!": "spam_ads",
             "Tour Phú Quốc bên mình giá tốt, liên hệ 0912 345 678 đặt tour!": "travel_ad_contact",
             "So beautiful, I want to go there!": "other_language",
@@ -20,7 +25,9 @@ def test_rules():
             "Liên hệ 0912 345 678 để hỗ trợ đặt phòng ạ": "travel_ad_contact",
             "Nhắn Zalo sđt: 0912 345 678 để được hỗ trợ chi tiết nhé!": "travel_ad_contact",
             "Hotline: 0912 345 678. Email: hotel@example.com": "travel_ad_contact",
-            "Khách có nhu cầu vay liên hệ 0912 345 678": "spam_ads"}
+            "Khách có nhu cầu vay liên hệ 0912 345 678": "spam_ads",
+            "Mọi người rảnh ghé kênh mình giao lưu nha": "spam_ads", "Ae ủng hộ kênh mình với": "spam_ads",
+            "Hãy theo dõi kênh mình để xem video mới nha": "spam_ads", "Sub chéo đi mọi người": "spam_ads"}
     for t in keep:
         assert vc.removal_reason(t) is None, t
     for t, r in drop.items():

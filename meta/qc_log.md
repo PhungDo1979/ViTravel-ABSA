@@ -1,60 +1,81 @@
 # Biên bản thu thập và làm sạch dữ liệu ViTravel-ABSA
 
-Cập nhật tự động lúc 2026-12-03 08:16 (`python scripts/vitravel_collect.py log`).
+Cập nhật tự động lúc 2026-12-08 09:58 (`python scripts/vitravel_collect.py log`).
 
 ## 1. Thu thập
 
-- Ngày thu thập bình luận: 2026-12-02 đến 2026-12-03
+- Ngày thu thập bình luận: 2026-12-02 đến 2026-12-08
 - Nguồn: YouTube Data API v3
 
 | Điểm đến | Ứng viên | Đã xem | Giữ | GOLD | POOL | Kênh GOLD |
 |---|---:|---:|---:|---:|---:|---:|
-|  | 3 | 3 | 0 | 0 | 0 | 0 |
-| CANTHO | 623 | 242 | 201 | 32 | 169 | 26 |
-| DALAT | 992 | 455 | 342 | 31 | 311 | 25 |
-| HALONG | 1753 | 476 | 364 | 36 | 328 | 28 |
-| NHATRANG | 958 | 433 | 192 | 34 | 158 | 28 |
-| PHUQUOC | 521 | 243 | 189 | 36 | 153 | 26 |
-| SAPA | 574 | 277 | 201 | 34 | 167 | 26 |
+|  | 2 | 2 | 0 | 0 | 0 | 0 |
+| CANTHO | 623 | 242 | 199 | 30 | 169 | 24 |
+| DALAT | 993 | 456 | 345 | 32 | 313 | 25 |
+| HALONG | 1753 | 476 | 354 | 37 | 317 | 29 |
+| NHATRANG | 958 | 433 | 209 | 35 | 174 | 29 |
+| PHUQUOC | 521 | 243 | 189 | 32 | 157 | 26 |
+| SAPA | 574 | 277 | 199 | 30 | 169 | 24 |
 
 ## 2. Sàng lọc kép (người B xem lại)
 
-- Chưa có (chạy `recheck` rồi `recheck --score`).
+- Ngày so: 2026-12-08; số video B xem lại: 426
+- Cohen's kappa: giữ/loại 0.54; loại video 0.58 (trên 243 video cả hai giữ)
+- Bất đồng giữ/loại: 86 (20.2%); loại video: 79; GOLD/POOL: 76
 
 ## 3. Làm sạch
 
 | destination | raw | kept | duplicate | repeat_in_video | repeat_across_videos | link_only | spam_ads | travel_ad_contact | other_language | gibberish | empty | pii_masked |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CANTHO | 33502 | 32745 | 0 | 129 | 38 | 11 | 23 | 11 | 416 | 114 | 15 | 1233 |
-| DALAT | 35241 | 34411 | 0 | 140 | 52 | 13 | 48 | 11 | 455 | 71 | 40 | 1226 |
-| HALONG | 42132 | 41096 | 0 | 199 | 41 | 50 | 144 | 33 | 469 | 88 | 12 | 1770 |
-| NHATRANG | 27043 | 25924 | 0 | 484 | 36 | 11 | 47 | 22 | 469 | 37 | 13 | 1279 |
-| PHUQUOC | 23187 | 22483 | 0 | 296 | 51 | 24 | 51 | 18 | 232 | 12 | 20 | 1019 |
-| SAPA | 41223 | 40316 | 0 | 127 | 55 | 28 | 161 | 11 | 473 | 39 | 13 | 1140 |
-| ALL | 202328 | 196975 | 0 | 1375 | 273 | 137 | 474 | 106 | 2514 | 361 | 113 | 7667 |
+| CANTHO | 33067 | 32324 | 0 | 128 | 38 | 11 | 5 | 21 | 411 | 114 | 15 | 1253 |
+| DALAT | 35628 | 34831 | 0 | 142 | 52 | 13 | 8 | 14 | 457 | 71 | 40 | 1282 |
+| HALONG | 42040 | 41104 | 0 | 197 | 41 | 50 | 45 | 41 | 462 | 88 | 12 | 1803 |
+| NHATRANG | 27447 | 26320 | 0 | 491 | 39 | 11 | 13 | 52 | 471 | 37 | 13 | 1305 |
+| PHUQUOC | 23187 | 22531 | 0 | 296 | 51 | 24 | 1 | 20 | 232 | 12 | 20 | 1044 |
+| SAPA | 41187 | 40421 | 0 | 127 | 55 | 28 | 17 | 15 | 472 | 39 | 13 | 1154 |
+| ALL | 202556 | 197531 | 0 | 1381 | 276 | 137 | 89 | 163 | 2505 | 361 | 113 | 7841 |
 
-- Số bình luận che tay: 0
+- Số bình luận che tay: 192
 
 ## 4. Kiểm tra mẫu làm sạch
 
-- Chưa có (chạy `qc` rồi `qc --score`).
+Ngày chấm: 2026-12-07
+
+Mẫu bị loại không gồm bình luận trùng lặp (so khớp chính xác, có kiểm thử tự động). ALL = gộp 6 điểm đến. KTC95% = khoảng tin cậy Wilson.
+
+| Điểm đến | Tập | Số mẫu | Sai | Tỷ lệ sai | KTC95% | r (có khía cạnh) | Lộ thông tin cá nhân | Chưa chấm |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| CANTHO | kept | 100 | 2 | 2.0% | 0.6%–7.0% | 20% | 1 | 0 |
+| CANTHO | removed | 97 | 3 | 3.1% | 1.1%–8.7% | — | — | 2 |
+| DALAT | kept | 100 | 3 | 3.0% | 1.0%–8.5% | 13% | 3 | 0 |
+| DALAT | removed | 91 | 4 | 4.4% | 1.7%–10.8% | — | — | 0 |
+| HALONG | kept | 100 | 4 | 4.0% | 1.6%–9.8% | 20% | 4 | 0 |
+| HALONG | removed | 85 | 2 | 2.4% | 0.6%–8.2% | — | — | 0 |
+| NHATRANG | kept | 99 | 4 | 4.0% | 1.6%–9.9% | 14% | 0 | 0 |
+| NHATRANG | removed | 99 | 0 | 0.0% | 0.0%–3.7% | — | — | 5 |
+| PHUQUOC | kept | 100 | 1 | 1.0% | 0.2%–5.4% | 20% | 0 | 0 |
+| PHUQUOC | removed | 84 | 3 | 3.6% | 1.2%–10.0% | — | — | 2 |
+| SAPA | kept | 100 | 1 | 1.0% | 0.2%–5.4% | 29% | 18 | 0 |
+| SAPA | removed | 87 | 0 | 0.0% | 0.0%–4.2% | — | — | 0 |
+| ALL | kept | 599 | 15 | 2.5% | 1.5%–4.1% | 19% | 26 | 0 |
+| ALL | removed | 543 | 12 | 2.2% | 1.3%–3.8% | — | — | 0 |
 
 ## 5. Ràng buộc lấy mẫu (kết quả `report`)
 
 ```
 Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi video.
 
-== HALONG: 36 GOLD / 328 POOL video; 28 kênh gold, kênh lớn nhất 8%; 8 năm, 4 mùa; bình luận gold 3747, pool 30177
+== HALONG: 37 GOLD / 317 POOL video; 29 kênh gold, kênh lớn nhất 8%; 8 năm, 4 mùa; bình luận gold 3761, pool 30134
 
-== SAPA: 34 GOLD / 167 POOL video; 26 kênh gold, kênh lớn nhất 11%; 9 năm, 4 mùa; bình luận gold 4115, pool 25883
+== SAPA: 30 GOLD / 169 POOL video; 24 kênh gold, kênh lớn nhất 13%; 9 năm, 4 mùa; bình luận gold 3517, pool 29440
 
-== NHATRANG: 34 GOLD / 158 POOL video; 28 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 4306, pool 14126
+== NHATRANG: 35 GOLD / 174 POOL video; 29 kênh gold, kênh lớn nhất 11%; 7 năm, 4 mùa; bình luận gold 4181, pool 14659
 
-== DALAT: 31 GOLD / 311 POOL video; 25 kênh gold, kênh lớn nhất 9%; 7 năm, 4 mùa; bình luận gold 3882, pool 22777
+== DALAT: 32 GOLD / 313 POOL video; 25 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 3766, pool 23898
 
-== PHUQUOC: 36 GOLD / 153 POOL video; 26 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 2744, pool 19397
+== PHUQUOC: 32 GOLD / 157 POOL video; 26 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 2577, pool 18890
 
-== CANTHO: 32 GOLD / 169 POOL video; 26 kênh gold, kênh lớn nhất 9%; 10 năm, 4 mùa; bình luận gold 3484, pool 11913
+== CANTHO: 30 GOLD / 169 POOL video; 24 kênh gold, kênh lớn nhất 9%; 10 năm, 4 mùa; bình luận gold 3184, pool 12957
 ```
 
 <!-- AUTO-END: phần trên do lệnh log tạo; phần dưới tự điền, script không ghi đè -->
@@ -70,3 +91,16 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 - Bản dữ liệu 03/12 có 582/196.975 bình luận giữ mang `[PHONE]` hoặc `[EMAIL]`, trên tổng 7.667 dòng được che theo mọi nhóm. Kiểm tra mẫu 50 dòng phát hiện mẫu quảng cáo lọt qua và một bình luận còn hai số dạng `(+84)` trong snapshot cũ. Đã chạy thử quy tắc hiện tại và mở rộng nhóm quảng cáo.
 - Lần chạy thử giữ 196.919/202.328 bình luận, loại thêm 56 so với snapshot 03/12. `report` xác nhận cả sáu điểm đến đạt chỉ tiêu GOLD sau cap, Phú Quốc còn 2.744 bình luận. Kết quả này lấy từ bản sao.
 - QC của nhóm chưa có bản đã điền tại chỗ. Kiểm tra sơ bộ 25 dòng `kept` mỗi điểm đến phát hiện 1 ca giữ nhầm ở Nha Trang và 1 ở Sa Pa. Chờ nhập kết quả của nhóm, kiểm tra lại dữ liệu sau sửa và ghi số nghiệm thu. [Kế hoạch và kết quả chi tiết](../KE_HOACH_DU_AN.md)
+
+### Nhập kết quả kiểm tra của nhóm, 07/12/2026
+
+- Đã nhập `ViTravel_Kiem_tra.xlsx` (S2, S3, S4, S6): cả 6 người điền đủ 100%.
+- **Sửa dữ liệu chấm trước khi tính (theo hướng dẫn S2):** bỏ `wrong` ở 15 dòng `kept` chỉ có emoji (vd "❤❤", "😍😍😍"), vì hướng dẫn ghi rõ đó là bình luận thật. Ba dòng S4 ghi `N` nhưng vẫn chọn GOLD/POOL được bỏ loại video và GOLD/POOL khi nhập.
+- **R3 kích hoạt rồi đã xử lý:** lần chấm đầu, tập `removed` ALL sai 53/600 = 8,8%; `spam_ads` sai 42/72. Nguyên nhân là `ADS_RE` bắt các từ để trơn "kiếm tiền", "casino", "tiền ảo", "vay tiền" và câu người xem nói "đăng ký kênh của em". Đã thu hẹp: chỉ bắt "kiếm tiền online/tại nhà…" và lời rủ người khác vào kênh mình. Sau `clean`, `spam_ads` giảm từ 474 còn 89; 41/42 câu bị chấm sai nay được giữ.
+- **Không rút mẫu QC mới:** luật mới chỉ thu hẹp luật cũ, nên tập `removed` mới (trừ phần mới thêm bên dưới) là tập con của tập cũ. Phần mẫu cũ còn bị loại vẫn là mẫu ngẫu nhiên của tập con đó. Đã bỏ khỏi mẫu 57 dòng `spam_ads` nay được giữ (41 bị chấm sai, 16 được chấm đúng) và 1 dòng `kept` nay bị loại. Bản chấm gốc lưu ở `clean/qc_sample_graded_0612.csv`.
+- Luật `SALES_REDIRECT_RE` (06/12) loại thêm 56 bình luận mà mẫu cũ chưa phủ. Đã rút bổ sung 9 dòng ngẫu nhiên (seed 2026), cùng tỷ lệ với phần còn lại, để chấm. Khoảng 385 bình luận vừa được cứu (0,2% tập `kept`) không có trong mẫu `kept`.
+- Sau sửa: `removed` ALL sai 12/543 = 2,2% (KTC95% 1,3–3,8%); `kept` ALL sai 15/599 = 2,5% (KTC95% 1,5–4,1%).
+- **R2 kích hoạt:** r ở cả 6 điểm đến dưới 30% (ALL 19%; Đà Lạt 13%, Nha Trang 14%). Theo R2 không thêm luật xóa bình luận "vô tri"; dùng r để tính lại quy mô ở tuần 2. Các ca GOLD mà người B ghi POOL ở S5 là ứng viên đưa xuống POOL.
+- S6: Hùng Võ chọn 1/7 video (k7X2CE5LXds, 10/20) và đã đưa lên GOLD. Phú Quốc nay có 2.895 bình luận GOLD sạch (≥ 2.500), nên không cần R1.
+- S4: bất đồng giữ/loại 86/426, kappa 0,54; GOLD→POOL 19 ca. Đã tạo `screening/ViTravel_S5.xlsx` (105 dòng) để thống nhất.
+- **Vai A trong sàng lọc kép là cả nhóm miền.** Thực tế mỗi miền do 2 bạn cùng nhóm sàng lọc chung cả 2 điểm đến (Bắc: Đức và Định; Trung: Thái Dương và Ngọc Bích; Nam: Hùng Võ và Nghiệp), khác với phân công mỗi người một điểm đến trong bản kế hoạch đầu. Người B (S4) đều thuộc miền khác điểm đến mình xem lại, và không ai xem lại điểm đến mình từng phụ lọc (Hùng Võ phụ lọc Hạ Long, xem lại Sa Pa), nên kappa vẫn đo giữa hai bên độc lập. Ở S5, nhóm A chốt cùng người B.

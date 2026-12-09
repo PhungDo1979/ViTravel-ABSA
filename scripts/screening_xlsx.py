@@ -171,7 +171,7 @@ def cmd_import(args):
     changed, unknown = 0, []
     for path in files:
         wb = load_workbook(path, read_only=True, data_only=True)
-        for d in [s for s in wb.sheetnames if s not in ("Hướng dẫn", "Tiến độ")]:
+        for d in [s for s in wb.sheetnames if s in DESTS]:  # bỏ trang khác, cả file ViTravel_Kiem_tra.xlsx
             it = wb[d].iter_rows(values_only=True)
             head = list(next(it))
             missing = [c for c in ["youtube_id"] + EDIT if c not in head]
