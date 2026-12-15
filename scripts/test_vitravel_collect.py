@@ -183,6 +183,18 @@ def test_labelstudio_span():
     assert ls.resolve_span(text, {"start": 13, "end": 16, "text": "Đẹp"}, "t") == (12, 15)
     end = "Rat thich.😘"  # span chạm cuối câu: text[0:12] vẫn khớp nhờ cắt chuỗi tự dừng
     assert ls.resolve_span(end, {"start": 0, "end": 12, "text": end}, "t") == (0, 11)
+    # Label Studio gộp hai dấu cách và ghi xuống dòng thành "\n" trong value['text']
+    assert ls.resolve_span("đỏ rực  đẹp", {"start": 0, "end": 11, "text": "đỏ rực đẹp"}, "t") == (0, 11)
+    assert ls.resolve_span("ak\nLâu 😋", {"start": 0, "end": 6, "text": "ak\\nLâu"}, "t") == (0, 6)
+    # bản import qua API: thuộc tính theo vùng không có start/end, chỉ trùng id vùng
+    task = {"data": {"comment_id": "C1", "video_id": "V1", "comment_text": "video hay"}}
+    res = [{"id": "a", "type": "labels", "from_name": "label", "value": {"start": 0, "end": 5, "text": "video", "labels": ["ASPECT"]}},
+           {"id": "a", "type": "choices", "from_name": "aspect_category", "value": {"choices": ["VIDEO_QUALITY"]}},
+           {"id": "a", "type": "choices", "from_name": "target", "value": {"choices": ["VIDEO"]}},
+           {"id": "a", "type": "choices", "from_name": "aspect_sentiment", "value": {"choices": ["positive"]}},
+           {"id": "t", "type": "choices", "from_name": "comment_type", "value": {"choices": ["VIDEO_OPINION"]}}]
+    rec, meta, _ = ls.convert_task(task, {"result": res})
+    assert rec["aspect_sentiment"][0]["aspect_category"] == "VIDEO_QUALITY" and meta["comment_type"] == "VIDEO_OPINION"
 
 
 if __name__ == "__main__":

@@ -162,10 +162,14 @@ def resolve_span(text, value, where):
     s, e, t = value.get("start"), value.get("end"), value.get("text")
     if not isinstance(s, int) or not isinstance(e, int):
         raise ConvertError(f"{where}: vùng không có start/end dạng số (kiểm tra granularity của thẻ Text)")
-    if t is None or (e <= len(text) and text[s:e] == t):  # e > len: chỉ số UTF-16 (emoji), cắt chuỗi không báo lỗi
+    if t is None:
+        return s, e
+    # Label Studio gộp khoảng trắng liên tiếp và ghi xuống dòng thành "\n" trong value['text']; offset vẫn đúng
+    ws = lambda x: " ".join(x.replace("\\n", " ").split())
+    if e <= len(text) and ws(text[s:e]) == ws(t):  # e > len: chỉ số UTF-16 (emoji), cắt chuỗi không báo lỗi
         return s, e
     conv = utf16_to_py(text, s, e)  # văn bản có emoji: Label Studio dùng chỉ số UTF-16
-    if conv and text[conv[0]:conv[1]] == t:
+    if conv and ws(text[conv[0]:conv[1]]) == ws(t):
         return conv
     hits = [m.start() for m in re.finditer(re.escape(t), text)]
     if hits:
@@ -213,6 +217,8 @@ def convert_task(task, ann):
     if unicodedata.normalize("NFC", text) != text:
         raise ConvertError(f"{cid}: comment_text trong task chưa ở dạng NFC; tạo lại task bằng lệnh 'tasks'")
     regions, per_region, task_level, relations = {}, defaultdict(dict), {}, []
+    # Bản import qua API có thể ghi thuộc tính theo vùng không kèm start/end: nhận theo id vùng
+    span_ids = {r.get("id") for r in ann.get("result", []) if r.get("type") == "labels"}
     for r in ann.get("result", []):
         typ, name = r.get("type"), r.get("from_name")
         val = r.get("value", {})
@@ -226,7 +232,7 @@ def convert_task(task, ann):
             regions[r["id"]] = {"label": labels[0], "start": s, "end": e}
         elif typ in ("choices", "textarea"):
             content = val.get("choices") if typ == "choices" else val.get("text")
-            if "start" in val:  # thuộc tính theo vùng
+            if "start" in val or r.get("id") in span_ids:  # thuộc tính theo vùng
                 per_region[r["id"]][name] = content
             else:
                 task_level[name] = content
