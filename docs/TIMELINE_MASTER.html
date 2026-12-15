@@ -106,20 +106,26 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 <body>
 <header class="band"><div class="wrap hero"><div>
 <h1>Lộ trình ViTravel-ABSA: từ dữ liệu YouTube đến Paper 1</h1>
-<p class="lead">Mục tiêu 1 là bộ dữ liệu GOLD khoảng 15.000 bình luận du lịch gán nhãn ABSA, một benchmark tái lập được và Paper 1 nộp <i>Language Resources and Evaluation</i> ngày <b>25/03/2027</b>, hạn cứng 31/03. Hôm nay (07/12/2026) dự án ở tuần 0: dữ liệu đã thu và nhóm đã kiểm tra xong. Việc gấp nhất là <b>S5 và cổng G3 khóa dữ liệu ngày 08/12</b>; mọi việc phía sau, từ pilot ngày 11/12 đến nộp bài, đều chờ cổng này.</p>
+<p class="lead">Mục tiêu 1 là bộ dữ liệu GOLD khoảng 15.000 bình luận du lịch gán nhãn ABSA, một benchmark tái lập được và Paper 1 nộp <i>Language Resources and Evaluation</i> ngày <b>25/03/2027</b>, hạn cứng 31/03. Đến 15/12/2026, sáu thành viên đã <b>hoàn thành 1.800/1.800 lượt gán</b> trên cùng 300 bình luận. Cả sáu bản xuất JSON đã khớp với Label Studio. Nhóm chuyển sang kiểm tra nhãn và đo độ đồng thuận trước mốc 24/12. <a href="https://vitravel-huong-dan-gan-nhan.vercel.app">Hướng dẫn gán nhãn</a>.</p>
 </div>
 <div class="figs">
-<div><b>202.328</b><span>bình luận thô, 6 điểm đến</span></div>
-<div><b>204 / 1.285</b><span>video GOLD / POOL</span></div>
+<div><b>202.556</b><span>bình luận thô, 6 điểm đến</span></div>
+<div><b>196 / 1.299</b><span>video GOLD / POOL</span></div>
 <div><b>2,2% · 2,5%</b><span>QC sai: tập loại · tập giữ</span></div>
 <div><b>~15.000</b><span>bình luận cần gán: 3.000 test + 12.000 train/dev</span></div>
-<div><b>16 tuần</b><span>từ nay đến hạn nộp</span></div>
+<div><b>100%</b><span>lượt gán pilot đã nộp</span></div>
 </div>
 </div></header>
 <nav class="scroll" aria-label="Mục lục"><a href="#graph-sec">Sơ đồ phụ thuộc</a><a href="#weeks">Lịch theo tuần</a><a href="#gates">Mốc và cổng</a><a href="#detail">Chi tiết từng việc</a><a href="#risks">Rủi ro</a><a href="#open">Quyết định còn mở</a><a href="#sources">Nguồn</a></nav>
 
+<section class="band"><div class="wrap">
+<h2>Pilot 300 · Kết quả sơ bộ ngày 15/12</h2>
+<p>Trong 1.800 lượt gán, 723 lượt (40,17%) ghi nhận ít nhất một khía cạnh. Nhóm đánh dấu tổng cộng 970 vùng khía cạnh, trung bình 1,34 vùng trên mỗi lượt có khía cạnh.</p>
+<p><b>116/300 bình luận</b> được ít nhất một người đề nghị phân xử. Kiểm tra sơ bộ cũng phát hiện 29 lượt gán trên 28 bình luận cần rà lại thuộc tính hoặc liên kết.</p>
+<p>Fleiss’ κ sơ bộ đạt <b>0,607</b> cho việc xác định có khía cạnh và <b>0,626</b> cho loại bình luận. Để nghiệm thu, nhóm còn phải đo κ cho đối tượng, danh mục và cảm xúc, cùng F1 span. Mục tiêu cho từng chỉ số là ≥ 0,70.</p>
+</div></section>
 <section class="band" id="graph-sec"><div class="wrap">
-<h2>Mọi nhánh đều đi qua hai cổng: khóa dữ liệu 08/12 và khóa GOLD 04/02</h2>
+<h2>Mọi nhánh đều đi qua hai cổng: khóa dữ liệu 09/12 và khóa GOLD 04/02</h2>
 <p>Đọc từ trên xuống theo thời gian, từ trái sang phải theo luồng việc. Đường đỏ là đường găng: trễ một ô trên đường này thì ngày nộp trễ theo. Bấm vào một ô để xem nó cần gì trước và mở khóa việc gì sau.</p>
 <div class="legend"><span><i class="l-done"></i>Đã xong</span><span><i class="l-now"></i>Đang làm</span><span><i></i>Sắp tới</span><span><i class="l-gate"></i>Cổng, mốc khóa</span><span><i class="l-dec"></i>Cần quyết định</span><span><i class="l-crit"></i>Đường găng</span></div>
 <figure style="margin:0">
@@ -180,7 +186,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 <li><code>scripts/</code>: <code>vitravel_collect.py</code>, <code>kiem_tra_xlsx.py</code>, <code>screening_xlsx.py</code>, <code>validate_absa.py</code>, <code>absa_labelstudio.py</code></li>
 </ul>
 </div></section>
-<footer class="band"><div class="wrap">Cập nhật 09/12/2026. Ngày sau mốc nộp bài là ước tính theo thời gian xử lý trung vị của tạp chí, sẽ điều chỉnh theo thư quyết định thực tế. File: <code>docs/TIMELINE_MASTER.html</code>.</div></footer>
+<footer class="band"><div class="wrap">Cập nhật 15/12/2026. Ngày sau mốc nộp bài là ước tính theo thời gian xử lý trung vị của tạp chí, sẽ điều chỉnh theo thư quyết định thực tế. File: <code>docs/TIMELINE_MASTER.html</code>.</div></footer>
 
 <script>
 {
@@ -193,8 +199,8 @@ const N=[
 ['draft',0,2,'done','Bản thảo Paper 1 v0.1','06/12','CN','Đủ 9 mục và phụ lục A–C; Data availability: Zenodo, DOI giữ trước, mở khi bài được nhận.','docs/Paper1_draft_v0.1_LRE.docx'],
 ['guide13',0,3,'done','Hướng dẫn gán nhãn v1.3 và cấu hình nhãn','có sẵn','CN','Hướng dẫn v1.3 kèm 11 ví dụ mẫu; label_config.xml cho Label Studio.','docs/…Guidelines_version1.3…docx; label_config.xml'],
 ['s5',1,0,'done','S5: chốt 105 video A và B lệch nhau','08/12','Nhóm miền (A) cùng người B','Đã chốt và áp vào file sàng lọc; finalize, clean, recheck --score chạy lại 08/12.','screening/ViTravel_S5.xlsx; kiem_tra_xlsx.py s5-import; screening_xlsx.py import'],
-['g3',1,0,'gate','G3: khóa dữ liệu','dời 09–10/12','CN; NT kiểm','QC đủ 100% dòng (9 dòng bổ sung CN chấm 09/12, đều loại đúng); QC < 5% mọi điểm đến; ghi chú thủ công và hash snapshot trong qc_log. Còn: commit freeze, bản sao lưu 3, NT kiểm.','meta/qc_log.md; meta/nghiem_thu.md'],
-['pilotprep',1,0,'next','Rút pilot 300 và đưa vào Label Studio (O6)','09/12','CN','Đã rút 300 bình luận và tạo tasks_pilot.json (08/12, hash trong qc_log). Còn: import vào Label Studio, thử export.','vitravel_collect.py pilot --n 300 --max-per-channel 10; clean/pilot_300.jsonl; tasks_pilot.json'],
+['g3',1,0,'gate','G3: khóa dữ liệu','dời 09–10/12','CN; NT kiểm','QC đủ 100% dòng (9 dòng bổ sung CN chấm 09/12, đều loại đúng); QC < 5% mọi điểm đến; ghi chú thủ công và hash snapshot trong qc_log. Đã có commit khóa dữ liệu 1422988. Chờ xác nhận nghiệm thu.','meta/qc_log.md; meta/nghiem_thu.md'],
+['pilotprep',1,0,'done','Rút pilot 300 và đưa vào Label Studio (O6)','09/12','CN','Đã rút 300 bình luận và tạo tasks_pilot.json (08/12, hash trong qc_log). Đã nhập đủ 6 project × 300 task và thử xuất nhãn.','vitravel_collect.py pilot --n 300 --max-per-channel 10; clean/pilot_300.jsonl; tasks_pilot.json'],
 ['g4',1,0,'gate','G4: bàn giao','10/12, buổi họp','NT','Checklist 8.4: 300 task trong Label Studio, 9 tin "đăng nhập OK", P2 đã nộp, P3 đã xác nhận, MH chạy thử P5.','KE_HOACH_DEN_10-12.md mục 8.4'],
 ['p5',1,1,'next','P5: code benchmark chạy trên dữ liệu giả','đến 10/12','MH','Chia tập theo video, baseline, lời nhắc LLM, chỉ số, bootstrap chạy được từ đầu đến cuối.','chưa có trong repo'],
 ['p1',1,3,'next','P1: 6 người gán và 3 người phân xử','đến 10/12','CN','2 Bắc, 2 Trung, 2 Nam; khoảng 25 giờ/tuần với người gán, 10 giờ/tuần với người phân xử; chỉ định 1 người không gán tập test.','docs/Kế hoạch 4 tháng.xlsx'],
@@ -202,8 +208,8 @@ const N=[
 ['p2',1,3,'next','P2: hồ sơ pháp chế và đạo đức','đến 10/12','CN','Đã nộp, lưu bản gửi và ngày gửi. Phải có kết quả trước khi công khai dữ liệu.',''],
 ['p3',1,3,'next','P3: lịch góp ý của thầy','đến 10/12','CN','Thầy xác nhận đọc bản thảo tuần 13–14 (05 – 18/03/2027).',''],
 ['p6',1,3,'next','P6: ≥ 4 GPU và ngân sách API LLM','đến 10/12','CN','Tài nguyên xác nhận cho tuần 9–11 (05 – 25/02/2027).',''],
-['pilot',2,0,'later','Đào tạo và gán thử pilot 300','tuần 1–2','6 người gán','Cả 6 người cùng gán 300 bình luận trên Label Studio.','clean/pilot_300.jsonl'],
-['kappa',2,0,'gate','Sát hạch κ ≥ 0,70, F1 span ≥ 0,70; đo r và m','tuần 2, đến 24/12','CN, MH','Báo cáo bất đồng; quy mô từng điểm đến = ceil(2.000 / (r × m)). Nếu κ < 0,60: sửa hướng dẫn, pilot lại, lùi khoảng 2 tuần.','validate_absa.py --stats'],
+['pilot',2,0,'done','Đào tạo và gán thử pilot 300','tuần 1–2','6 người gán','Đã nộp đủ 1.800 lượt và đối chiếu 6 bản xuất với Label Studio ngày 15/12.','clean/pilot_300.jsonl'],
+['kappa',2,0,'now','Sát hạch κ ≥ 0,70, F1 span ≥ 0,70; đo r và m','tuần 2, đến 24/12','CN, MH','Báo cáo bất đồng; quy mô từng điểm đến = ceil(2.000 / (r × m)). Nếu κ < 0,60: sửa hướng dẫn, pilot lại, lùi khoảng 2 tuần.','validate_absa.py --stats'],
 ['afilter',2,1,'later','Bộ lọc "có khía cạnh" cho train','tuần 1–2, đến 24/12','MH','LLM hoặc bộ phân loại; đo độ chính xác, độ phủ trên pilot đã gán; lưu điểm và trọng số lấy mẫu cho §3.4.','KE_HOACH_DU_AN.md mục 1'],
 ['pqgold',2,0,'later','Phú Quốc: đưa ~10 video POOL lên GOLD','trước 24/12','CN','Kho GOLD Phú Quốc chỉ ~730 câu có khía cạnh. Ưu tiên video nhiều bình luận, kênh chưa có trong GOLD; finalize, clean, report, log, ghi hash mới; ghi ngoại lệ > 40 video.','KE_HOACH_DU_AN.md mục 1'],
 ['bmpilot',2,1,'later','Chạy thử pipeline trên pilot','tuần 1–2','MH','Pipeline không lỗi trên 300 câu đã gán.',''],
@@ -251,7 +257,7 @@ const svg=document.getElementById('graph');
 let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--slate)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--car)"/></marker></defs>`;
 rowY.forEach(([ry,rh],r)=>{if(r%2===0)g+=`<rect class="band-bg" x="0" y="${ry}" width="${W}" height="${rh}"/>`;g+=`<text class="row-h" x="12" y="${ry+28}">${esc(ROWS[r][0])}</text><text class="row-d" x="12" y="${ry+46}">${esc(ROWS[r][1])}</text>`});
 LANES.forEach((n,l)=>{g+=`<text class="lane-h" x="${LX+l*LW+LW/2}" y="30" text-anchor="middle">${esc(n)}</text>`});
-const ty=rowY[1][0]+rowY[1][1]/2;g+=`<line class="today" x1="0" x2="${W}" y1="${ty}" y2="${ty}"/><text class="today-t" x="12" y="${ty-7}">Hôm nay 09/12</text>`;
+const ty=rowY[2][0];g+=`<line class="today" x1="0" x2="${W}" y1="${ty}" y2="${ty}"/><text class="today-t" x="12" y="${ty-7}">15/12</text>`;
 E.forEach((e,i)=>{const s=by[e.a],t=by[e.b];g+=`<path class="e${e.c?' c':''}" data-i="${i}" d="${pth(s,t)}" marker-end="url(#${e.c?'ahc':'ah'})"/>`});
 Object.values(by).forEach(n=>{g+=`<g class="nd s-${n.s}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t+', '+n.d)}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.s==='gate'?2:7}"/>`+n.lines.map((ln,k)=>`<text class="t" x="${n.x+11}" y="${n.y+22+k*17}">${esc(ln)}</text>`).join('')+`<text class="d" x="${n.x+11}" y="${n.y+n.h-10}">${esc((n.s==='done'?'Xong · ':'')+n.d)}</text></g>`});
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
@@ -271,12 +277,12 @@ const d0=new Date(2026,10,27),wkDate=w=>{const d=new Date(d0);d.setDate(d.getDat
 const dayPct=dt=>((dt-d0)/864e5/7/SPAN*100).toFixed(2);
 const COL={0:'var(--slate)',A:'var(--pru)',B:'var(--och)',C:'var(--plum)'};
 const GT=[['0','Chuẩn bị (tuần −1 đến 0)',[['Thu thập, làm sạch, kiểm tra (O1–O8)',-1,0],['Tuyển người gán, phân xử (P1)',-1,0],['Hồ sơ đạo đức (P2), lịch thầy (P3)',-1,0],['Label Studio (P4), pilot 300 (O6)',-1,0],['Code benchmark trên dữ liệu giả (P5)',-1,0],['GPU, ngân sách API (P6)',-1,0]]],
-['A','A. Dữ liệu và gán nhãn',[['Đào tạo, gán thử pilot 300',1,2],['Phân tích bất đồng, đo r và m',2,2],['Hướng dẫn v1.4, phân xử 50 ca',3,3],['Gán kép test 3.000, phân xử, khóa',3,5],['Bộ lọc khía cạnh; Phú Quốc thêm video POOL',1,2],['LLM gán trước một phần train',4,4],['Train/dev 12.000, sửa nhãn, gán kép',4,8],['Gán từ đầu mẫu nhỏ, đo lệch LLM',4,8],['Người thứ 6 gán 600 câu test',5,6],['validate_absa, khóa toàn bộ GOLD',8,8],['Đóng gói, giữ trước DOI',11,14],['Mở rộng POOL (11/12 – 31/01)',1,8]]],
+['A','A. Dữ liệu và gán nhãn',[['Gán pilot 300 · đã xong',1,1],['Phân tích bất đồng, đo r và m',2,2],['Hướng dẫn v1.4, phân xử 50 ca',3,3],['Gán kép test 3.000, phân xử, khóa',3,5],['Bộ lọc khía cạnh; Phú Quốc thêm video POOL',1,2],['LLM gán trước một phần train',4,4],['Train/dev 12.000, sửa nhãn, gán kép',4,8],['Gán từ đầu mẫu nhỏ, đo lệch LLM',4,8],['Người thứ 6 gán 600 câu test',5,6],['validate_absa, khóa toàn bộ GOLD',8,8],['Đóng gói, giữ trước DOI',11,14],['Mở rộng POOL (11/12 – 31/01)',1,8]]],
 ['B','B. Mô hình và benchmark',[['Chạy thử trên pilot',1,2],['Benchmark sơ bộ trên test đã khóa',3,5],['Chạy xu hướng ~50% train',6,6],['Benchmark chính thức, 5/3 seed',9,11],['Phân tích ~200 lỗi',10,11],['Thí nghiệm bổ sung',11,12]]],
 ['C','C. Viết bài và nộp',[['Related Work, §3 xây dựng dữ liệu',1,2],['§4.1–4.3 lược đồ, quy trình',3,3],['Datasheet, data statement',3,5],['§4.4–4.6, §5 theo số liệu',4,8],['§6 kết quả',9,11],['Thảo luận, giới hạn → bản thảo v1.0',11,12],['Thầy góp ý một vòng',13,14],['Sửa, kiểm định dạng, nộp LRE',15,15],['Dự phòng, hạn cứng 31/03',16,16]]]];
 const MS=[[new Date(2026,11,8),'G3',1],[new Date(2026,11,10),'G4',0],[new Date(2027,0,14),'Khóa test',0],[new Date(2027,1,4),'Khóa GOLD',1],[new Date(2027,2,4),'v1.0',0],[new Date(2027,2,25),'Nộp',1],[new Date(2027,2,31),'Hạn cứng',1]];
 const grid=Array.from({length:SPAN},(_,k)=>`<div class="g-grid" style="left:${pct(W0+k)}%"></div>`).join('');
-const today=new Date(2026,11,9),tet=`<div class="g-tet" style="left:${dayPct(new Date(2027,1,5))}%;width:${(14/7/SPAN*100).toFixed(2)}%"></div>`;
+const today=new Date(2026,11,15),tet=`<div class="g-tet" style="left:${dayPct(new Date(2027,1,5))}%;width:${(14/7/SPAN*100).toFixed(2)}%"></div>`;
 const lines=`${grid}${tet}<div class="g-today" style="left:${dayPct(today)}%"></div>`;
 let gh=`<div class="g-row g-head"><div></div><div class="g-track">${Array.from({length:SPAN},(_,k)=>{const w=W0+k;return `<div class="g-wk" style="left:${pct(w)}%">T${w<0?'−1':w}${k%2===0?`<small>${wkDate(w)}</small>`:''}</div>`}).join('')}</div></div>`;
 gh+=`<div class="g-row"><div><b>Mốc</b></div><div class="g-track">${lines}${MS.map(m=>`<div class="g-ms${m[2]?' red':''}" style="left:${dayPct(m[0])}%" title="${esc(m[1])}"></div>`).join('')}</div></div>`;
@@ -285,9 +291,9 @@ document.getElementById('gantt').innerHTML=gh;
 // mốc và cổng
 const M=[['G1: video đã chốt, GOLD đã thu','03/12','report không còn "chưa thu thập" ở GOLD; danh sách S6 đã áp; có bản sao lưu 1','Xử lý theo R4–R6, kiểm lại 04/12','Dữ liệu đạt; chưa ghi biên bản','done'],
 ['G2: phần việc của nhóm','06/12, dời 07/12','100% dòng QC, PII, recheck; mọi dòng bất đồng có Chốt; kiểm mẫu 8.3 đạt','Người chưa đạt làm lại, hạn 07/12 21:00','Đủ 100%; S5 đã chốt; 9 dòng QC bổ sung đã chấm; còn kiểm mẫu 8.3','now'],
-['G3: khóa dữ liệu','08/12, dời 09–10/12','O1–O5, O7, O8 đạt hoặc có lý do trong qc_log','Sáng 09/12 xử lý R1–R3, pilot dời chiều 09/12','QC đã đủ; chờ commit freeze và NT kiểm; pilot đã rút','now'],
-['G4: bàn giao','10/12','Checklist 8.4: 300 task, 9 tài khoản, P2, P3, P5, P6','Ghi việc thiếu, người, hạn mới vào bảng kế hoạch','Sắp tới','next'],
-['Pilot đạt','24/12','κ ≥ 0,70 (đối tượng, nhóm khía cạnh, cực tính); F1 span ≥ 0,70','κ < 0,60: sửa hướng dẫn, pilot lại, lùi ~2 tuần','',''],
+['G3: khóa dữ liệu','08/12, dời 09–10/12','O1–O5, O7, O8 đạt hoặc có lý do trong qc_log','Sáng 09/12 xử lý R1–R3, pilot dời chiều 09/12','Đã khóa snapshot ngày 09/12; chờ xác nhận nghiệm thu','now'],
+['G4: bàn giao','10/12','Checklist 8.4: 300 task, 9 tài khoản, P2, P3, P5, P6','Ghi việc thiếu, người, hạn mới vào bảng kế hoạch','Đã mở 6 project pilot; chờ xác nhận đủ checklist','now'],
+['Pilot đạt','24/12','κ ≥ 0,70 (đối tượng, nhóm khía cạnh, cực tính); F1 span ≥ 0,70','κ < 0,60: sửa hướng dẫn, pilot lại, lùi ~2 tuần','Đã gán đủ. Chờ kiểm tra nhãn, κ theo trường và F1 span.','now'],
 ['Hướng dẫn v1.4 khóa','31/12','Có lịch sử phiên bản; 3 người phân xử thống nhất 50 ca','Dời test, dùng tuần dự phòng','',''],
 ['Khóa tập test','14/01/2027','3.000 câu gán kép, phân xử xong, IAA cuối','Benchmark sơ bộ chờ','',''],
 ['Khóa toàn bộ GOLD','04/02/2027','validate_absa --check-sampling 100%; ≥ 2.000 khía cạnh/điểm đến; split không trùng video','Benchmark chính thức trượt qua Tết','',''],
