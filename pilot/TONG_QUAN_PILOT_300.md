@@ -45,7 +45,7 @@ Mỗi điểm đến có 50 bình luận và 300 lượt gán. Tỷ lệ `r` b�
 
 ## 2. Kiểm tra chất lượng
 
-Đợt sửa đầu tiên đã xử lý đủ 29/29 lượt thiếu relation, thuộc tính khía cạnh hoặc cảm xúc ý kiến. Sau khi chuyển đổi đủ 1.800 lượt bằng [absa_labelstudio.py](scripts/absa_labelstudio.py), nhóm chạy [validate_absa.py](scripts/validate_absa.py) riêng cho từng người để kiểm tra thêm tính nhất quán giữa các trường.
+Đợt sửa đầu tiên đã xử lý đủ 29/29 lượt thiếu relation, thuộc tính khía cạnh hoặc cảm xúc ý kiến. Sau khi chuyển đổi đủ 1.800 lượt bằng [absa_labelstudio.py](../scripts/absa_labelstudio.py), nhóm chạy [validate_absa.py](../scripts/validate_absa.py) riêng cho từng người để kiểm tra thêm tính nhất quán giữa các trường.
 
 | Người gán | Lượt đã sửa đợt đầu | Báo lỗi ERROR | Lượt có ERROR | Cảnh báo WARN |
 |---|---:|---:|---:|---:|
@@ -82,7 +82,7 @@ Hai chỉ số sơ bộ đều dưới mục tiêu sát hạch 0,70. Cần thố
 
 ### Từ 16 đến 24/12/2026 · QC, IAA và chuẩn bị dữ liệu
 
-- [ ] Đối chiếu [danh sách QC](../backups/pilot-qc-20261216.csv) với [hướng dẫn v1.3](docs/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx). Phân loại từng trường hợp cần sửa nhãn, làm rõ hướng dẫn hoặc điều chỉnh validator.
+- [ ] Đối chiếu [danh sách QC](./pilot-qc-20261216.csv) với [hướng dẫn v1.3](../docs/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx). Phân loại từng trường hợp cần sửa nhãn, làm rõ hướng dẫn hoặc điều chỉnh validator.
 - [ ] Ghi nhận cách N2 nhập lại nhãn vào Label Studio trong nhật ký QC. So sánh các câu B2 và T1 bất đồng về việc có khía cạnh để tìm quy tắc cần làm rõ.
 - [ ] Chốt cách ghép vùng, cách tính κ và F1 span. Lưu kết quả của cả 6 người trước phân xử cho ASPECT, IMPLICIT_ASPECT, OPINION, EVIDENCE và đánh giá thêm category, target, sentiment, relation. Nếu sửa nhãn tiếp, lưu phiên bản riêng.
 - [ ] Đối chiếu kết quả với tiêu chí sát hạch. Ghi quyết định tiếp tục, hiệu chỉnh hoặc chạy lại pilot.
@@ -99,7 +99,7 @@ Hai chỉ số sơ bộ đều dưới mục tiêu sát hạch 0,70. Cần thố
 
 ## 5. Dữ liệu đối chiếu
 
-- [Kế hoạch dự án](KE_HOACH_DU_AN.md#L85-L88) và [cấu hình Label Studio](label_config.xml).
-- [Sáu bản xuất](pilot/exports/) khớp từng byte với [bản sao sau chỉnh sửa](../backups/pilot-20261215-after-fixes.zip) khi kiểm tra ngày 16/12/2026.
-- [Bản sao trước chỉnh sửa](../backups/pilot-20261215-final.zip) và [báo cáo trước chỉnh sửa](THONG_KE_PILOT.md) dùng để đối chiếu. Sau khi bỏ một vùng khoanh thừa ở T2, tổng giảm từ 970 xuống 969 vùng khía cạnh.
-- Các liên kết tới thư mục `../backups/` chỉ hoạt động trên máy có lưu thư mục sao lưu cạnh thư mục dự án.
+- [Kế hoạch dự án](../KE_HOACH_DU_AN.md#L85-L88) và [cấu hình Label Studio](../label_config.xml).
+- [Sáu bản xuất](./exports/) khớp từng byte với [bản sao sau chỉnh sửa](../../backups/pilot-20261215-after-fixes.zip) khi kiểm tra ngày 16/12/2026.
+- [Bản sao trước chỉnh sửa](../../backups/pilot-20261215-final.zip) và [báo cáo trước chỉnh sửa](../THONG_KE_PILOT.md) dùng để đối chiếu. Sau khi bỏ một vùng khoanh thừa ở T2, tổng giảm từ 970 xuống 969 vùng khía cạnh.
+- Các liên kết tới thư mục `../../backups/` chỉ hoạt động trên máy có lưu thư mục sao lưu cạnh thư mục dự án.
