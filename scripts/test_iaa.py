@@ -219,6 +219,20 @@ def test_end_to_end():
         assert "Nghiệm thu gán thử" in report and "n/a" in report  # κ không xác định khi mọi người cùng nhãn
 
 
+
+def test_qualification_against_key():
+    sp = lambda e, o: {"Khía cạnh (cả hai loại)|exact": {"F1": e}, "Khía cạnh (cả hai loại)|overlap": {"F1": o}}
+    k = lambda t, c, p: {"target": t, "aspect_category": c, "aspect_sentiment": p}
+    overall = {"raters": ["A", "B", "KEY"], "pairs": {
+        "A~KEY": {"n_comments": 100, "kappa": k(0.9, 0.8, 0.75), "spans": sp(0.65, 0.8)},
+        "B~KEY": {"n_comments": 100, "kappa": k(0.9, 0.69, 0.9), "spans": sp(0.9, 0.9)},
+        "A~B": {"n_comments": 100, "kappa": k(0, 0, 0), "spans": sp(0, 0)}}}
+    rows = {r[0]: r for r in iaa.qualification(overall)}
+    assert set(rows) == {"A", "B"}
+    assert rows["A"][-2:] == [False, True]  # F1 chính xác 0,65 chưa đạt, chồng lấn 0,80 đạt
+    assert rows["B"][-2:] == [False, False]  # κ category 0,69 < 0,70
+    assert iaa.qualification({"raters": ["A", "B"], "pairs": {}}) == []
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

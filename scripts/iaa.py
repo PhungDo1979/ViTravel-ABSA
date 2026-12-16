@@ -588,6 +588,22 @@ FIELD_VN = {"has_aspect": "Có khía cạnh", "comment_type": "comment_type", "s
             "link_sentiment": "link_sentiment (ý kiến)", "aspect_kind": "Tường minh / ẩn"}
 
 
+def qualification(overall, key="KEY"):
+    """Sát hạch 13.5: từng người so với đáp án KEY; đạt khi κ target, category, polarity và F1 span ≥ 0,70."""
+    rows = []
+    for r in overall["raters"]:
+        if r == key:
+            continue
+        p = overall["pairs"].get("~".join(sorted((r, key))))
+        if not p:
+            continue
+        k = [p["kappa"].get(f) for f in ("target", "aspect_category", "aspect_sentiment")]
+        f = [p["spans"]["Khía cạnh (cả hai loại)|" + m]["F1"] for m in ("exact", "overlap")]
+        ok = lambda fs: all(x is not None and x >= 0.70 for x in k + fs)  # noqa: E731
+        rows.append([r, p["n_comments"], *k, *f, ok([f[0]]), ok([f[1]])])
+    return rows
+
+
 def report(overall, by_dest, raters_tab, issues, n_comments, excluded, out):
     L = [f"# Độ đồng thuận giữa người gán nhãn",
          "",
@@ -595,7 +611,18 @@ def report(overall, by_dest, raters_tab, issues, n_comments, excluded, out):
          f"{overall['n_full']} bình luận có đủ mọi người."
          + (f" Đã loại: {', '.join(sorted(excluded))}." if excluded else ""),
          "Thống kê trước phân xử. Cách tính: xem đầu `scripts/iaa.py`. κ `n/a` = mọi phiếu cùng một nhãn.",
-         "", "## Nghiệm thu gán thử (mục 14.4)", "",
+         ""]
+    q = qualification(overall)
+    if q:
+        L += ["## Sát hạch so với đáp án (mục 13.5)", "",
+              "Đạt khi κ target, category, polarity ≥ 0,70 và F1 span khía cạnh ≥ 0,70. Ngưỡng F1 tính theo khớp chính "
+              "xác hay chồng lấn do CN chốt; bảng ghi cả hai.", "",
+              "| Người | Câu | κ target | κ category | κ polarity | F1 span chính xác | F1 span chồng lấn "
+              "| Đạt (chính xác) | Đạt (chồng lấn) |", "|---|---:|---:|---:|---:|---:|---:|---|---|"]
+        L += [f"| {r} | {n} | {fmt(a)} | {fmt(b)} | {fmt(c)} | {fmt(d)} | {fmt(e)} | {'đạt' if x else '**chưa**'} "
+              f"| {'đạt' if y else '**chưa**'} |" for r, n, a, b, c, d, e, x, y in q]
+        L.append("")
+    L += ["## Nghiệm thu gán thử (mục 14.4)", "",
          "Đồng thuận giữa người gán. Sát hạch từng người (mục 13.5: κ và F1 span ≥ 0,70 **so với đáp án**) "
          "cần tập đáp án đã phân xử, chạy riêng.", "",
          "| Chỉ số | Giá trị | Kết luận |", "|---|---:|---|"]
@@ -690,6 +717,7 @@ def main(argv=None):
     ap.add_argument("exports", nargs="+", help="Tệp Export → JSON, mỗi tệp một người hoặc một dự án nhiều người")
     ap.add_argument("--videos", help="meta/videos.jsonl để lấy điểm đến theo video_id")
     ap.add_argument("--exclude", default="", help="comment_id bỏ qua, cách nhau bằng dấu phẩy (ví dụ câu mẫu đã có đáp án)")
+    ap.add_argument("--only", help="tệp danh sách comment_id (mỗi dòng một mã): chỉ tính trên các câu này, ví dụ sát hạch")
     ap.add_argument("--out", required=True, help="Thư mục ghi report.md, iaa.json, disagreements.csv, issues.csv")
     args = ap.parse_args(argv)
 
@@ -699,6 +727,13 @@ def main(argv=None):
         with open(args.videos, encoding="utf-8") as f:
             video_ids = {json.loads(l)["video_id"] for l in f if l.strip()}
     R, info, issues = load(args.exports, excluded, video_ids)
+    if args.only:
+        keep = {l.strip() for l in open(args.only, encoding="utf-8") if l.strip()}
+        info = {k: v for k, v in info.items() if k in keep}
+        R = {r: {k: v for k, v in recs.items() if k in keep} for r, recs in R.items()}
+        issues = [x for x in issues if x[1] in keep]
+        if keep - set(info):
+            print(f"! {len(keep - set(info))} mã trong {args.only} không có trong export")
     if len(R) < 2:
         sys.exit(f"Cần ít nhất 2 người gán nhãn, đang có {len(R)}: {sorted(R)}")
     load_destinations(info, args.videos)
