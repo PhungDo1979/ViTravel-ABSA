@@ -1,0 +1,45 @@
+# Chia tập GOLD và mẫu rút
+
+seed `20261339`; script `scripts/split_gold.py`. Không rút lại sau khi khóa.
+
+## Video theo tập
+
+| Điểm đến | train | dev | test | Câu có trong video test | Câu trong video dev |
+|---|---:|---:|---:|---:|---:|
+| CANTHO | 18 | 5 | 7 | 4951 | 757 |
+| DALAT | 23 | 3 | 6 | 1319 | 408 |
+| HALONG | 26 | 4 | 7 | 1360 | 338 |
+| NHATRANG | 26 | 3 | 6 | 1377 | 2029 |
+| PHUQUOC | 18 | 6 | 8 | 1846 | 350 |
+| SAPA | 21 | 3 | 6 | 2088 | 376 |
+
+## Số câu đã rút
+
+| Điểm đến | test | dev | chẩn đoán ngữ cảnh | hiệu năng người |
+|---|---:|---:|---:|---:|
+| CANTHO | 500 | 250 | 150 | 100 |
+| DALAT | 500 | 250 | 131 | 100 |
+| HALONG | 500 | 250 | 103 | 100 |
+| NHATRANG | 500 | 250 | 150 | 100 |
+| PHUQUOC | 500 | 250 | 150 | 100 |
+| SAPA | 500 | 250 | 150 | 100 |
+
+Tập chẩn đoán phương ngữ (gợi ý tự động từ từ điển 10.11, người gán xác nhận): NORTH 36 ⚠ dưới 150, ghi số thật (2.4.5), CENTRAL 38 ⚠ dưới 150, ghi số thật (2.4.5), SOUTH 45 ⚠ dưới 150, ghi số thật (2.4.5)
+
+Test theo video_type: ACCOMMODATION_REVIEW 306, CULTURE 35, DESTINATION_REVIEW 378, FOOD_REVIEW 178, TRAVEL_GUIDE 1109, VLOG 994
+
+Chưa đạt: không
+
+## Hash
+
+| Tệp | sha256 |
+|---|---|
+| `meta/videos.jsonl` | `ef39500b280ff406dec409319ec69a04079a4e23a5937dcb6536802051abc931` |
+| `clean/comments_clean.jsonl` | `5ddcc0c0f8441f8a4529e6416472da9872e193c482cbf7a8b9744cbe9de83960` |
+| `clean/pilot_300.jsonl` | `6c8e165b389cc4882497204a96201aec457855eb7e5ad3bfe86f1ad677d26e22` |
+| `meta/split/videos_split.csv` | `5879e864ab162faa0815e821cb3068f3b36bce3de41b8bb98d3038fd03b6a06d` |
+| `meta/split/dev.csv` | `0b38f4c131fef44b772db1c93a3bed03e9f3953208704637396011fab5ec6d0e` |
+| `meta/split/diag_context.csv` | `7765e7d733d8faef1164c14b10c23dc98e917f6fa140973839e96f2e82a2ed1c` |
+| `meta/split/diag_dialect.csv` | `06fca7e1139540c0bfab6047b1c6e767a09cba69fc5f7eadf0ac2e73e5df26d4` |
+| `meta/split/human_perf.csv` | `cca9433afcac45cb3ec8359d78b4863443f1a531b809316f0b76f78e38d1cd09` |
+| `meta/split/test.csv` | `6ad183cb34a1453066b408c9d33b07eb53f776d2af2c94b3330b4c495401facc` |
