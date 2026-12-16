@@ -80,6 +80,27 @@ Quy tắc lọc train (MH làm, CN duyệt):
 
 ## 4. Lịch
 
+### Việc 17–24/12 (làm song song, cập nhật 16/12)
+
+| # | Việc | Ai | Hạn | Phụ thuộc |
+|---|---|---|---|---|
+| 1 | Sửa 165 lỗi schema theo `pilot/iaa/issues.csv` (T2 60, T1 43, B2 30, N1 26, N2 4, B1 2; phần lớn là `context_used` trống ở khía cạnh ẩn), export lại | 6 người gán | 17/12 21:00 | — |
+| 2 | Gặp T1 (ít khía cạnh, 29%) và B2 (nhiều, 58%) | CN | 17/12 | — |
+| 3 | Lập bản nháp đáp án từ nhãn đa số **trên export hiện tại** (lỗi ở bước 1 chủ yếu là `context_used`, không đổi đa số category/sentiment), liệt kê ca không có đa số | CN | 18/12 | — |
+| 4 | Chọn 5 video POOL Phú Quốc, đưa lên GOLD, ghi hash | CN | 18/12 | — |
+| 5 | Chia split và rút test, dev, 2 tập chẩn đoán, 600 câu đo hiệu năng người (việc rút mẫu không phụ thuộc v1.4) | CN | 19/12 | 4 |
+| 6 | Họp cả nhóm: chốt ca khó của đáp án, quy tắc ranh giới span, các cặp nhãn hay nhầm | CN, 6 người gán | 19/12 | 1, 3 |
+| 7 | Sát hạch: chạy `iaa.py` có KEY.json; người chưa đạt học lại 50 câu đào tạo | CN | 20/12 | 6 |
+| 8 | Bộ lọc train đo trên pilot | CN (tạm thay MH) | 20/12 | 3 |
+| 9 | Gửi thầy tóm tắt thiết kế (mục 8), hỏi lịch 05–18/03 | CN | 20/12 | 6 |
+| 10 | Khóa v1.4; tạo dự án Label Studio cho test, chèn 5% câu có đáp án | CN | 22/12 | 5, 6 |
+| 11 | Có tên người đo hiệu năng (ngoài nhóm) và NT | CN | 22/12 | — |
+| 12 | Cổng pilot, NT ghi `meta/nghiem_thu.md` | NT | 24/12 | 7, 10, 11 |
+
+Rút mẫu sớm (bước 5 vào 19/12 thay vì 22–23/12) tạo thêm 3 ngày dự phòng trước cổng 24/12.
+
+### Lịch tổng
+
 | Hạn | Việc | Người | Đầu ra | Căn cứ |
 |---|---|---|---|---|
 | 17/12 | Sửa lỗi trong `pilot/iaa/issues.csv` trên Label Studio, export lại, chạy lại `iaa.py` cho tới khi hết ERROR | 6 người gán | `pilot/exports/` mới | 14.4 |
