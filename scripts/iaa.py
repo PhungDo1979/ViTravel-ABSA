@@ -615,8 +615,8 @@ def report(overall, by_dest, raters_tab, issues, n_comments, excluded, out):
     q = qualification(overall)
     if q:
         L += ["## Sát hạch so với đáp án (mục 13.5)", "",
-              "Đạt khi κ target, category, polarity ≥ 0,70 và F1 span khía cạnh ≥ 0,70. Ngưỡng F1 tính theo khớp chính "
-              "xác hay chồng lấn do CN chốt; bảng ghi cả hai.", "",
+              "Đạt khi κ target, category, polarity ≥ 0,70 và F1 span khía cạnh ≥ 0,70 tính theo **khớp chồng lấn** "
+              "(chốt 16/12). Cột khớp chính xác để tham khảo.", "",
               "| Người | Câu | κ target | κ category | κ polarity | F1 span chính xác | F1 span chồng lấn "
               "| Đạt (chính xác) | Đạt (chồng lấn) |", "|---|---:|---:|---:|---:|---:|---:|---|---|"]
         L += [f"| {r} | {n} | {fmt(a)} | {fmt(b)} | {fmt(c)} | {fmt(d)} | {fmt(e)} | {'đạt' if x else '**chưa**'} "

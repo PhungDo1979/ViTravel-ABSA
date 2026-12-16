@@ -42,8 +42,11 @@ Quyền với dữ liệu: API key, `raw/`, `private/` chỉ CN giữ. Người 
 | 16/12 | Train "lọc bớt bình luận ít thông tin", ghi `selection_strategy`. Nếu đến mốc tuần 6 điểm đến nào chưa chắc đạt 2.000 khía cạnh thì áp mục 2.4.2: **tăng số câu train của điểm đến đó** | v1.3 mục 2.4.1–2.4.3; bản thảo §3.4 |
 | 16/12 | VIDEO_QUALITY được tính vào mốc ≥ 2.000 khía cạnh; §5 báo thêm số khía cạnh không tính VIDEO_QUALITY | Taxonomy v1.3 (18 mã) |
 | 16/12 | **5 seed cho mọi mô hình tinh chỉnh, mọi thiết lập** (thay quyết định 5/3 ngày 09/12) | Dàn ý §6.3; v1.3 mục 16.8 |
-| 16/12 | Phú Quốc đưa khoảng 5 video POOL lên GOLD trước khi rút test (tổng 37 video); không cào mới cho GOLD | v1.3 mục 2.4.1 (30–40 video), 2.4.5 |
+| 16/12 | Phú Quốc đưa **khoảng 8 video** POOL lên GOLD (tổng 40, trần của 2.4.1), người duyệt chấm ≥ 10/20 như S6; video mới vào train vì test đã rút. Không cào mới. Thay mức 5 video: các video train hiện có nhỏ, 5 video ước tính chỉ được ~1.900 khía cạnh | v1.3 mục 2.4.1, 2.4.2, 2.4.5 |
 | 16/12 | Phát hành: trước khi nộp, tạo bản Zenodo hạn chế truy cập, giữ DOI, kèm datasheet; phản biện truy cập qua link riêng. Công khai khi bài được nhận và đã có ý kiến pháp chế (P2) | Dàn ý "Lộ trình"; v1.3 mục 2.6 |
+| 16/12 | Sát hạch 13.5: F1 span ≥ 0,70 tính theo **khớp chồng lấn**; bài báo báo cáo cả khớp chính xác và chồng lấn | v1.3 mục 13.5, 14.2 |
+| 16/12 | Gán kép test: **cặp khác miền, xoay vòng 3 tuần** (9 cặp khác nhau); người thứ ba phân xử thuộc miền không có trong cặp; mỗi lô chèn 5% câu KEY, không ai gặp lại câu cũ. Lịch: `meta/split/test_assignment.csv` | v1.3 mục 13.2, 13.5 |
+| 16/12 | Bộ lọc train dùng LLM: **chưa chốt**, nghiêng về mô hình mở cỡ nhỏ chạy trên Colab. Cần chốt và đo trên pilot trước khi bắt đầu gán train (01/01) | v1.3 mục 2.4.1 |
 
 ## 2. Quy mô và lấy mẫu (mỗi điểm đến)
 
@@ -83,7 +86,7 @@ Quy tắc lọc train (MH làm, CN duyệt):
 ### Việc 17–24/12 (cập nhật tối 16/12)
 
 Đã làm xong 16/12, không cần người:
-- [x] Chia split và rút test 3.000, dev 1.500, chẩn đoán ngữ cảnh 835, chẩn đoán phương ngữ 119, mẫu hiệu năng người 600: `meta/split/` (seed 20261339, có hash). Video Phú Quốc mới đưa lên sẽ vào train bằng `split_gold.py --add-new`, không rút lại.
+- [x] Chia split và rút test 3.000, dev 1.500, chẩn đoán ngữ cảnh 834, chẩn đoán phương ngữ 119, mẫu hiệu năng người 600: `meta/split/` (seed 20261339, có hash). Video Phú Quốc mới đưa lên sẽ vào train bằng `split_gold.py --add-new`, không rút lại.
 - [x] Bản nháp đáp án 150 câu: `pilot/key/key_plan.csv` (100 sát hạch, 50 đào tạo; 41 câu cần CN quyết), `tasks_key_review.json` để import vào Label Studio kèm gợi ý.
 - [x] `iaa.py --only` và bảng sát hạch 13.5 (tự hiện khi có `KEY.json`).
 - [x] Danh sách lỗi từng người: `pilot/iaa/sua_loi.md`.
@@ -98,12 +101,12 @@ Còn lại, cần người:
 | 1 | Gửi `pilot/iaa/sua_loi.md`; sửa 165 lỗi, CN export lại và chạy lại `iaa.py` | 6 người gán, CN | 17/12 21:00 | — |
 | 2 | Gặp T1 (29% câu có khía cạnh) và B2 (58%) | CN | 17/12 | — |
 | 3 | Import `tasks_key_review.json` vào một dự án Label Studio; duyệt 41 câu tranh chấp (lọc `key_contested = Y`), bấm Submit cả 150 câu; Export → `pilot/exports/KEY.json` | CN | 18/12 | — |
-| 4 | Duyệt `clean/s6b_phuquoc.md`, nhận các video ≥ 10/20; sửa `meta/candidates.csv` (data_tier = GOLD), chạy `finalize`, `report`, `log`, rồi `split_gold.py --add-new` | người được CN giao | 18/12 | — |
-| 5 | Họp: chốt `docs/v1.4_de_xuat.md` và ngưỡng F1 span sát hạch (chính xác hay chồng lấn) | CN, 6 người gán | 19/12 | 3 |
+| 4 | Duyệt `clean/s6b_phuquoc.md`, nhận tới **8 video** ≥ 10/20; sửa `meta/candidates.csv` (data_tier = GOLD), chạy `finalize`, `report`, `log`, rồi `split_gold.py --add-new` | người được CN giao | 18/12 | — |
+| 5 | Họp: chốt `docs/v1.4_de_xuat.md` (ngưỡng F1 sát hạch đã chốt: chồng lấn) | CN, 6 người gán | 19/12 | 3 |
 | 6 | Sát hạch: `iaa.py pilot/exports/*.json --only pilot/key/sat_hach_ids.txt --videos meta/videos.jsonl --out pilot/sat_hach` | CN | 20/12 | 1, 3, 5 |
-| 7 | Bộ lọc train bằng LLM: cần khóa API. Bộ lọc từ khóa thử trên pilot chỉ đạt 62% câu có khía cạnh khi giữ 30% câu, chưa đủ mức 64–83% | CN | 20/12 | khóa API |
+| 7 | Bộ lọc train bằng LLM: chốt mô hình (nghiêng về mô hình mở nhỏ trên Colab), đo trên pilot, hạn trước 01/01. Bộ lọc từ khóa thử trên pilot chỉ đạt 62% câu có khía cạnh khi giữ 30% câu, chưa đủ mức 64–83% | CN | trước 01/01 | chọn mô hình |
 | 8 | Gửi `docs/tom_tat_gui_thay.md` cho thầy | CN | 20/12 | 5 |
-| 9 | Khóa v1.4; chia cặp gán test; tạo dự án Label Studio cho test, chèn 5% câu có đáp án | CN | 22/12 | 3, 5 |
+| 9 | Khóa v1.4; tạo dự án Label Studio cho test theo `meta/split/test_assignment.csv` (đã chia cặp và chèn 5% câu KEY) | CN | 22/12 | 3, 5 |
 | 10 | Có tên người đo hiệu năng (ngoài nhóm) và NT | CN | 22/12 | — |
 | 11 | Cổng pilot, NT điền `meta/nghiem_thu.md` | NT | 24/12 | 6, 9, 10 |
 
