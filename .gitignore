@@ -14,3 +14,6 @@ CLAUDE.md
 # file kiểm tra chứa bình luận: chỉ lên Google Drive trường, không lên GitHub
 screening/ViTravel_Kiem_tra*.xlsx
 screening/ViTravel_S5*.xlsx
+
+# danh sách phân xử chứa văn bản bình luận: giữ local hoặc Drive
+pilot/iaa/disagreements.csv

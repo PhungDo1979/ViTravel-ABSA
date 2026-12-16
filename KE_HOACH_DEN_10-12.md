@@ -1,5 +1,7 @@
 # Master plan giai đoạn chuẩn bị: 02/12 → 10/12/2026
 
+> **Đã thay bằng [MASTER_PLAN.md](MASTER_PLAN.md) từ 16/12/2026.** File này chỉ để tra cứu, không cập nhật.
+
 Ứng với tuần −1 đến tuần 0 trong `docs/Kế hoạch 4 tháng.xlsx` (dòng 7–13). Hạn cứng: **10/12 (thứ Năm)**. Ngày 11/12, đợt đào tạo và gán nhãn thử (tuần 1) bắt đầu.
 
 Cách đọc tệp này:

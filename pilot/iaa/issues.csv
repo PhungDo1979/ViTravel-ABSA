@@ -1,0 +1,274 @@
+﻿annotator,comment_id,level,issue,detail
+B1,C000977,WARN,question_thieu_question_aspects,
+B1,C003540,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['quá xá']
+B1,C003680,WARN,thuoc_tinh_sai_vung,IMPLICIT_ASPECT 'mot thoi de yeu...❤❤❤' mang link_sentiment=['positive']
+B1,C006241,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nhen']
+B1,C006558,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['rước']
+B1,C008632,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['ghiền']
+B1,C009284,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B1,C009534,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['dễ sợ']
+B1,C010753,WARN,question_thieu_question_aspects,
+B1,C021433,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trụng', 'nước lèo']"
+B1,C023335,WARN,question_thieu_question_aspects,
+B1,C023363,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['lụm']
+B1,C023365,WARN,question_thieu_question_aspects,
+B1,C028864,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B1,C040782,WARN,question_thieu_question_aspects,
+B1,C051308,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['ạ']
+B1,C052227,WARN,question_thieu_question_aspects,
+B1,C053216,WARN,question_thieu_question_aspects,
+B1,C053216,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nhé']
+B1,C054047,WARN,question_thieu_question_aspects,
+B1,C058691,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['quá chừng']
+B1,C063431,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['mắc cười', 'hà']"
+B1,C066738,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['heng']
+B1,C074113,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['thắng', 'trái']"
+B1,C074175,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trái']
+B2,C000224,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B2,C000224,ERROR,validator_15.3,[15.3] comment_type = VIDEO_OPINION thì mọi khía cạnh phải có target VIDEO
+B2,C000224,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là VIDEO_OPINION)
+B2,C000481,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B2,C001250,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B2,C003540,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['quá xá']
+B2,C004729,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
+B2,C006086,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+B2,C006241,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nhen']
+B2,C006341,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['chài ai']
+B2,C006695,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['á']
+B2,C006947,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['thiet']
+B2,C007939,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+B2,C007939,ERROR,validator_15.3,[15.3] A3: khía cạnh ẩn nhưng context_used rỗng
+B2,C008564,ERROR,validator_15.3,[15.3] A3: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+B2,C008564,ERROR,validator_15.3,[15.3] A3: khía cạnh ẩn nhưng context_used rỗng
+B2,C008620,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+B2,C008620,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['ba']
+B2,C008805,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['mấy má']
+B2,C009284,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B2,C009534,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+B2,C010884,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
+B2,C013181,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nha', 'á']"
+B2,C018737,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B2,C021831,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+B2,C021930,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['chế']
+B2,C023363,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nèo', 'lụm']"
+B2,C028864,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B2,C034038,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'neutral' không khớp links ['undetermined']
+B2,C035544,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nhự']
+B2,C047962,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['thui']
+B2,C052230,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+B2,C052230,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B2,C054178,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['á']
+B2,C058690,ERROR,validator_15.3,[15.3] A5: khía cạnh ẩn nhưng context_used rỗng
+B2,C058691,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+B2,C058691,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['quá chừng', 'nha']"
+B2,C061776,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+B2,C063431,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['mắc cười', 'hà']"
+B2,C066738,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+B2,C066738,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['heng']
+B2,C068993,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+B2,C069042,ERROR,validator_15.3,[15.3] A4: khía cạnh ẩn nhưng context_used rỗng
+B2,C069988,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+B2,C070673,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
+B2,C073058,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['coi']
+B2,C074388,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+N1,C001250,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+N1,C001250,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn phải có ít nhất một link
+N1,C001250,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+N1,C001250,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn phải có ít nhất một link
+N1,C001250,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
+N1,C001250,WARN,question_thieu_question_aspects,
+N1,C007375,ERROR,validator_5.2,[5.2] A2: aspect_text ' đời sống người dân' không nằm trong evidence span nào của khía cạnh
+N1,C008644,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'positive' không khớp links []
+N1,C008644,ERROR,validator_15.3,[15.3] comment_type = INFORMATION thì mọi khía cạnh phải neutral
+N1,C008644,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là INFORMATION)
+N1,C012545,ERROR,validator_5.2,[5.2] A1: aspect_text 'khu annam' không nằm trong evidence span nào của khía cạnh
+N1,C016774,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['coi']
+N1,C021433,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trụng', 'nước lèo']"
+N1,C021930,ERROR,validator_10.11,"[10.11] dialect_markers = NONE không khớp miền của các từ ['hông', 'thiệt'] (phải là SOUTH)"
+N1,C021930,ERROR,validator_10.11,[10.11] dialect_markers = NONE thì dialect_terms phải rỗng
+N1,C023335,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+N1,C023353,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nha', 'thú dzịiii']"
+N1,C023363,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['bữa nèo', 'lụm']"
+N1,C035511,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+N1,C036297,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['có lý']
+N1,C036466,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'positive' không khớp links []
+N1,C036466,ERROR,validator_15.3,[15.3] comment_type = INFORMATION thì mọi khía cạnh phải neutral
+N1,C036466,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là INFORMATION)
+N1,C039971,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn phải có ít nhất một link
+N1,C050088,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'neutral' không khớp links ['negative']
+N1,C062170,ERROR,validator_5.2,[5.2] A1: aspect_text 'cáp treo' không nằm trong evidence span nào của khía cạnh
+N1,C063431,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['mắc cười', 'quá hà']"
+N1,C063674,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+N1,C065303,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['coi', 'thấy sao á', 'không']"
+N1,C069226,ERROR,validator_15.3,[15.3] question_aspects chỉ khác [] khi comment_type = QUESTION
+N1,C069334,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+N1,C069988,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+N1,C073058,ERROR,validator_10.11,[10.11] dialect_markers = NONE không khớp miền của các từ ['vô'] (phải là SOUTH)
+N1,C073058,ERROR,validator_10.11,[10.11] dialect_markers = NONE thì dialect_terms phải rỗng
+N2,C008218,ERROR,validator_10.11,[10.11] dialect_markers = SOUTH không khớp miền của các từ ['hỉ'] (phải là CENTRAL)
+N2,C023353,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nha', 'dzịiii']"
+N2,C023363,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['bữa nèo', 'lụm']"
+N2,C035544,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nhự']
+N2,C050088,ERROR,validator_15.3,[15.3] comment_type = VIDEO_OPINION thì mọi khía cạnh phải có target VIDEO
+N2,C054047,WARN,question_thieu_question_aspects,
+N2,C058548,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['bữa sau']
+N2,C058691,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+N2,C063431,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['quá hà']
+N2,C068993,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+T1,C000055,WARN,phan_xu_thieu_ghi_chu,
+T1,C000442,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C000872,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C000992,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C001026,WARN,phan_xu_thieu_ghi_chu,
+T1,C001054,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'positive' không khớp links []
+T1,C001054,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+T1,C001250,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'positive' không khớp links ['negative']
+T1,C001250,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C002593,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'neutral' không khớp links ['undetermined']
+T1,C002593,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T1,C003540,WARN,phan_xu_thieu_ghi_chu,
+T1,C005565,ERROR,validator_15.3,[15.3] comment_type = INFORMATION thì mọi khía cạnh phải neutral
+T1,C005565,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là INFORMATION)
+T1,C006081,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C006081,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+T1,C006086,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C006558,WARN,evidence_khong_lien_ket,"'Tour 500k là có ăn, xe đưa rước, ca nô, 1 video flycam và mấy tấm hình chụo với sup ạ'"
+T1,C007939,ERROR,validator_15.3,[15.3] comment_type = VIDEO_OPINION thì mọi khía cạnh phải có target VIDEO
+T1,C007939,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là VIDEO_OPINION)
+T1,C008173,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'negative' không khớp links ['positive']
+T1,C008564,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C008916,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C009143,WARN,phan_xu_thieu_ghi_chu,
+T1,C009274,ERROR,validator_11.3,[11.3] A2: sentiment tổng hợp 'neutral' không khớp links ['undetermined']
+T1,C009274,ERROR,validator_15.3,[15.3] comment_type = INFORMATION thì mọi khía cạnh phải neutral
+T1,C009274,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là INFORMATION)
+T1,C010753,WARN,phan_xu_thieu_ghi_chu,
+T1,C010884,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'neutral' không khớp links ['undetermined']
+T1,C010884,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T1,C012733,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'neutral' không khớp links ['undetermined']
+T1,C012733,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T1,C012819,WARN,phan_xu_thieu_ghi_chu,
+T1,C013153,ERROR,validator_15.3,[15.3] comment_type = INFORMATION thì mọi khía cạnh phải neutral
+T1,C013153,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là INFORMATION)
+T1,C021433,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['dơ']
+T1,C035511,WARN,phan_xu_thieu_ghi_chu,
+T1,C035547,ERROR,validator_15.3,[15.3] comment_type = INFORMATION thì mọi khía cạnh phải neutral
+T1,C035547,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là INFORMATION)
+T1,C039971,WARN,phan_xu_thieu_ghi_chu,
+T1,C043611,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C050099,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C054047,WARN,phan_xu_thieu_ghi_chu,
+T1,C055787,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C055999,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C058548,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C061776,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C062510,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'negative' không khớp links []
+T1,C062510,ERROR,validator_15.3,[15.3] comment_type = INFORMATION thì mọi khía cạnh phải neutral
+T1,C062510,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là INFORMATION)
+T1,C065982,WARN,phan_xu_thieu_ghi_chu,
+T1,C067624,WARN,phan_xu_thieu_ghi_chu,
+T1,C068323,WARN,phan_xu_thieu_ghi_chu,
+T1,C068374,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'neutral' không khớp links ['undetermined']
+T1,C068897,WARN,phan_xu_thieu_ghi_chu,
+T1,C069226,WARN,phan_xu_thieu_ghi_chu,
+T1,C069334,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T1,C070673,WARN,phan_xu_thieu_ghi_chu,
+T1,C074175,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'neutral' không khớp links ['undetermined']
+T1,C074175,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C000055,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
+T2,C000055,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là QUESTION)
+T2,C001250,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C001250,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn phải có ít nhất một link
+T2,C001250,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
+T2,C004729,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
+T2,C006066,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn phải có ít nhất một link
+T2,C006241,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nhen']
+T2,C006341,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['chài ai']
+T2,C006695,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['á']
+T2,C007939,ERROR,validator_15.3,[15.3] comment_type = VIDEO_OPINION thì mọi khía cạnh phải có target VIDEO
+T2,C007939,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là VIDEO_OPINION)
+T2,C008165,ERROR,validator_15.3,[15.3] comment_type = INFORMATION thì mọi khía cạnh phải neutral
+T2,C008165,ERROR,validator_9.2,[9.2] Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là INFORMATION)
+T2,C008394,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nha', 'a']"
+T2,C008564,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C008658,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C008805,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['má']
+T2,C009044,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C009057,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nha']
+T2,C009143,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C009534,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['dễ sợ']
+T2,C010753,WARN,question_thieu_question_aspects,
+T2,C010884,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C010884,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn phải có ít nhất một link
+T2,C010884,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
+T2,C012545,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['ủa']
+T2,C012607,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C012819,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C013181,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['á']
+T2,C016067,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['hoài']
+T2,C018725,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C018725,WARN,thuoc_tinh_sai_vung,IMPLICIT_ASPECT 'Phải xách mông lên và đi thôi' mang link_sentiment=['positive']
+T2,C018725,WARN,thuoc_tinh_sai_vung,OPINION 'Phải xách mông lên và đi thôi' mang aspect_category=['OVERALL']
+T2,C018725,WARN,thuoc_tinh_sai_vung,OPINION 'Phải xách mông lên và đi thôi' mang aspect_sentiment=['positive']
+T2,C018725,WARN,thuoc_tinh_sai_vung,OPINION 'Phải xách mông lên và đi thôi' mang target=['DESTINATION']
+T2,C018737,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C021433,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+T2,C021433,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trụng', 'nước lèo', 'dơ']"
+T2,C023353,ERROR,validator_10.11,[10.11] dialect_markers = NONE thì dialect_terms phải rỗng
+T2,C023353,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['dziiii']
+T2,C023363,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['bữa', 'lụm']"
+T2,C028064,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C028864,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C028864,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C029910,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['kêu']
+T2,C036364,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['hết ý']
+T2,C037583,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C039971,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C039971,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn phải có ít nhất một link
+T2,C043611,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C046719,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['ha']
+T2,C047962,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['thui']
+T2,C048368,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['a']
+T2,C049808,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nhó']
+T2,C050088,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C050099,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'positive' không khớp links ['undetermined']
+T2,C050110,ERROR,validator_11.3,[11.3] A2: sentiment tổng hợp 'mixed' không khớp links ['positive']
+T2,C050110,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+T2,C051308,ERROR,validator_15.3,[15.3] A2: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+T2,C052162,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['ák']
+T2,C052226,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['khéo', 'mày']"
+T2,C052227,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['anh hai']
+T2,C053463,WARN,question_thieu_question_aspects,
+T2,C054047,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['bác']
+T2,C054178,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
+T2,C054178,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C054178,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['á']
+T2,C055787,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C055999,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C058548,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C058630,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['a']
+T2,C058631,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['a', 'nha']"
+T2,C058708,ERROR,validator_10.11,[10.11] dialect_markers khác NONE thì phải ghi dialect_terms
+T2,C058708,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C061425,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['bố láo']
+T2,C061776,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C061836,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C065303,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'negative' không khớp links ['positive']
+T2,C065303,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C065303,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['sao á']
+T2,C067624,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C068374,ERROR,validator_11.3,[11.3] A1: sentiment tổng hợp 'positive' không khớp links ['negative']
+T2,C068374,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['đen thui']
+T2,C068939,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C068972,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C068993,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
+T2,C069023,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C069226,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C069334,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C069475,ERROR,validator_15.3,"[15.3] comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral"
+T2,C070673,ERROR,validator_15.3,[15.3] comment_type = VIDEO_OPINION thì mọi khía cạnh phải có target VIDEO
+T2,C070821,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
+T2,C070821,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn phải có ít nhất một link
+T2,C074113,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['thắng', 'trái']"
+T2,C074175,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trái']
+T2,C074388,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng

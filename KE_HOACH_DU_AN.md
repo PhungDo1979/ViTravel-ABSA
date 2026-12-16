@@ -1,5 +1,7 @@
 # Kế hoạch ViTravel-ABSA · cập nhật 06/12/2026
 
+> **Đã thay bằng [MASTER_PLAN.md](MASTER_PLAN.md) từ 16/12/2026.** File này chỉ để tra cứu, không cập nhật.
+
 **Mục tiêu 1** là hoàn thành bộ dữ liệu GOLD, benchmark và Paper 1 cho *Language Resources and Evaluation*. Ngày nộp dự kiến **25/03/2027**, hạn cứng **31/03/2027**. [Bảng tiến độ và phân công](docs/K%E1%BA%BF%20ho%E1%BA%A1ch%204%20th%C3%A1ng.xlsx)
 
 [Kế hoạch đến 10/12](KE_HOACH_DEN_10-12.md) tiếp tục điều phối công việc hằng ngày, phân công S1–S7 và nghiệm thu G1–G4. Kết quả dưới đây bổ sung bằng chứng cho O1–O6. Từ 11/12, chạy song song ba luồng **gán nhãn GOLD**, **chuẩn bị benchmark và viết bài**, **mở rộng POOL có mục tiêu**.
