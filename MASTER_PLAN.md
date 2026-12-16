@@ -80,24 +80,34 @@ Quy tắc lọc train (MH làm, CN duyệt):
 
 ## 4. Lịch
 
-### Việc 17–24/12 (làm song song, cập nhật 16/12)
+### Việc 17–24/12 (cập nhật tối 16/12)
+
+Đã làm xong 16/12, không cần người:
+- [x] Chia split và rút test 3.000, dev 1.500, chẩn đoán ngữ cảnh 835, chẩn đoán phương ngữ 119, mẫu hiệu năng người 600: `meta/split/` (seed 20261339, có hash). Video Phú Quốc mới đưa lên sẽ vào train bằng `split_gold.py --add-new`, không rút lại.
+- [x] Bản nháp đáp án 150 câu: `pilot/key/key_plan.csv` (100 sát hạch, 50 đào tạo; 41 câu cần CN quyết), `tasks_key_review.json` để import vào Label Studio kèm gợi ý.
+- [x] `iaa.py --only` và bảng sát hạch 13.5 (tự hiện khi có `KEY.json`).
+- [x] Danh sách lỗi từng người: `pilot/iaa/sua_loi.md`.
+- [x] Ứng viên Phú Quốc cho người duyệt: `clean/s6b_phuquoc.md` (14 video, 20 bình luận mẫu mỗi video; tệp có văn bản nên không lên git).
+- [x] Đề xuất v1.4: `docs/v1.4_de_xuat.md`. Tóm tắt gửi thầy: `docs/tom_tat_gui_thay.md`. Biên bản: `meta/nghiem_thu.md` đã điền bằng chứng và thêm bảng cổng pilot.
+- [x] Bản thảo: "three seeds" → "five seeds".
+
+Còn lại, cần người:
 
 | # | Việc | Ai | Hạn | Phụ thuộc |
 |---|---|---|---|---|
-| 1 | Sửa 165 lỗi schema theo `pilot/iaa/issues.csv` (T2 60, T1 43, B2 30, N1 26, N2 4, B1 2; phần lớn là `context_used` trống ở khía cạnh ẩn), export lại | 6 người gán | 17/12 21:00 | — |
-| 2 | Gặp T1 (ít khía cạnh, 29%) và B2 (nhiều, 58%) | CN | 17/12 | — |
-| 3 | Lập bản nháp đáp án từ nhãn đa số **trên export hiện tại** (lỗi ở bước 1 chủ yếu là `context_used`, không đổi đa số category/sentiment), liệt kê ca không có đa số | CN | 18/12 | — |
-| 4 | Chọn 5 video POOL Phú Quốc, đưa lên GOLD, ghi hash | CN | 18/12 | — |
-| 5 | Chia split và rút test, dev, 2 tập chẩn đoán, 600 câu đo hiệu năng người (việc rút mẫu không phụ thuộc v1.4) | CN | 19/12 | 4 |
-| 6 | Họp cả nhóm: chốt ca khó của đáp án, quy tắc ranh giới span, các cặp nhãn hay nhầm | CN, 6 người gán | 19/12 | 1, 3 |
-| 7 | Sát hạch: chạy `iaa.py` có KEY.json; người chưa đạt học lại 50 câu đào tạo | CN | 20/12 | 6 |
-| 8 | Bộ lọc train đo trên pilot | CN (tạm thay MH) | 20/12 | 3 |
-| 9 | Gửi thầy tóm tắt thiết kế (mục 8), hỏi lịch 05–18/03 | CN | 20/12 | 6 |
-| 10 | Khóa v1.4; tạo dự án Label Studio cho test, chèn 5% câu có đáp án | CN | 22/12 | 5, 6 |
-| 11 | Có tên người đo hiệu năng (ngoài nhóm) và NT | CN | 22/12 | — |
-| 12 | Cổng pilot, NT ghi `meta/nghiem_thu.md` | NT | 24/12 | 7, 10, 11 |
+| 1 | Gửi `pilot/iaa/sua_loi.md`; sửa 165 lỗi, CN export lại và chạy lại `iaa.py` | 6 người gán, CN | 17/12 21:00 | — |
+| 2 | Gặp T1 (29% câu có khía cạnh) và B2 (58%) | CN | 17/12 | — |
+| 3 | Import `tasks_key_review.json` vào một dự án Label Studio; duyệt 41 câu tranh chấp (lọc `key_contested = Y`), bấm Submit cả 150 câu; Export → `pilot/exports/KEY.json` | CN | 18/12 | — |
+| 4 | Duyệt `clean/s6b_phuquoc.md`, nhận các video ≥ 10/20; sửa `meta/candidates.csv` (data_tier = GOLD), chạy `finalize`, `report`, `log`, rồi `split_gold.py --add-new` | người được CN giao | 18/12 | — |
+| 5 | Họp: chốt `docs/v1.4_de_xuat.md` và ngưỡng F1 span sát hạch (chính xác hay chồng lấn) | CN, 6 người gán | 19/12 | 3 |
+| 6 | Sát hạch: `iaa.py pilot/exports/*.json --only pilot/key/sat_hach_ids.txt --videos meta/videos.jsonl --out pilot/sat_hach` | CN | 20/12 | 1, 3, 5 |
+| 7 | Bộ lọc train bằng LLM: cần khóa API. Bộ lọc từ khóa thử trên pilot chỉ đạt 62% câu có khía cạnh khi giữ 30% câu, chưa đủ mức 64–83% | CN | 20/12 | khóa API |
+| 8 | Gửi `docs/tom_tat_gui_thay.md` cho thầy | CN | 20/12 | 5 |
+| 9 | Khóa v1.4; chia cặp gán test; tạo dự án Label Studio cho test, chèn 5% câu có đáp án | CN | 22/12 | 3, 5 |
+| 10 | Có tên người đo hiệu năng (ngoài nhóm) và NT | CN | 22/12 | — |
+| 11 | Cổng pilot, NT điền `meta/nghiem_thu.md` | NT | 24/12 | 6, 9, 10 |
 
-Rút mẫu sớm (bước 5 vào 19/12 thay vì 22–23/12) tạo thêm 3 ngày dự phòng trước cổng 24/12.
+**Phú Quốc cần khoảng 8 video, không phải 5.** Video train hiện có của Phú Quốc nhỏ: 1.431 câu, sức chứa 1.410 câu sau trần 150. Như vậy train gần như phải lấy hết, không lọc được. Ước tính với 5 video: khoảng 1.450 khía cạnh train + 311 test + 156 dev ≈ 1.900, thiếu mức 2.000. Với 8 video (tổng 40, đúng trần 30–40 của 2.4.1) thì đạt nếu tỷ lệ duyệt cho phép. Nếu không đủ video đạt 10/20, áp dụng 2.4.2 ở tuần 6.
 
 ### Lịch tổng
 
@@ -149,7 +159,7 @@ Rút mẫu sớm (bước 5 vào 19/12 thay vì 22–23/12) tạo thêm 3 ngày 
 
 ## 7. Việc đồng bộ tài liệu
 
-- [ ] Bản thảo: §6.1 và phần cài đặt đổi "three seeds" thành **5 seed**; ESM_4; §4 và phụ lục ghi 10%; §3.4 mô tả bộ lọc train, 2 tập chẩn đoán, video Phú Quốc.
+- [ ] Bản thảo: ~~"three seeds" → 5 seed~~ (đã sửa 16/12); ESM_4; §4 và phụ lục ghi 10%; §3.4 mô tả bộ lọc train, 2 tập chẩn đoán, video Phú Quốc.
 - [ ] Hướng dẫn v1.4: bảng mục 2.4.1 ghi gán kép 10%; quy tắc ranh giới span.
 - [x] `KE_HOACH_DU_AN.md`, `KE_HOACH_DEN_10-12.md`, README: đã đánh dấu thay bằng file này (16/12). Excel ghi "cũ" trong README.
 - [x] Master timeline (`master-plan-vitravel/index.html`) cập nhật theo file này (16/12); bỏ bản sao trong repo này, bảng vai trò chuyển về đây.
