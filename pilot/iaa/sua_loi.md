@@ -6,7 +6,7 @@ Một số lỗi là mâu thuẫn giữa hai trường (ví dụ comment_type v�
 
 ## Cách sửa theo loại lỗi
 
-- Khía cạnh ẩn: tick `context_used` (TITLE, DESCRIPTION hoặc TRANSCRIPT) cho biết đã dựa vào đâu để suy ra khía cạnh (15.3).
+- Khía cạnh ẩn: tick `context_used` là **TITLE** và/hoặc **DESCRIPTION**, tùy đã dựa vào tiêu đề hay mô tả để biết đối tượng (5.3, 10.8, 15.3). **Không tick TRANSCRIPT**: Mục tiêu 1 không dùng bản chép lời. Nếu không chỉ ra được tiêu đề hay mô tả nào cho biết đối tượng, thì câu đó không phải khía cạnh ẩn theo 5.3: xóa khía cạnh ẩn đó.
 - comment_type = OPINION nhưng không có khía cạnh nào về điểm đến/dịch vụ: hoặc thêm khía cạnh, hoặc đổi comment_type (VIDEO_OPINION/OTHER…) (9.2).
 - Đã có khía cạnh về điểm đến/dịch vụ có cảm xúc: đổi comment_type thành OPINION (9.2).
 - Câu hỏi: bỏ aspect_sentiment, ghi khía cạnh được hỏi vào `question_aspects` (15.3).
