@@ -78,7 +78,7 @@ Quy tắc lọc train (MH làm, CN duyệt):
   - r = 40%, m = 1,34.
   - κ target / category / sentiment = 0,771 / 0,768 / 0,771: trên mức tối thiểu 0,60 nhưng chưa tới mục tiêu 0,80 (mục 14.4).
   - F1 span khía cạnh 0,465 (chính xác) và 0,623 (chồng lấn): lệch chủ yếu ở ranh giới span.
-  - Có 165 lỗi schema. Chi tiết trong `pilot/iaa/`.
+  - Có 168 lỗi schema. Chi tiết trong `pilot/iaa/`.
 - Chưa có: tập đáp án và sát hạch từng người (mục 13.5), bộ lọc train, code benchmark (P5), split.
 
 ## 4. Lịch

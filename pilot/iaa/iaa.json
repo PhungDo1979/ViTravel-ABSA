@@ -2582,25 +2582,17 @@
    }
   },
   "spans": {
-   "OPINION|overlap": {
-    "F1_mean_pairs": 0.6812700897646237,
-    "F1_micro_pooled": 0.6826347305389222
+   "Liên kết|overlap": {
+    "F1_mean_pairs": 0.5829110563341235,
+    "F1_micro_pooled": 0.5838479809976247
+   },
+   "Bộ đầy đủ|exact": {
+    "F1_mean_pairs": 0.20523167171041218,
+    "F1_micro_pooled": 0.21379980563654033
    },
    "IMPLICIT_ASPECT|overlap": {
     "F1_mean_pairs": 0.38172226565578793,
     "F1_micro_pooled": 0.3969924812030075
-   },
-   "Bộ đầy đủ|overlap": {
-    "F1_mean_pairs": 0.3692331845301905,
-    "F1_micro_pooled": 0.3747327502429543
-   },
-   "Khía cạnh (cả hai loại)|exact": {
-    "F1_mean_pairs": 0.46521344572592027,
-    "F1_micro_pooled": 0.4614745586708204
-   },
-   "Khía cạnh (cả hai loại)|overlap": {
-    "F1_mean_pairs": 0.6228980460086732,
-    "F1_micro_pooled": 0.6147455867082036
    },
    "ASPECT (tường minh)|overlap": {
     "F1_mean_pairs": 0.6368938804366032,
@@ -2610,33 +2602,41 @@
     "F1_mean_pairs": 0.4136751794292012,
     "F1_micro_pooled": 0.4229940119760479
    },
+   "EVIDENCE|exact": {
+    "F1_mean_pairs": 0.3675392352912162,
+    "F1_micro_pooled": 0.3625779625779626
+   },
    "EVIDENCE|overlap": {
     "F1_mean_pairs": 0.6715588985761315,
     "F1_micro_pooled": 0.6607068607068607
+   },
+   "Bộ đầy đủ|overlap": {
+    "F1_mean_pairs": 0.3692331845301905,
+    "F1_micro_pooled": 0.3747327502429543
+   },
+   "ASPECT (tường minh)|exact": {
+    "F1_mean_pairs": 0.5005111502839331,
+    "F1_micro_pooled": 0.4963855421686747
+   },
+   "OPINION|overlap": {
+    "F1_mean_pairs": 0.6812700897646237,
+    "F1_micro_pooled": 0.6826347305389222
+   },
+   "Khía cạnh (cả hai loại)|exact": {
+    "F1_mean_pairs": 0.46521344572592027,
+    "F1_micro_pooled": 0.4614745586708204
    },
    "Liên kết|exact": {
     "F1_mean_pairs": 0.18113057840179816,
     "F1_micro_pooled": 0.1866983372921615
    },
-   "EVIDENCE|exact": {
-    "F1_mean_pairs": 0.3675392352912162,
-    "F1_micro_pooled": 0.3625779625779626
-   },
-   "Bộ đầy đủ|exact": {
-    "F1_mean_pairs": 0.20523167171041218,
-    "F1_micro_pooled": 0.21379980563654033
-   },
    "IMPLICIT_ASPECT|exact": {
     "F1_mean_pairs": 0.20748342767880143,
     "F1_micro_pooled": 0.22255639097744362
    },
-   "Liên kết|overlap": {
-    "F1_mean_pairs": 0.5829110563341235,
-    "F1_micro_pooled": 0.5838479809976247
-   },
-   "ASPECT (tường minh)|exact": {
-    "F1_mean_pairs": 0.5005111502839331,
-    "F1_micro_pooled": 0.4963855421686747
+   "Khía cạnh (cả hai loại)|overlap": {
+    "F1_mean_pairs": 0.6228980460086732,
+    "F1_micro_pooled": 0.6147455867082036
    }
   },
   "n_full": 299,
@@ -5512,25 +5512,17 @@
     }
    },
    "spans": {
-    "OPINION|overlap": {
-     "F1_mean_pairs": 0.5861871395877155,
-     "F1_micro_pooled": 0.6218487394957983
+    "Liên kết|overlap": {
+     "F1_mean_pairs": 0.5034571195007925,
+     "F1_micro_pooled": 0.5378151260504201
+    },
+    "Bộ đầy đủ|exact": {
+     "F1_mean_pairs": 0.23019917954440558,
+     "F1_micro_pooled": 0.26
     },
     "IMPLICIT_ASPECT|overlap": {
      "F1_mean_pairs": 0.21216931216931215,
      "F1_micro_pooled": 0.29473684210526313
-    },
-    "Bộ đầy đủ|overlap": {
-     "F1_mean_pairs": 0.356451211084275,
-     "F1_micro_pooled": 0.3914285714285714
-    },
-    "Khía cạnh (cả hai loại)|exact": {
-     "F1_mean_pairs": 0.4662672871783405,
-     "F1_micro_pooled": 0.47619047619047616
-    },
-    "Khía cạnh (cả hai loại)|overlap": {
-     "F1_mean_pairs": 0.5759054251941227,
-     "F1_micro_pooled": 0.5936507936507937
     },
     "ASPECT (tường minh)|overlap": {
      "F1_mean_pairs": 0.5798333391719104,
@@ -5540,33 +5532,41 @@
      "F1_mean_pairs": 0.39852563817705394,
      "F1_micro_pooled": 0.426890756302521
     },
+    "EVIDENCE|exact": {
+     "F1_mean_pairs": 0.3164495039649044,
+     "F1_micro_pooled": 0.3368421052631579
+    },
     "EVIDENCE|overlap": {
      "F1_mean_pairs": 0.5748967708234392,
      "F1_micro_pooled": 0.5984962406015037
+    },
+    "Bộ đầy đủ|overlap": {
+     "F1_mean_pairs": 0.356451211084275,
+     "F1_micro_pooled": 0.3914285714285714
+    },
+    "ASPECT (tường minh)|exact": {
+     "F1_mean_pairs": 0.4978971623416016,
+     "F1_micro_pooled": 0.508411214953271
+    },
+    "OPINION|overlap": {
+     "F1_mean_pairs": 0.5861871395877155,
+     "F1_micro_pooled": 0.6218487394957983
+    },
+    "Khía cạnh (cả hai loại)|exact": {
+     "F1_mean_pairs": 0.4662672871783405,
+     "F1_micro_pooled": 0.47619047619047616
     },
     "Liên kết|exact": {
      "F1_mean_pairs": 0.16981579275540243,
      "F1_micro_pooled": 0.18487394957983194
     },
-    "EVIDENCE|exact": {
-     "F1_mean_pairs": 0.3164495039649044,
-     "F1_micro_pooled": 0.3368421052631579
-    },
-    "Bộ đầy đủ|exact": {
-     "F1_mean_pairs": 0.23019917954440558,
-     "F1_micro_pooled": 0.26
-    },
     "IMPLICIT_ASPECT|exact": {
      "F1_mean_pairs": 0.142010582010582,
      "F1_micro_pooled": 0.21052631578947367
     },
-    "Liên kết|overlap": {
-     "F1_mean_pairs": 0.5034571195007925,
-     "F1_micro_pooled": 0.5378151260504201
-    },
-    "ASPECT (tường minh)|exact": {
-     "F1_mean_pairs": 0.4978971623416016,
-     "F1_micro_pooled": 0.508411214953271
+    "Khía cạnh (cả hai loại)|overlap": {
+     "F1_mean_pairs": 0.5759054251941227,
+     "F1_micro_pooled": 0.5936507936507937
     }
    },
    "n_full": 49,
@@ -8294,25 +8294,17 @@
     }
    },
    "spans": {
-    "OPINION|overlap": {
-     "F1_mean_pairs": 0.6333867941915204,
-     "F1_micro_pooled": 0.6279569892473118
+    "Liên kết|overlap": {
+     "F1_mean_pairs": 0.5827191309867473,
+     "F1_micro_pooled": 0.5806451612903226
+    },
+    "Bộ đầy đủ|exact": {
+     "F1_mean_pairs": 0.25403430906514024,
+     "F1_micro_pooled": 0.24046242774566473
     },
     "IMPLICIT_ASPECT|overlap": {
      "F1_mean_pairs": 0.432519176729703,
      "F1_micro_pooled": 0.43636363636363634
-    },
-    "Bộ đầy đủ|overlap": {
-     "F1_mean_pairs": 0.3790018178070645,
-     "F1_micro_pooled": 0.3514450867052023
-    },
-    "Khía cạnh (cả hai loại)|exact": {
-     "F1_mean_pairs": 0.3972618122746832,
-     "F1_micro_pooled": 0.3742690058479532
-    },
-    "Khía cạnh (cả hai loại)|overlap": {
-     "F1_mean_pairs": 0.5319621278255222,
-     "F1_micro_pooled": 0.495906432748538
     },
     "ASPECT (tường minh)|overlap": {
      "F1_mean_pairs": 0.5488476275532561,
@@ -8322,33 +8314,41 @@
      "F1_mean_pairs": 0.4487657029516596,
      "F1_micro_pooled": 0.44731182795698926
     },
+    "EVIDENCE|exact": {
+     "F1_mean_pairs": 0.33244613346031426,
+     "F1_micro_pooled": 0.3087719298245614
+    },
     "EVIDENCE|overlap": {
      "F1_mean_pairs": 0.5644389704456833,
      "F1_micro_pooled": 0.519298245614035
+    },
+    "Bộ đầy đủ|overlap": {
+     "F1_mean_pairs": 0.3790018178070645,
+     "F1_micro_pooled": 0.3514450867052023
+    },
+    "ASPECT (tường minh)|exact": {
+     "F1_mean_pairs": 0.44030011364171373,
+     "F1_micro_pooled": 0.39710144927536234
+    },
+    "OPINION|overlap": {
+     "F1_mean_pairs": 0.6333867941915204,
+     "F1_micro_pooled": 0.6279569892473118
+    },
+    "Khía cạnh (cả hai loại)|exact": {
+     "F1_mean_pairs": 0.3972618122746832,
+     "F1_micro_pooled": 0.3742690058479532
     },
     "Liên kết|exact": {
      "F1_mean_pairs": 0.27026383448810876,
      "F1_micro_pooled": 0.2709677419354839
     },
-    "EVIDENCE|exact": {
-     "F1_mean_pairs": 0.33244613346031426,
-     "F1_micro_pooled": 0.3087719298245614
-    },
-    "Bộ đầy đủ|exact": {
-     "F1_mean_pairs": 0.25403430906514024,
-     "F1_micro_pooled": 0.24046242774566473
-    },
     "IMPLICIT_ASPECT|exact": {
      "F1_mean_pairs": 0.2725776562618668,
      "F1_micro_pooled": 0.26666666666666666
     },
-    "Liên kết|overlap": {
-     "F1_mean_pairs": 0.5827191309867473,
-     "F1_micro_pooled": 0.5806451612903226
-    },
-    "ASPECT (tường minh)|exact": {
-     "F1_mean_pairs": 0.44030011364171373,
-     "F1_micro_pooled": 0.39710144927536234
+    "Khía cạnh (cả hai loại)|overlap": {
+     "F1_mean_pairs": 0.5319621278255222,
+     "F1_micro_pooled": 0.495906432748538
     }
    },
    "n_full": 50,
@@ -11146,25 +11146,17 @@
     }
    },
    "spans": {
-    "OPINION|overlap": {
-     "F1_mean_pairs": 0.768515387440376,
-     "F1_micro_pooled": 0.7639097744360902
+    "Liên kết|overlap": {
+     "F1_mean_pairs": 0.640108717954472,
+     "F1_micro_pooled": 0.6358208955223881
+    },
+    "Bộ đầy đủ|exact": {
+     "F1_mean_pairs": 0.16640049132149745,
+     "F1_micro_pooled": 0.17142857142857143
     },
     "IMPLICIT_ASPECT|overlap": {
      "F1_mean_pairs": 0.47558441558441555,
      "F1_micro_pooled": 0.48695652173913045
-    },
-    "Bộ đầy đủ|overlap": {
-     "F1_mean_pairs": 0.35689734811618545,
-     "F1_micro_pooled": 0.3652173913043478
-    },
-    "Khía cạnh (cả hai loại)|exact": {
-     "F1_mean_pairs": 0.4517834435082521,
-     "F1_micro_pooled": 0.45
-    },
-    "Khía cạnh (cả hai loại)|overlap": {
-     "F1_mean_pairs": 0.663426195346599,
-     "F1_micro_pooled": 0.6578947368421053
     },
     "ASPECT (tường minh)|overlap": {
      "F1_mean_pairs": 0.6668907301848479,
@@ -11174,33 +11166,41 @@
      "F1_mean_pairs": 0.4174748023105133,
      "F1_micro_pooled": 0.4120300751879699
     },
+    "EVIDENCE|exact": {
+     "F1_mean_pairs": 0.45987267573806034,
+     "F1_micro_pooled": 0.45827814569536424
+    },
     "EVIDENCE|overlap": {
      "F1_mean_pairs": 0.7301212819239826,
      "F1_micro_pooled": 0.7258278145695364
+    },
+    "Bộ đầy đủ|overlap": {
+     "F1_mean_pairs": 0.35689734811618545,
+     "F1_micro_pooled": 0.3652173913043478
+    },
+    "ASPECT (tường minh)|exact": {
+     "F1_mean_pairs": 0.5018217207628972,
+     "F1_micro_pooled": 0.5023255813953489
+    },
+    "OPINION|overlap": {
+     "F1_mean_pairs": 0.768515387440376,
+     "F1_micro_pooled": 0.7639097744360902
+    },
+    "Khía cạnh (cả hai loại)|exact": {
+     "F1_mean_pairs": 0.4517834435082521,
+     "F1_micro_pooled": 0.45
     },
     "Liên kết|exact": {
      "F1_mean_pairs": 0.17965578594464296,
      "F1_micro_pooled": 0.1791044776119403
     },
-    "EVIDENCE|exact": {
-     "F1_mean_pairs": 0.45987267573806034,
-     "F1_micro_pooled": 0.45827814569536424
-    },
-    "Bộ đầy đủ|exact": {
-     "F1_mean_pairs": 0.16640049132149745,
-     "F1_micro_pooled": 0.17142857142857143
-    },
     "IMPLICIT_ASPECT|exact": {
      "F1_mean_pairs": 0.1192159692159692,
      "F1_micro_pooled": 0.12173913043478261
     },
-    "Liên kết|overlap": {
-     "F1_mean_pairs": 0.640108717954472,
-     "F1_micro_pooled": 0.6358208955223881
-    },
-    "ASPECT (tường minh)|exact": {
-     "F1_mean_pairs": 0.5018217207628972,
-     "F1_micro_pooled": 0.5023255813953489
+    "Khía cạnh (cả hai loại)|overlap": {
+     "F1_mean_pairs": 0.663426195346599,
+     "F1_micro_pooled": 0.6578947368421053
     }
    },
    "n_full": 50,
@@ -14012,25 +14012,17 @@
     }
    },
    "spans": {
-    "OPINION|overlap": {
-     "F1_mean_pairs": 0.6034193976202125,
-     "F1_micro_pooled": 0.6102564102564103
+    "Liên kết|overlap": {
+     "F1_mean_pairs": 0.5075974117738811,
+     "F1_micro_pooled": 0.5121019108280255
+    },
+    "Bộ đầy đủ|exact": {
+     "F1_mean_pairs": 0.19304587514902316,
+     "F1_micro_pooled": 0.21348314606741572
     },
     "IMPLICIT_ASPECT|overlap": {
      "F1_mean_pairs": 0.10925925925925925,
      "F1_micro_pooled": 0.15384615384615385
-    },
-    "Bộ đầy đủ|overlap": {
-     "F1_mean_pairs": 0.361621350483668,
-     "F1_micro_pooled": 0.37303370786516854
-    },
-    "Khía cạnh (cả hai loại)|exact": {
-     "F1_mean_pairs": 0.47952101144794346,
-     "F1_micro_pooled": 0.4765432098765432
-    },
-    "Khía cạnh (cả hai loại)|overlap": {
-     "F1_mean_pairs": 0.6106062318936751,
-     "F1_micro_pooled": 0.6024691358024692
     },
     "ASPECT (tường minh)|overlap": {
      "F1_mean_pairs": 0.6448651650381882,
@@ -14040,33 +14032,41 @@
      "F1_mean_pairs": 0.37024263633036103,
      "F1_micro_pooled": 0.38974358974358975
     },
+    "EVIDENCE|exact": {
+     "F1_mean_pairs": 0.33552603911407897,
+     "F1_micro_pooled": 0.325
+    },
     "EVIDENCE|overlap": {
      "F1_mean_pairs": 0.6492992031745207,
      "F1_micro_pooled": 0.6325
+    },
+    "Bộ đầy đủ|overlap": {
+     "F1_mean_pairs": 0.361621350483668,
+     "F1_micro_pooled": 0.37303370786516854
+    },
+    "ASPECT (tường minh)|exact": {
+     "F1_mean_pairs": 0.5074485750847325,
+     "F1_micro_pooled": 0.5073825503355704
+    },
+    "OPINION|overlap": {
+     "F1_mean_pairs": 0.6034193976202125,
+     "F1_micro_pooled": 0.6102564102564103
+    },
+    "Khía cạnh (cả hai loại)|exact": {
+     "F1_mean_pairs": 0.47952101144794346,
+     "F1_micro_pooled": 0.4765432098765432
     },
     "Liên kết|exact": {
      "F1_mean_pairs": 0.1299820279400953,
      "F1_micro_pooled": 0.1375796178343949
     },
-    "EVIDENCE|exact": {
-     "F1_mean_pairs": 0.33552603911407897,
-     "F1_micro_pooled": 0.325
-    },
-    "Bộ đầy đủ|exact": {
-     "F1_mean_pairs": 0.19304587514902316,
-     "F1_micro_pooled": 0.21348314606741572
-    },
     "IMPLICIT_ASPECT|exact": {
      "F1_mean_pairs": 0.09259259259259259,
      "F1_micro_pooled": 0.12307692307692308
     },
-    "Liên kết|overlap": {
-     "F1_mean_pairs": 0.5075974117738811,
-     "F1_micro_pooled": 0.5121019108280255
-    },
-    "ASPECT (tường minh)|exact": {
-     "F1_mean_pairs": 0.5074485750847325,
-     "F1_micro_pooled": 0.5073825503355704
+    "Khía cạnh (cả hai loại)|overlap": {
+     "F1_mean_pairs": 0.6106062318936751,
+     "F1_micro_pooled": 0.6024691358024692
     }
    },
    "n_full": 50,
@@ -16850,25 +16850,17 @@
     }
    },
    "spans": {
-    "OPINION|overlap": {
-     "F1_mean_pairs": 0.7921282587514306,
-     "F1_micro_pooled": 0.7904761904761904
+    "Liên kết|overlap": {
+     "F1_mean_pairs": 0.6955707544400547,
+     "F1_micro_pooled": 0.693491124260355
+    },
+    "Bộ đầy đủ|exact": {
+     "F1_mean_pairs": 0.2396255967824303,
+     "F1_micro_pooled": 0.25077720207253884
     },
     "IMPLICIT_ASPECT|overlap": {
      "F1_mean_pairs": 0.11224489795918367,
      "F1_micro_pooled": 0.16
-    },
-    "Bộ đầy đủ|overlap": {
-     "F1_mean_pairs": 0.4499066484531028,
-     "F1_micro_pooled": 0.45803108808290155
-    },
-    "Khía cạnh (cả hai loại)|exact": {
-     "F1_mean_pairs": 0.5360190168671519,
-     "F1_micro_pooled": 0.5383783783783784
-    },
-    "Khía cạnh (cả hai loại)|overlap": {
-     "F1_mean_pairs": 0.7398159697344131,
-     "F1_micro_pooled": 0.7351351351351352
     },
     "ASPECT (tường minh)|overlap": {
      "F1_mean_pairs": 0.7443008164848257,
@@ -16878,33 +16870,41 @@
      "F1_mean_pairs": 0.5072643645597225,
      "F1_micro_pooled": 0.5166666666666667
     },
+    "EVIDENCE|exact": {
+     "F1_mean_pairs": 0.47019418161234844,
+     "F1_micro_pooled": 0.4662983425414365
+    },
     "EVIDENCE|overlap": {
      "F1_mean_pairs": 0.8055284488380451,
      "F1_micro_pooled": 0.8
+    },
+    "Bộ đầy đủ|overlap": {
+     "F1_mean_pairs": 0.4499066484531028,
+     "F1_micro_pooled": 0.45803108808290155
+    },
+    "ASPECT (tường minh)|exact": {
+     "F1_mean_pairs": 0.5558204104578757,
+     "F1_micro_pooled": 0.56
+    },
+    "OPINION|overlap": {
+     "F1_mean_pairs": 0.7921282587514306,
+     "F1_micro_pooled": 0.7904761904761904
+    },
+    "Khía cạnh (cả hai loại)|exact": {
+     "F1_mean_pairs": 0.5360190168671519,
+     "F1_micro_pooled": 0.5383783783783784
     },
     "Liên kết|exact": {
      "F1_mean_pairs": 0.2601005428843703,
      "F1_micro_pooled": 0.26745562130177514
     },
-    "EVIDENCE|exact": {
-     "F1_mean_pairs": 0.47019418161234844,
-     "F1_micro_pooled": 0.4662983425414365
-    },
-    "Bộ đầy đủ|exact": {
-     "F1_mean_pairs": 0.2396255967824303,
-     "F1_micro_pooled": 0.25077720207253884
-    },
     "IMPLICIT_ASPECT|exact": {
      "F1_mean_pairs": 0.11224489795918367,
      "F1_micro_pooled": 0.16
     },
-    "Liên kết|overlap": {
-     "F1_mean_pairs": 0.6955707544400547,
-     "F1_micro_pooled": 0.693491124260355
-    },
-    "ASPECT (tường minh)|exact": {
-     "F1_mean_pairs": 0.5558204104578757,
-     "F1_micro_pooled": 0.56
+    "Khía cạnh (cả hai loại)|overlap": {
+     "F1_mean_pairs": 0.7398159697344131,
+     "F1_micro_pooled": 0.7351351351351352
     }
    },
    "n_full": 50,
@@ -19681,25 +19681,17 @@
     }
    },
    "spans": {
-    "OPINION|overlap": {
-     "F1_mean_pairs": 0.6454165184891354,
-     "F1_micro_pooled": 0.6506024096385542
+    "Liên kết|overlap": {
+     "F1_mean_pairs": 0.5334338535267216,
+     "F1_micro_pooled": 0.5341176470588235
+    },
+    "Bộ đầy đủ|exact": {
+     "F1_mean_pairs": 0.1492824832407341,
+     "F1_micro_pooled": 0.15217391304347827
     },
     "IMPLICIT_ASPECT|overlap": {
      "F1_mean_pairs": 0.4471804448275037,
      "F1_micro_pooled": 0.5142857142857142
-    },
-    "Bộ đầy đủ|overlap": {
-     "F1_mean_pairs": 0.3014628960407632,
-     "F1_micro_pooled": 0.3065217391304348
-    },
-    "Khía cạnh (cả hai loại)|exact": {
-     "F1_mean_pairs": 0.4539278484515999,
-     "F1_micro_pooled": 0.4502994011976048
-    },
-    "Khía cạnh (cả hai loại)|overlap": {
-     "F1_mean_pairs": 0.584828304263617,
-     "F1_micro_pooled": 0.5916167664670658
     },
     "ASPECT (tường minh)|overlap": {
      "F1_mean_pairs": 0.5991560000936464,
@@ -19709,33 +19701,41 @@
      "F1_mean_pairs": 0.3366381437072301,
      "F1_micro_pooled": 0.35180722891566263
     },
+    "EVIDENCE|exact": {
+     "F1_mean_pairs": 0.2709129305281716,
+     "F1_micro_pooled": 0.2746987951807229
+    },
     "EVIDENCE|overlap": {
      "F1_mean_pairs": 0.6725894153627325,
      "F1_micro_pooled": 0.672289156626506
+    },
+    "Bộ đầy đủ|overlap": {
+     "F1_mean_pairs": 0.3014628960407632,
+     "F1_micro_pooled": 0.3065217391304348
+    },
+    "ASPECT (tường minh)|exact": {
+     "F1_mean_pairs": 0.4934730802554341,
+     "F1_micro_pooled": 0.48787878787878786
+    },
+    "OPINION|overlap": {
+     "F1_mean_pairs": 0.6454165184891354,
+     "F1_micro_pooled": 0.6506024096385542
+    },
+    "Khía cạnh (cả hai loại)|exact": {
+     "F1_mean_pairs": 0.4539278484515999,
+     "F1_micro_pooled": 0.4502994011976048
     },
     "Liên kết|exact": {
      "F1_mean_pairs": 0.10814438148362633,
      "F1_micro_pooled": 0.11294117647058824
     },
-    "EVIDENCE|exact": {
-     "F1_mean_pairs": 0.2709129305281716,
-     "F1_micro_pooled": 0.2746987951807229
-    },
-    "Bộ đầy đủ|exact": {
-     "F1_mean_pairs": 0.1492824832407341,
-     "F1_micro_pooled": 0.15217391304347827
-    },
     "IMPLICIT_ASPECT|exact": {
      "F1_mean_pairs": 0.26761569585099,
      "F1_micro_pooled": 0.30857142857142855
     },
-    "Liên kết|overlap": {
-     "F1_mean_pairs": 0.5334338535267216,
-     "F1_micro_pooled": 0.5341176470588235
-    },
-    "ASPECT (tường minh)|exact": {
-     "F1_mean_pairs": 0.4934730802554341,
-     "F1_micro_pooled": 0.48787878787878786
+    "Khía cạnh (cả hai loại)|overlap": {
+     "F1_mean_pairs": 0.584828304263617,
+     "F1_micro_pooled": 0.5916167664670658
     }
    },
    "n_full": 50,
@@ -20010,7 +20010,7 @@
    "kappa_category": 0.8039873882267872,
    "kappa_sentiment": 0.7993346018530483,
    "agree_with_majority": 0.7759197324414716,
-   "issues": 30,
+   "issues": 31,
    "median_seconds": 31.975,
    "total_hours": 4.197655833333333
   },
@@ -20078,7 +20078,7 @@
    "kappa_category": 0.7761334852350077,
    "kappa_sentiment": 0.7972932279091145,
    "agree_with_majority": 0.9063545150501672,
-   "issues": 60,
+   "issues": 62,
    "median_seconds": 42.796,
    "total_hours": 5.973397777777778
   }

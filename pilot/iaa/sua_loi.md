@@ -15,11 +15,11 @@ Một số lỗi là mâu thuẫn giữa hai trường (ví dụ comment_type v�
 - Khía cạnh ẩn: nối relation tới OPINION hoặc EVIDENCE (15.3).
 - Cảm xúc của khía cạnh phải khớp link_sentiment của các OPINION nối với nó (11.3): sửa sentiment hoặc link.
 - comment_type = VIDEO_OPINION: mọi khía cạnh target VIDEO (15.3).
-- dialect_markers và dialect_terms phải khớp nhau và khớp miền của từ (10.11).
+- dialect_markers và dialect_terms phải khớp nhau và khớp miền của từ; từ ghi trong dialect_terms phải chép đúng như trong bình luận (10.11).
 - Khía cạnh ẩn: aspect_text phải nằm trong một vùng EVIDENCE (5.2).
 - question_aspects chỉ điền khi comment_type = QUESTION (15.3).
 
-## T2: 60 lỗi trên 46 câu
+## T2: 62 lỗi trên 47 câu
 
 | comment_id | Lỗi |
 |---|---|
@@ -27,6 +27,7 @@ Một số lỗi là mâu thuẫn giữa hai trường (ví dụ comment_type v�
 | C001250 | A1: khía cạnh ẩn nhưng context_used rỗng<br>A1: khía cạnh ẩn phải có ít nhất một link<br>comment_type = QUESTION thì aspect_sentiment phải rỗng |
 | C004729 | comment_type = QUESTION thì aspect_sentiment phải rỗng |
 | C006066 | A1: khía cạnh ẩn phải có ít nhất một link |
+| C006086 | Từ phương ngữ 'nè' không xuất hiện trong comment_text |
 | C007939 | comment_type = VIDEO_OPINION thì mọi khía cạnh phải có target VIDEO<br>Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là VIDEO_OPINION) |
 | C008165 | comment_type = INFORMATION thì mọi khía cạnh phải neutral<br>Có ý kiến về điểm đến/dịch vụ nên comment_type phải là OPINION (đang là INFORMATION) |
 | C008564 | comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral |
@@ -39,7 +40,7 @@ Một số lỗi là mâu thuẫn giữa hai trường (ví dụ comment_type v�
 | C018725 | A1: khía cạnh ẩn nhưng context_used rỗng |
 | C018737 | A1: khía cạnh ẩn nhưng context_used rỗng |
 | C021433 | A2: khía cạnh ẩn nhưng context_used rỗng |
-| C023353 | dialect_markers = NONE thì dialect_terms phải rỗng |
+| C023353 | Từ phương ngữ 'dziiii' không xuất hiện trong comment_text<br>dialect_markers = NONE thì dialect_terms phải rỗng |
 | C028064 | A1: khía cạnh ẩn nhưng context_used rỗng |
 | C028864 | A1: khía cạnh ẩn nhưng context_used rỗng<br>comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral |
 | C037583 | comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral |
@@ -103,7 +104,7 @@ Một số lỗi là mâu thuẫn giữa hai trường (ví dụ comment_type v�
 | C069334 | A1: khía cạnh ẩn nhưng context_used rỗng |
 | C074175 | A1: sentiment tổng hợp 'neutral' không khớp links ['undetermined']<br>comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral |
 
-## B2: 30 lỗi trên 25 câu
+## B2: 31 lỗi trên 25 câu
 
 | comment_id | Lỗi |
 |---|---|
@@ -114,7 +115,7 @@ Một số lỗi là mâu thuẫn giữa hai trường (ví dụ comment_type v�
 | C006086 | A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại |
 | C007939 | A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại<br>A3: khía cạnh ẩn nhưng context_used rỗng |
 | C008564 | A3: VIDEO_QUALITY phải đi với target VIDEO và ngược lại<br>A3: khía cạnh ẩn nhưng context_used rỗng |
-| C008620 | A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại |
+| C008620 | Từ phương ngữ 'ba' không xuất hiện trong comment_text<br>A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại |
 | C009284 | A1: khía cạnh ẩn nhưng context_used rỗng |
 | C009534 | A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại |
 | C010884 | comment_type = QUESTION thì aspect_sentiment phải rỗng |

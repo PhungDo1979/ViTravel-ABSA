@@ -35,8 +35,10 @@ import argparse
 import csv
 import json
 import os
+import re
 import statistics
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from itertools import combinations
 
@@ -192,6 +194,10 @@ def schema_issues(task, ann, video_ids):
     check_label_record(rec, rep)
     check_consistency(rec, meta, rep)
     check_meta(meta, rep, video_ids or {meta["video_id"]})
+    low = unicodedata.normalize("NFC", rec["comment_text"]).lower()  # như vòng chính của validate_absa.py
+    for t in meta.get("dialect_terms") or []:
+        if isinstance(t, str) and not re.search(r"(?<!\w)" + re.escape(t.lower()) + r"(?!\w)", low):
+            rep.error("comments_meta", meta["comment_id"], "10.11", f"Từ phương ngữ {t!r} không xuất hiện trong comment_text")
     return [(i["level"], f"validator_{i['rule']}" if i["level"] == "ERROR" else "validator_warn",
              f"[{i['rule']}] {i['message']}") for i in rep.items]
 

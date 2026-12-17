@@ -40,6 +40,7 @@ B2,C007939,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target
 B2,C007939,ERROR,validator_15.3,[15.3] A3: khía cạnh ẩn nhưng context_used rỗng
 B2,C008564,ERROR,validator_15.3,[15.3] A3: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
 B2,C008564,ERROR,validator_15.3,[15.3] A3: khía cạnh ẩn nhưng context_used rỗng
+B2,C008620,ERROR,validator_10.11,[10.11] Từ phương ngữ 'ba' không xuất hiện trong comment_text
 B2,C008620,ERROR,validator_15.3,[15.3] A1: VIDEO_QUALITY phải đi với target VIDEO và ngược lại
 B2,C008620,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['ba']
 B2,C008805,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['mấy má']
@@ -182,6 +183,7 @@ T2,C001250,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn phải có ít nh�
 T2,C001250,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
 T2,C004729,ERROR,validator_15.3,[15.3] comment_type = QUESTION thì aspect_sentiment phải rỗng
 T2,C006066,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn phải có ít nhất một link
+T2,C006086,ERROR,validator_10.11,[10.11] Từ phương ngữ 'nè' không xuất hiện trong comment_text
 T2,C006241,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['nhen']
 T2,C006341,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['chài ai']
 T2,C006695,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['á']
@@ -214,6 +216,7 @@ T2,C018725,WARN,thuoc_tinh_sai_vung,OPINION 'Phải xách mông lên và đi th�
 T2,C018737,ERROR,validator_15.3,[15.3] A1: khía cạnh ẩn nhưng context_used rỗng
 T2,C021433,ERROR,validator_15.3,[15.3] A2: khía cạnh ẩn nhưng context_used rỗng
 T2,C021433,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trụng', 'nước lèo', 'dơ']"
+T2,C023353,ERROR,validator_10.11,[10.11] Từ phương ngữ 'dziiii' không xuất hiện trong comment_text
 T2,C023353,ERROR,validator_10.11,[10.11] dialect_markers = NONE thì dialect_terms phải rỗng
 T2,C023353,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['dziiii']
 T2,C023363,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['bữa', 'lụm']"
