@@ -17,8 +17,8 @@ Theo `MASTER_PLAN.md` mục 4. Chạy lại `iaa.py` sau khi nhóm sửa lỗi; 
 
 | Tiêu chí | Ngưỡng | Bằng chứng | Kết quả | Việc làm lại, người làm, hạn | NT |
 |---|---|---|---|---|---|
-| Nghiệm thu gán thử (14.4): κ target, category, sentiment | ≥ 0,60; mục tiêu 0,80 | `pilot/iaa/report.md` (16/12: 0,771 / 0,768 / 0,771) | | | |
-| Lỗi schema pilot | 0 ERROR | `pilot/iaa/issues.csv` sau khi sửa (16/12: 168 ERROR) | | | |
+| Nghiệm thu gán thử (14.4): κ target, category, sentiment | ≥ 0,60; mục tiêu 0,80 | `pilot/iaa/report.md` (18/12: 0,772 / 0,779 / 0,842; 16/12: 0,771 / 0,768 / 0,771) | | | |
+| Lỗi schema pilot | 0 ERROR | `pilot/iaa/issues.csv` sau khi sửa (18/12: 10 ERROR; 16/12: 168 ERROR) | | | |
 | Đáp án 150 câu đã duyệt | 150/150, câu tranh chấp đã quyết | `pilot/exports/KEY.json`, `pilot/key/key_plan.csv` | | | |
 | Sát hạch từng người (13.5) | κ target, category, polarity và F1 span ≥ 0,70 so với đáp án | `pilot/sat_hach/report.md` mục Sát hạch | | | |
 | Hướng dẫn v1.4 | đã khóa, có lịch sử phiên bản | `docs/v1.4_de_xuat.md` → bản v1.4 | | | |
