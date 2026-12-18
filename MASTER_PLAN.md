@@ -9,7 +9,7 @@ Master timeline (sơ đồ phụ thuộc, lịch tuần, mốc): repo [`master-p
 | Thứ tự | Nguồn | Quy định điều gì |
 |---|---|---|
 | 1 | [Dàn ý Paper 1](docs/Dan_y_paper1.md) | Nội dung bài, bảng, chỉ số, nơi đăng |
-| 2 | Hướng dẫn gán nhãn v1.3 (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx`), sắp thành v1.4 | Quy mô, lấy mẫu, quy trình gán, IAA, benchmark, phát hành. Dàn ý dẫn về các mục này |
+| 2 | Hướng dẫn gán nhãn v1.3 (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx`). Bản v1.4 (dự thảo, khóa 22/12): `docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và bản `.md` cùng tên, dựng bằng `scripts/build_guideline_v14.py` | Quy mô, lấy mẫu, quy trình gán, IAA, benchmark, phát hành. Dàn ý dẫn về các mục này |
 | 3 | Bản thảo `docs/Paper1_draft_v0.1_LRE.docx` | Câu chữ của bài; sửa theo 1 và 2 |
 
 Số liệu: chỉ dùng snapshot khóa **09/12** (`meta/qc_log.md` có hash, `meta/cleaning_stats.csv`) và kết quả chạy script (`pilot/iaa/`, `validate_absa.py --stats`).
@@ -102,7 +102,7 @@ Còn lại, cần người:
 | 2 | Gặp T1 (29% câu có khía cạnh) và B2 (58%) | CN | 17/12 | — |
 | 3 | Import `tasks_key_review.json` vào một dự án Label Studio; duyệt 41 câu tranh chấp (lọc `key_contested = Y`), bấm Submit cả 150 câu; Export → `pilot/exports/KEY.json` | CN | 18/12 | — |
 | 4 | Duyệt `clean/s6b_phuquoc.md`, nhận tới **8 video** ≥ 10/20; sửa `meta/candidates.csv` (data_tier = GOLD), chạy `finalize`, `report`, `log`, rồi `split_gold.py --add-new` | người được CN giao | 18/12 | — |
-| 5 | Họp: chốt `docs/v1.4_de_xuat.md` (ngưỡng F1 sát hạch đã chốt: chồng lấn) | CN, 6 người gán | 19/12 | 3 |
+| 5 | Họp: chốt v1.4 (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`), duyệt các điểm chờ C1–C4 trong mục Phiên bản 1.4 (ngưỡng F1 sát hạch đã chốt: chồng lấn). Chỉ gửi file cho nhóm sau khi đã thu export sửa lỗi (việc 1) | CN, 6 người gán | 19/12 | 3 |
 | 6 | Sát hạch: `iaa.py pilot/exports/*.json --only pilot/key/sat_hach_ids.txt --videos meta/videos.jsonl --out pilot/sat_hach` | CN | 20/12 | 1, 3, 5 |
 | 7 | Bộ lọc train bằng LLM: chốt mô hình (nghiêng về mô hình mở nhỏ trên Colab), đo trên pilot, hạn trước 01/01. Bộ lọc từ khóa thử trên pilot chỉ đạt 62% câu có khía cạnh khi giữ 30% câu, chưa đủ mức 64–83% | CN | trước 01/01 | chọn mô hình |
 | 8 | Gửi `docs/tom_tat_gui_thay.md` cho thầy | CN | 20/12 | 5 |
