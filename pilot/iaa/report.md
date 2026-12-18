@@ -9,25 +9,25 @@ Thống kê trước phân xử. Cách tính: xem đầu `scripts/iaa.py`. κ `n
 
 | Chỉ số | Giá trị | Kết luận |
 |---|---:|---|
-| κ target (Cohen TB theo cặp) | 0.771 | trên mức tối thiểu 0,60 |
-| κ aspect_category (Cohen TB theo cặp) | 0.768 | trên mức tối thiểu 0,60 |
-| κ sentiment (khía cạnh) (Cohen TB theo cặp) | 0.771 | trên mức tối thiểu 0,60 |
-| F1 span khía cạnh, khớp chính xác | 0.465 | báo cáo, mục 14.2 |
-| F1 span khía cạnh, chồng lấn | 0.623 | báo cáo, mục 14.2 |
-| F1 span ý kiến, chồng lấn | 0.681 | báo cáo, mục 14.2 |
-| F1 bộ đầy đủ, khớp chính xác | 0.205 | tham chiếu: ACOS 0,759; MEMD-ABSA 0,685 |
+| κ target (Cohen TB theo cặp) | 0.772 | trên mức tối thiểu 0,60 |
+| κ aspect_category (Cohen TB theo cặp) | 0.779 | trên mức tối thiểu 0,60 |
+| κ sentiment (khía cạnh) (Cohen TB theo cặp) | 0.842 | đạt mục tiêu 0,80 |
+| F1 span khía cạnh, khớp chính xác | 0.471 | báo cáo, mục 14.2 |
+| F1 span khía cạnh, chồng lấn | 0.627 | báo cáo, mục 14.2 |
+| F1 span ý kiến, chồng lấn | 0.682 | báo cáo, mục 14.2 |
+| F1 bộ đầy đủ, khớp chính xác | 0.211 | tham chiếu: ACOS 0,759; MEMD-ABSA 0,685 |
 
 ## Trường cấp bình luận
 
 | Trường | Fleiss κ | Cohen κ TB (min–max) | κ gộp cặp | Nhất trí cặp | Nhất trí tuyệt đối |
 |---|---:|---:|---:|---:|---:|
-| Có khía cạnh | 0.605 | 0.610 (0.429–0.751) | 0.605 | 81.0% | 176/299 |
-| comment_type | 0.624 | 0.626 (0.487–0.730) | 0.624 | 75.9% | 148/299 |
+| Có khía cạnh | 0.603 | 0.610 (0.424–0.742) | 0.604 | 81.1% | 177/299 |
+| comment_type | 0.648 | 0.651 (0.489–0.748) | 0.648 | 77.6% | 158/299 |
 | sarcasm | 0.035 | 0.017 (-0.006–0.218) | 0.038 | 98.9% | 290/299 |
-| dialect_markers | 0.285 | 0.248 (-0.012–0.482) | 0.285 | 90.5% | 239/299 |
-| context_used | 0.216 | 0.193 (-0.018–0.479) | 0.220 | 90.6% | 235/299 |
-| question_aspects | 0.662 | 0.662 (0.526–0.763) | 0.662 | 95.9% | 278/299 |
-| status (cần phân xử) | 0.058 | 0.068 (-0.046–0.288) | 0.061 | 84.1% | 183/299 |
+| dialect_markers | 0.304 | 0.268 (-0.011–0.492) | 0.304 | 90.6% | 239/299 |
+| context_used | 0.278 | 0.290 (0.097–0.427) | 0.279 | 88.0% | 221/299 |
+| question_aspects | 0.659 | 0.659 (0.558–0.717) | 0.659 | 95.9% | 279/299 |
+| status (cần phân xử) | 0.057 | 0.067 (-0.046–0.282) | 0.060 | 84.0% | 182/299 |
 
 ## Thuộc tính trên khía cạnh / ý kiến đã căn chỉnh
 
@@ -35,35 +35,35 @@ category, nhóm, tường minh/ẩn: ghép theo span chồng lấn. target, sent
 
 | Trường | Cohen κ TB (min–max) | κ gộp cặp | Nhất trí | Số cặp đã căn chỉnh |
 |---|---:|---:|---:|---:|
-| aspect_category | 0.768 (0.611–0.853) | 0.780 | 79.4% | 1480 |
-| category (nhóm cấp cao) | 0.774 (0.607–0.858) | 0.785 | 80.3% | 1480 |
-| target | 0.771 (0.577–0.942) | 0.789 | 84.9% | 1207 |
-| sentiment (khía cạnh) | 0.771 (0.534–0.931) | 0.804 | 92.4% | 1207 |
-| link_sentiment (ý kiến) | 0.870 (0.667–1.000) | 0.875 | 97.3% | 1425 |
-| Tường minh / ẩn | 0.815 (0.556–1.000) | 0.847 | 96.8% | 1480 |
+| aspect_category | 0.779 (0.642–0.853) | 0.790 | 80.4% | 1455 |
+| category (nhóm cấp cao) | 0.786 (0.643–0.858) | 0.796 | 81.3% | 1455 |
+| target | 0.772 (0.570–0.941) | 0.792 | 85.0% | 1195 |
+| sentiment (khía cạnh) | 0.842 (0.659–0.931) | 0.859 | 94.6% | 1194 |
+| link_sentiment (ý kiến) | 0.913 (0.842–1.000) | 0.908 | 98.1% | 1397 |
+| Tường minh / ẩn | 0.823 (0.581–1.000) | 0.849 | 97.3% | 1455 |
 
 ## Span, bộ đầy đủ và liên kết (F1 theo cặp)
 
 | Thành phần | F1 chính xác (TB cặp) | F1 chồng lấn (TB cặp) | F1 chính xác (gộp) | F1 chồng lấn (gộp) |
 |---|---:|---:|---:|---:|
-| ASPECT (tường minh) | 0.501 | 0.637 | 0.496 | 0.629 |
-| IMPLICIT_ASPECT | 0.207 | 0.382 | 0.223 | 0.397 |
-| Khía cạnh (cả hai loại) | 0.465 | 0.623 | 0.461 | 0.615 |
-| OPINION | 0.414 | 0.681 | 0.423 | 0.683 |
-| EVIDENCE | 0.368 | 0.672 | 0.363 | 0.661 |
-| Bộ đầy đủ | 0.205 | 0.369 | 0.214 | 0.375 |
-| Liên kết | 0.181 | 0.583 | 0.187 | 0.584 |
+| ASPECT (tường minh) | 0.499 | 0.638 | 0.496 | 0.631 |
+| IMPLICIT_ASPECT | 0.212 | 0.385 | 0.225 | 0.389 |
+| Khía cạnh (cả hai loại) | 0.471 | 0.627 | 0.466 | 0.617 |
+| OPINION | 0.414 | 0.682 | 0.424 | 0.683 |
+| EVIDENCE | 0.372 | 0.674 | 0.366 | 0.662 |
+| Bộ đầy đủ | 0.211 | 0.386 | 0.219 | 0.390 |
+| Liên kết | 0.185 | 0.592 | 0.191 | 0.592 |
 
 ## Theo điểm đến
 
 | Điểm đến | Câu | Fleiss κ có khía cạnh | Fleiss κ comment_type | κ category | κ target | κ sentiment | F1 khía cạnh chồng lấn | F1 bộ chính xác |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| CANTHO | 49 | 0.503 | 0.579 | 0.795 | 0.625 | 0.880 | 0.576 | 0.230 |
-| DALAT | 50 | 0.498 | 0.567 | 0.855 | 0.886 | 0.766 | 0.532 | 0.254 |
-| HALONG | 50 | 0.651 | 0.644 | 0.650 | 0.729 | 0.681 | 0.663 | 0.166 |
-| NHATRANG | 50 | 0.582 | 0.584 | 0.734 | 0.827 | 0.792 | 0.611 | 0.193 |
-| PHUQUOC | 50 | 0.815 | 0.775 | 0.781 | 0.726 | 0.695 | 0.740 | 0.240 |
-| SAPA | 50 | 0.553 | 0.544 | 0.718 | 0.740 | 0.766 | 0.585 | 0.149 |
+| CANTHO | 49 | 0.480 | 0.570 | 0.799 | 0.619 | 0.893 | 0.570 | 0.228 |
+| DALAT | 50 | 0.509 | 0.573 | 0.865 | 0.906 | 0.828 | 0.548 | 0.285 |
+| HALONG | 50 | 0.650 | 0.652 | 0.643 | 0.725 | 0.744 | 0.672 | 0.170 |
+| NHATRANG | 50 | 0.589 | 0.657 | 0.736 | 0.827 | 0.790 | 0.618 | 0.197 |
+| PHUQUOC | 50 | 0.815 | 0.836 | 0.821 | 0.724 | 0.873 | 0.741 | 0.243 |
+| SAPA | 50 | 0.544 | 0.547 | 0.724 | 0.746 | 0.880 | 0.579 | 0.151 |
 
 ## Theo người gán
 
@@ -71,23 +71,23 @@ Mỗi cột κ/F1 là trung bình của người đó với từng người còn
 
 | Người | Câu | Tỷ lệ có khía cạnh | Số khía cạnh | Xin phân xử | Trùng đa số (có khía cạnh) | κ có khía cạnh | κ comment_type | κ category | κ sentiment | F1 khía cạnh chồng lấn | F1 bộ chính xác | Lỗi cấu trúc | Trung vị giây/câu | Tổng giờ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| B1 | 299 | 38.5% | 152 | 59 | 90.6% | 0.661 | 0.682 | 0.763 | 0.810 | 0.669 | 0.232 | 2 | 64.5 | 12.44 |
-| B2 | 299 | 57.9% | 293 | 8 | 77.6% | 0.533 | 0.592 | 0.804 | 0.799 | 0.549 | 0.225 | 31 | 32.0 | 4.2 |
-| N1 | 299 | 34.1% | 125 | 1 | 88.3% | 0.633 | 0.637 | 0.800 | 0.755 | 0.643 | 0.210 | 26 | 43.4 | 10.55 |
-| N2 | 299 | 37.5% | 134 | 72 | 83.9% | 0.600 | 0.649 | 0.795 | 0.837 | 0.636 | 0.218 | 4 | 5.9 | 0.52 |
-| T1 | 299 | 28.8% | 100 | 16 | 84.3% | 0.571 | 0.578 | 0.669 | 0.630 | 0.565 | 0.111 | 43 | 16.8 | 15.13 |
-| T2 | 299 | 43.1% | 159 | 11 | 90.6% | 0.663 | 0.619 | 0.776 | 0.797 | 0.676 | 0.235 | 62 | 42.8 | 5.97 |
+| B1 | 299 | 38.5% | 152 | 60 | 90.3% | 0.662 | 0.700 | 0.775 | 0.845 | 0.674 | 0.237 | 0 | 64.5 | 13.0 |
+| B2 | 299 | 57.9% | 290 | 8 | 75.9% | 0.521 | 0.598 | 0.816 | 0.853 | 0.548 | 0.229 | 6 | 32.6 | 4.75 |
+| N1 | 299 | 33.4% | 121 | 1 | 88.3% | 0.640 | 0.662 | 0.802 | 0.841 | 0.647 | 0.217 | 0 | 43.4 | 11.7 |
+| N2 | 299 | 37.5% | 134 | 72 | 83.9% | 0.604 | 0.659 | 0.800 | 0.893 | 0.640 | 0.219 | 0 | 5.9 | 0.54 |
+| T1 | 299 | 28.4% | 98 | 16 | 83.9% | 0.574 | 0.604 | 0.695 | 0.751 | 0.574 | 0.122 | 1 | 16.8 | 15.55 |
+| T2 | 299 | 40.1% | 148 | 11 | 89.3% | 0.657 | 0.681 | 0.787 | 0.868 | 0.678 | 0.243 | 3 | 44.0 | 6.25 |
 
 ## Nhầm lẫn thường gặp (mục 14.3)
 
 Đếm theo cặp người (6 người = 15 cặp, nên một câu có thể được đếm nhiều lần), sau căn chỉnh.
 
-- **aspect_category**: OVERALL ↔ SCENERY (50); ATTRACTION ↔ SCENERY (40); ACCOMMODATION ↔ SCENERY (32); CLEANLINESS ↔ ENVIRONMENT (13); ATTRACTION ↔ CLEANLINESS (13); ENVIRONMENT ↔ SCENERY (10); ATTRACTION ↔ OVERALL (7); LOCATION ↔ OVERALL (7)
-- **target**: DESTINATION ↔ SERVICE (164); DESTINATION ↔ VIDEO (1)
-- **sentiment (khía cạnh)**: neutral ↔ positive (36); negative ↔ positive (16); positive ↔ undetermined (9); negative ↔ neutral (9); negative ↔ undetermined (4); mixed ↔ positive (4); neutral ↔ undetermined (3); mixed ↔ negative (2)
-- **link_sentiment (ý kiến)**: negative ↔ undetermined (16); positive ↔ undetermined (12); negative ↔ positive (9)
-- **comment_type**: OPINION ↔ OTHER (404); OTHER ↔ VIDEO_OPINION (216); INFORMATION ↔ OTHER (206); OTHER ↔ QUESTION (93); OPINION ↔ VIDEO_OPINION (70); INFORMATION ↔ OPINION (34); OPINION ↔ QUESTION (30); INFORMATION ↔ QUESTION (14)
-- **Tường minh / ẩn**: ASPECT ↔ IMPLICIT_ASPECT (42)
+- **aspect_category**: OVERALL ↔ SCENERY (50); ATTRACTION ↔ SCENERY (42); ACCOMMODATION ↔ SCENERY (32); ATTRACTION ↔ CLEANLINESS (13); CLEANLINESS ↔ ENVIRONMENT (12); ENVIRONMENT ↔ SCENERY (10); ATTRACTION ↔ OVERALL (7); LOCATION ↔ OVERALL (7)
+- **target**: DESTINATION ↔ SERVICE (162)
+- **sentiment (khía cạnh)**: neutral ↔ positive (28); negative ↔ positive (7); negative ↔ neutral (7); negative ↔ undetermined (6); positive ↔ undetermined (5); mixed ↔ positive (4); mixed ↔ negative (2); neutral ↔ undetermined (1)
+- **link_sentiment (ý kiến)**: positive ↔ undetermined (10); negative ↔ undetermined (10); negative ↔ positive (7)
+- **comment_type**: OPINION ↔ OTHER (398); OTHER ↔ VIDEO_OPINION (208); INFORMATION ↔ OTHER (206); OTHER ↔ QUESTION (94); OPINION ↔ QUESTION (30); INFORMATION ↔ OPINION (26); OPINION ↔ VIDEO_OPINION (16); INFORMATION ↔ QUESTION (11)
+- **Tường minh / ẩn**: ASPECT ↔ IMPLICIT_ASPECT (35)
 
 ## Lỗi cấu trúc
 
@@ -97,15 +97,14 @@ Chi tiết trong `issues.csv`. Sửa trong Label Studio rồi xuất lại; `abs
 
 | Mức | Mã lỗi | Số lần | Số lượt gán | Theo người |
 |---|---|---:|---:|---|
-| ERROR | validator_15.3 | 125 | 108 | B1 2, B2 28, N1 14, N2 3, T1 27, T2 51 |
-| ERROR | validator_11.3 | 18 | 18 | B2 1, N1 3, T1 10, T2 4 |
-| ERROR | validator_9.2 | 12 | 12 | B2 1, N1 2, T1 6, T2 3 |
-| ERROR | validator_10.11 | 10 | 7 | B2 1, N1 4, N2 1, T2 4 |
-| ERROR | validator_5.2 | 3 | 3 | N1 3 |
+| ERROR | validator_15.3 | 5 | 5 | B2 3, T1 1, T2 1 |
+| ERROR | validator_10.11 | 3 | 3 | B2 1, T2 2 |
+| ERROR | thieu_aspect_sentiment | 1 | 1 | B2 1 |
+| ERROR | export_that_bai | 1 | 1 | B2 1 |
 | WARN | validator_warn | 75 | 75 | B1 14, B2 17, N1 7, N2 5, T1 1, T2 31 |
 | WARN | phan_xu_thieu_ghi_chu | 15 | 15 | T1 15 |
-| WARN | question_thieu_question_aspects | 12 | 12 | B1 8, N1 1, N2 1, T2 2 |
+| WARN | question_thieu_question_aspects | 11 | 11 | B1 8, N2 1, T2 2 |
 | WARN | thuoc_tinh_sai_vung | 5 | 2 | B1 1, T2 4 |
-| WARN | evidence_khong_lien_ket | 1 | 1 | T1 1 |
+| WARN | evidence_khong_lien_ket | 2 | 2 | T1 1, T2 1 |
 
 Ưu tiên phân xử: `disagreements.csv` xếp theo điểm bất đồng (chia đôi có/không khía cạnh, lệch category, lệch comment_type, số người xin phân xử).

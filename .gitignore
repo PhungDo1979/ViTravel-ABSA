@@ -17,3 +17,6 @@ screening/ViTravel_S5*.xlsx
 
 # danh sách phân xử chứa văn bản bình luận: giữ local hoặc Drive
 pilot/iaa/disagreements.csv
+
+# cấu hình Claude Code cá nhân (đường dẫn máy riêng)
+.claude/
