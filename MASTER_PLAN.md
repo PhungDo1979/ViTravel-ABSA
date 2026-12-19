@@ -1,4 +1,4 @@
-# MASTER PLAN ViTravel-ABSA · Paper 1 · cập nhật 18/12/2026
+# MASTER PLAN ViTravel-ABSA · Paper 1 · cập nhật 19/12/2026
 
 Mục tiêu 1: bộ dữ liệu GOLD, benchmark và Paper 1 nộp *Language Resources and Evaluation* ngày **25/03/2027**, hạn cứng **31/03/2027**. Đây là kế hoạch duy nhất còn hiệu lực. Mọi việc phải khớp với hai nguồn quy định ở mục 0. Gặp chỗ lệch thì ghi vào mục 7, không tự đặt quy trình mới.
 
@@ -71,15 +71,15 @@ Quy tắc lọc train (MH làm, CN duyệt):
 - Trong nhóm có khía cạnh: đặt trần cho câu chỉ có VIDEO_QUALITY ở gần tỷ lệ tự nhiên; ưu tiên câu negative, câu có mã hiếm, câu có nhiều khía cạnh.
 - Tỷ lệ câu train có khía cạnh cần đạt (đã cộng 5 điểm dự phòng): Đà Lạt 64%, Phú Quốc 66%, Nha Trang 72%, Sa Pa 75%, Cần Thơ 81%, Hạ Long 83%.
 
-## 3. Hiện trạng ngày 18/12
+## 3. Hiện trạng ngày 19/12
 
 - Dữ liệu khóa 09/12: **202.556** câu thô, **197.531** câu sạch; **196** video GOLD (kho 67.553 câu, còn 20.986 sau trần 150/video) và 1.299 video POOL. QC sai 2,2% ở phần bị loại, 2,5% ở phần được giữ.
 - Pilot 300 câu: đủ 1.794 lượt gán (không tính câu ví dụ C036362).
   - Số đo lại 18/12 trên export đã sửa lỗi (16/12 trong ngoặc):
   - r = 39% (40%), m = 1,34 (1,34). Ước tính số khía cạnh ở mục 2 không đổi.
-  - κ target / category / sentiment = 0,772 / 0,779 / **0,842** (0,771 / 0,768 / 0,771): sentiment đạt mục tiêu 0,80; target và category trên mức tối thiểu 0,60, chưa tới 0,80 (mục 14.4).
+  - κ target / category / sentiment = 0,772 / 0,778 / **0,842** (0,771 / 0,768 / 0,771): sentiment đạt mục tiêu 0,80; target và category trên mức tối thiểu 0,60, chưa tới 0,80 (mục 14.4).
   - F1 span khía cạnh 0,471 (chính xác) và 0,627 (chồng lấn) (0,465 / 0,623): lệch chủ yếu ở ranh giới span.
-  - Lỗi schema: còn **10 ERROR trên 9 câu** (B2 6, T2 3, T1 1), từ 168 ngày 16/12. Danh sách: `pilot/iaa/sua_loi.md`.
+  - Lỗi schema: **0 ERROR** (19/12), từ 168 ngày 16/12, 10 sáng 18/12, 1 tối 18/12. Danh sách: `pilot/iaa/sua_loi.md`.
 - Hướng dẫn v1.4: đã có dự thảo (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và `.md`), gồm quy tắc ranh giới span, gán kép 10%, 4 điểm chờ duyệt C1–C4. Khóa 22/12.
 - Chưa có: tập đáp án `pilot/exports/KEY.json` và sát hạch từng người (mục 13.5), bộ lọc train, code benchmark (P5).
 
@@ -97,12 +97,14 @@ Quy tắc lọc train (MH làm, CN duyệt):
 - [x] Bản thảo: "three seeds" → "five seeds".
 - [x] 18/12: dự thảo hướng dẫn v1.4 (`scripts/build_guideline_v14.py` dựng `.docx` và `.md`), 4 điểm chờ C1–C4.
 - [x] 18/12: thu export đã sửa lỗi, chạy lại `iaa.py`: 168 → 10 ERROR; cập nhật `pilot/iaa/` và `sua_loi.md`.
+- [x] 18/12 tối: B2, T1, T2 sửa lần hai, chạy lại `iaa.py`: 10 → 1 ERROR (T1, T2 hết lỗi); κ không đổi đáng kể.
+- [x] 19/12: sửa câu cuối B2 C008620 trong `pilot/exports/B2.json` (thêm OPINION và relation, mục 11.3), chạy lại `iaa.py`: **0 ERROR**. B2 cần sửa y như vậy trên Label Studio.
 
 Còn lại, cần người:
 
 | # | Việc | Ai | Hạn | Phụ thuộc |
 |---|---|---|---|---|
-| 1 | Sửa nốt 10 ERROR trên 9 câu theo `pilot/iaa/sua_loi.md` (B2, T2, T1); CN export lại và chạy lại `iaa.py` tới khi hết ERROR. Lần 1 (168 lỗi) đã xong 18/12 | B2, T2, T1, CN | 19/12, trước họp | — |
+| 1 | ~~Sửa lỗi schema~~ Xong 19/12: 168 → 10 → 1 → 0 ERROR. Còn: B2 sửa C008620 trên Label Studio cho khớp export (xem `pilot/iaa/sua_loi.md`) | B2 | 19/12, trước họp | — |
 | 2 | Gặp T1 (29% câu có khía cạnh) và B2 (58%) | CN | 17/12 | — |
 | 3 | Import `tasks_key_review.json` vào một dự án Label Studio; duyệt 41 câu tranh chấp (lọc `key_contested = Y`), bấm Submit cả 150 câu; Export → `pilot/exports/KEY.json` | CN | 18/12 | — |
 | 4 | Duyệt `clean/s6b_phuquoc.md`, nhận tới **8 video** ≥ 10/20; sửa `meta/candidates.csv` (data_tier = GOLD), chạy `finalize`, `report`, `log`, rồi `split_gold.py --add-new` | người được CN giao | 18/12 | — |
@@ -120,7 +122,7 @@ Còn lại, cần người:
 
 | Hạn | Việc | Người | Đầu ra | Căn cứ |
 |---|---|---|---|---|
-| 17–19/12 | Sửa lỗi trong `pilot/iaa/issues.csv` trên Label Studio, export lại, chạy lại `iaa.py` cho tới khi hết ERROR (18/12: còn 10) | 6 người gán | `pilot/exports/` mới | 14.4 |
+| 17–19/12 | Sửa lỗi trong `pilot/iaa/issues.csv` trên Label Studio, export lại, chạy lại `iaa.py` cho tới khi hết ERROR (xong 19/12: 0 ERROR) | 6 người gán | `pilot/exports/` mới | 14.4 |
 | 17/12 | Gặp riêng T1 và B2 về cách xác định khía cạnh | CN | Ghi chú | 13.5 |
 | 17–19/12 | Phân xử **150 câu pilot thành đáp án**: 100 câu sát hạch (khoảng 17 câu/điểm đến, gồm các ca bất đồng nhiều nhất trong `disagreements.csv`) và 50 câu đào tạo | CN, cả nhóm họp ca khó | `pilot/exports/KEY.json` | 13.3, 13.5 |
 | 20/12 | **Sát hạch từng người** so với đáp án: dùng luôn nhãn pilot đã có của 6 người (không gán thêm), `iaa.py pilot/exports/*.json` có thêm KEY.json, đọc các cặp KEY~người. Đạt khi κ target, category, polarity ≥ 0,70 và F1 span ≥ 0,70 | CN | Bảng đạt/chưa đạt | 13.5 |

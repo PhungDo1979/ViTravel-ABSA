@@ -5,7 +5,7 @@ Paper 1 (bộ dữ liệu và benchmark) dự kiến nộp *Language Resources a
 ## Hiện trạng
 
 - Dữ liệu khóa 09/12: 202.556 bình luận thô, 197.531 giữ lại, 6 điểm đến, 196 video GOLD và 1.299 video POOL.
-- Pilot 300 câu, 6 người gán độc lập, đo lại 18/12 sau khi sửa lỗi schema: κ target, category, sentiment lần lượt 0,772, 0,779, 0,842. Cả ba vượt mức tối thiểu 0,60; sentiment đạt mục tiêu 0,80 của hướng dẫn, target và category chưa (mục 14.4). F1 span khía cạnh là 0,47 nếu tính khớp chính xác và 0,63 nếu tính chồng lấn; phần lớn lệch do một người khoanh span rộng hơn người kia. Dự thảo hướng dẫn v1.4 thêm quy tắc ranh giới span (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`).
+- Pilot 300 câu, 6 người gán độc lập, đo lại 18/12 sau khi sửa lỗi schema: κ target, category, sentiment lần lượt 0,772, 0,778, 0,842. Cả ba vượt mức tối thiểu 0,60; sentiment đạt mục tiêu 0,80 của hướng dẫn, target và category chưa (mục 14.4). F1 span khía cạnh là 0,47 nếu tính khớp chính xác và 0,63 nếu tính chồng lấn; phần lớn lệch do một người khoanh span rộng hơn người kia. Dự thảo hướng dẫn v1.4 thêm quy tắc ranh giới span (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`).
 - Tỷ lệ câu có khía cạnh r = 39%, trung bình m = 1,34 khía cạnh mỗi câu có khía cạnh.
 
 ## Năm điểm xin thầy cho ý kiến
