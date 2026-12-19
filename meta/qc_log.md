@@ -174,3 +174,11 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
     |---|---:|---|
     | `meta/videos.jsonl` | 1.495 (227 GOLD) | `a9c13412106a9f29306d8283a2be919fddcdda57370fe1c14cdd5fb3e84d0649` |
     | `meta/split/videos_split.csv` | 227 video | `8d12db9ee43b20e5f4e8514db4d79e9bdcfee551791e308378b2dd828f3ed5cd` |
+
+### S8 Tính lại theo cách chọn câu trong video, 19/12/2026
+
+- Ước lượng ở mục S7 giả sử mỗi video train góp 150 câu **rút ngẫu nhiên**. Quy tắc 2.4.5 chỉ giới hạn tối đa 150 câu GOLD mỗi video; test, dev rút ngẫu nhiên nhưng train được lọc. Bộ lọc chấm hết bình luận của video train rồi giữ tối đa 150 câu tốt nhất, nên video lớn góp min(150, tỷ lệ × n) câu có khía cạnh chứ không phải tỷ lệ × 150.
+- Chấm thêm 20 câu ở 5 video train lớn nhất của Cần Thơ, 30 câu ở 9 video POOL ≥ 300 bình luận của Phú Quốc (`clean/s8_video_lon.md`, seed `S8{video_id}`). Cần Thơ: V169 10/40, V184 8/40; V188 1/40, V208 0–1/40, V204 0/40 (video thử thách, gần như không có khía cạnh). Phú Quốc POOL: V1150 5/30, V1133 9/30, V1162 6/30, V1203 11/30 (phần lớn là VIDEO_QUALITY ở V1133, V1162, V1203); V1208 9/30 nhưng toàn VIDEO_QUALITY; V1217, V1207, V1163, V1144 0–2/30.
+- Tỷ lệ từng video kéo về tỷ lệ điểm đến (tương đương 4 câu mẫu) cho bớt nhiễu. Ước lượng tổng khía cạnh GOLD (train + 750 câu test/dev), độ phủ bộ lọc 100% / 85%: Cần Thơ 2.040 / 1.850; Phú Quốc 1.980 / 1.760; Sa Pa 2.630 / 2.630; Hạ Long 2.470 / 2.280; Nha Trang 2.590 / 2.350; Đà Lạt 3.060 / 2.830. Thay cho các số trần ở mục S7.
+- Chưa tính trần câu chỉ có VIDEO_QUALITY trong quy tắc lọc train; trần này làm giảm phần đóng góp của các video có nhiều bình luận khen chê video.
+- 381 ứng viên Cần Thơ chưa sàng lọc trong `candidates.csv` gần như toàn video shorts dưới 50 bình luận, không dùng được.

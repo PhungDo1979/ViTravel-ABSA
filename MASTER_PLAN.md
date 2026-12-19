@@ -103,7 +103,8 @@ Quy tắc lọc train (MH làm, CN duyệt):
 - [x] 19/12: S6b Phú Quốc. Chấm 14 ứng viên trên 20 bình luận mẫu: V1305, V1213 đạt; V1209 9–10/20, CN nhận làm ngoại lệ; 11 video còn lại không đạt. Đã sửa `meta/candidates.csv`, chạy `finalize`, `report`, `log`, `split_gold.py --add-new`: 3 video vào train. Phú Quốc 35 video GOLD, kênh lớn nhất 10%, sức chứa train 1.860 câu (≥ 1.750). Hash mới trong `meta/qc_log.md`.
 - [x] 19/12: S6c Phú Quốc. Chấm 8 video POOL 100–149 bình luận: V1202, V1178 đạt; V1153 9–11/20, CN nhận làm ngoại lệ. 3 video vào train. Phú Quốc **38/40 video GOLD**, kênh lớn nhất 11%, sức chứa train **2.227 câu** (dư 477 so với 1.750). Hash mới trong `meta/qc_log.md`.
 - [x] 19/12: đo tỷ lệ câu có khía cạnh trong kho train (Claude chấm 900 câu, đã kiểm trên pilot: J 0,79; Qwen2.5-7B chỉ J 0,31–0,37, không dùng được). Sau hiệu chỉnh: Cần Thơ 24%, Sa Pa 36%, Nha Trang 38%, Đà Lạt 41%, Hạ Long 44%, Phú Quốc 45%.
-- [x] 19/12: S7. Chọn video POOL theo sản lượng khía cạnh (câu có khía cạnh/20 × min(150, n)): Cần Thơ +10, Sa Pa +10, Hạ Long +3, cả ba 40/40 video GOLD. Ước lượng trần khía cạnh GOLD: Cần Thơ khoảng 1.360, Sa Pa 1.960, Hạ Long 1.990. Hash mới trong `meta/qc_log.md`.
+- [x] 19/12: S7. Chọn video POOL theo sản lượng khía cạnh (câu có khía cạnh/20 × min(150, n)): Cần Thơ +10, Sa Pa +10, Hạ Long +3, cả ba 40/40 video GOLD. Ước lượng ban đầu (giả sử rút ngẫu nhiên 150 câu/video) đã thay bằng S8.
+- [x] 19/12: S8. Tính lại khi bộ lọc chọn câu trong video (2.4.5 chỉ giới hạn 150 câu/video, không bắt rút ngẫu nhiên ở train). Tổng khía cạnh GOLD ước lượng, bộ lọc phủ 100% / 85%: Cần Thơ 2.040 / 1.850, Phú Quốc 1.980 / 1.760, bốn điểm đến còn lại ≥ 2.280. Chi tiết trong `meta/qc_log.md`.
 - [x] 19/12: S6d Phú Quốc. Chấm 16 video POOL 60–99 bình luận, 3 video đạt; 2 chỗ cuối ưu tiên kênh mới: nhận V1222, V1199 (V1159 đạt nhưng kênh đã có 252 câu). **Phú Quốc đủ 40/40 video GOLD**, 29 kênh, kênh lớn nhất 10%, sức chứa train **2.410 câu**. Hash mới trong `meta/qc_log.md`.
 
 Còn lại, cần người:
@@ -117,7 +118,7 @@ Còn lại, cần người:
 | 5 | Họp: chốt v1.4 (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`), duyệt các điểm chờ C1–C4 trong mục Phiên bản 1.4 (ngưỡng F1 sát hạch đã chốt: chồng lấn). Chỉ gửi file cho nhóm sau khi đã thu export sửa lỗi (việc 1) | CN, 6 người gán | 19/12 | 3 |
 | 6 | Sát hạch: `iaa.py pilot/exports/*.json --only pilot/key/sat_hach_ids.txt --videos meta/videos.jsonl --out pilot/sat_hach` | CN | 20/12 | 1, 3, 5 |
 | 7 | Bộ lọc train bằng LLM: chốt mô hình, đo trên pilot, hạn trước 01/01. Qwen2.5-7B zero-shot không đủ (J 0,31–0,37); cần mô hình mạnh hơn. Mục tiêu là độ phủ cao (bắt hết câu có khía cạnh), không còn mức 64–83% | CN | trước 01/01 | chọn mô hình |
-| 8 | Gửi `docs/tom_tat_gui_thay.md` cho thầy. Hỏi thêm: Cần Thơ chỉ đạt khoảng 1.360 khía cạnh trong trần 40 video; chấp nhận số thật (2.4.2), cho vượt 40 video, hay crawl thêm | CN | 20/12 | 5 |
+| 8 | Gửi `docs/tom_tat_gui_thay.md` cho thầy | CN | 20/12 | 5 |
 | 9 | Khóa v1.4; tạo dự án Label Studio cho test theo `meta/split/test_assignment.csv` (đã chia cặp và chèn 5% câu KEY) | CN | 22/12 | 3, 5 |
 | 10 | Có tên người đo hiệu năng (ngoài nhóm) và NT | CN | 22/12 | — |
 | 11 | Cổng pilot, NT điền `meta/nghiem_thu.md` | NT | 24/12 | 6, 9, 10 |
@@ -167,7 +168,7 @@ Còn lại, cần người:
 
 | Rủi ro | Dấu hiệu | Xử lý |
 |---|---|---|
-| Thiếu khía cạnh | Đo 19/12: Cần Thơ khoảng 1.360, Sa Pa 1.960, Hạ Long 1.990, Nha Trang 1.930 (ước lượng trần) | S7 đã thêm video theo sản lượng khía cạnh; Nha Trang còn 5 chỗ, Đà Lạt 8 chỗ trong trần 40. Cần Thơ chờ thầy quyết (việc 8) |
+| Thiếu khía cạnh | Ước lượng S8: Cần Thơ 1.850–2.040, Phú Quốc 1.760–1.980 (tùy độ phủ bộ lọc) | Bộ lọc chọn câu trong video, độ phủ ≥ 0,85; đổi video train ít khía cạnh lấy video POOL lớn (Phú Quốc); vẫn thiếu thì tăng câu train (2.4.2), rồi mới tính cào thêm |
 | Người gán chưa đạt sát hạch | κ hoặc F1 so với đáp án dưới 0,70 | Đào tạo lại, sát hạch bằng tập khác; chưa cho gán test |
 | Ranh giới span vẫn lệch | F1 chính xác trên test thấp | Quy tắc v1.4; theo dõi qua 5% câu có đáp án |
 | Thiếu câu phương ngữ miền Trung | Dưới 300 trên GOLD | Lấy dư cho train; ghi số thật |
