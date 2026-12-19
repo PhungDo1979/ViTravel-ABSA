@@ -1,6 +1,6 @@
 # Biên bản thu thập và làm sạch dữ liệu ViTravel-ABSA
 
-Cập nhật tự động lúc 2026-12-19 04:22 (`python scripts/vitravel_collect.py log`).
+Cập nhật tự động lúc 2026-12-19 04:58 (`python scripts/vitravel_collect.py log`).
 
 ## 1. Thu thập
 
@@ -10,11 +10,11 @@ Cập nhật tự động lúc 2026-12-19 04:22 (`python scripts/vitravel_collec
 | Điểm đến | Ứng viên | Đã xem | Giữ | GOLD | POOL | Kênh GOLD |
 |---|---:|---:|---:|---:|---:|---:|
 |  | 2 | 2 | 0 | 0 | 0 | 0 |
-| CANTHO | 623 | 242 | 199 | 40 | 159 | 28 |
+| CANTHO | 623 | 242 | 199 | 40 | 159 | 27 |
 | DALAT | 993 | 456 | 345 | 32 | 313 | 25 |
 | HALONG | 1753 | 476 | 354 | 40 | 314 | 32 |
 | NHATRANG | 958 | 433 | 209 | 35 | 174 | 29 |
-| PHUQUOC | 521 | 243 | 189 | 40 | 149 | 29 |
+| PHUQUOC | 521 | 243 | 189 | 40 | 149 | 28 |
 | SAPA | 574 | 277 | 199 | 40 | 159 | 28 |
 
 ## 2. Sàng lọc kép (người B xem lại)
@@ -73,9 +73,9 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 
 == DALAT: 32 GOLD / 313 POOL video; 25 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 3766, pool 23898
 
-== PHUQUOC: 40 GOLD / 149 POOL video; 29 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 3577, pool 17763
+== PHUQUOC: 40 GOLD / 149 POOL video; 28 kênh gold, kênh lớn nhất 8%; 7 năm, 4 mùa; bình luận gold 4040, pool 14449
 
-== CANTHO: 40 GOLD / 159 POOL video; 28 kênh gold, kênh lớn nhất 12%; 10 năm, 4 mùa; bình luận gold 4375, pool 11644
+== CANTHO: 40 GOLD / 159 POOL video; 27 kênh gold, kênh lớn nhất 14%; 10 năm, 4 mùa; bình luận gold 4425, pool 12692
 ```
 
 <!-- AUTO-END: phần trên do lệnh log tạo; phần dưới tự điền, script không ghi đè -->
@@ -182,3 +182,17 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 - Tỷ lệ từng video kéo về tỷ lệ điểm đến (tương đương 4 câu mẫu) cho bớt nhiễu. Ước lượng tổng khía cạnh GOLD (train + 750 câu test/dev), độ phủ bộ lọc 100% / 85%: Cần Thơ 2.040 / 1.850; Phú Quốc 1.980 / 1.760; Sa Pa 2.630 / 2.630; Hạ Long 2.470 / 2.280; Nha Trang 2.590 / 2.350; Đà Lạt 3.060 / 2.830. Thay cho các số trần ở mục S7.
 - Chưa tính trần câu chỉ có VIDEO_QUALITY trong quy tắc lọc train; trần này làm giảm phần đóng góp của các video có nhiều bình luận khen chê video.
 - 381 ứng viên Cần Thơ chưa sàng lọc trong `candidates.csv` gần như toàn video shorts dưới 50 bình luận, không dùng được.
+
+### S9 Đổi video train ít khía cạnh lấy video POOL tốt hơn (Phú Quốc, Cần Thơ), 19/12/2026
+
+- Train chưa gán nhãn nên đổi được; test, dev, tập chẩn đoán, mẫu hiệu năng người không đổi. Không hạ video nào có câu pilot (V1292, V1167, V1205 có câu pilot nên giữ) và không đụng nhóm video gần trùng.
+- Phú Quốc: hạ V1236, V1147, V1243, V1143 (19–54 bình luận, mỗi video góp khoảng 7–22 câu có khía cạnh); lên V1150, V1133, V1203 (`clean/s8_video_lon.md`) và V1132 (chấm lại theo §5.4 từ `clean/s6b_phuquoc.md`, 5–6/20). Không lấy V1162, V1208: video thử thách/giải trí, khía cạnh gần như toàn VIDEO_QUALITY.
+- Cần Thơ: hạ V329, V301, V276, V193, V204 (V204 0/50 câu có khía cạnh); lên V341, V182, V348, V157, V161 (5–7/20, `clean/s7_cantho.md`).
+- Sửa `meta/candidates.csv`, chạy `finalize`, `report`, `log`; xóa tay 9 dòng train trong `meta/split/videos_split.csv`, rồi `split_gold.py --add-new` (9 video vào train). GOLD 227 video, khớp split. Phú Quốc 40/40, 28 kênh, kênh lớn nhất 8%, POOL 14.449; Cần Thơ 40/40, 27 kênh, kênh lớn nhất 14%, POOL 12.692.
+- Ước lượng tổng khía cạnh GOLD, bộ lọc phủ 100% / 85% / 70%: Phú Quốc 2.610 / 2.360 / 2.110; Cần Thơ 2.110 / 1.910 / 1.710. Cần Thơ cần bộ lọc phủ khoảng 0,9; nếu mốc tuần 6 vẫn thiếu, phương án còn lại là vượt 40 video (2.4.1 ghi "ít nhất 30–40 video") với 6 video POOL kế tiếp (V232, V178, V288, V216, V317, V270, thêm khoảng 110 khía cạnh).
+- Hash mới (thay hash S7 ở trên):
+
+    | Tệp | Dòng | sha256 |
+    |---|---:|---|
+    | `meta/videos.jsonl` | 1.495 (227 GOLD) | `bc48696bfbae6c2290725477700a5feb39985d7fc4e8c1d9065cb46aa19d7118` |
+    | `meta/split/videos_split.csv` | 227 video | `ddeb1c6cf167fedc3f559dd1d9a76996afdaefab671f72e6f9470f3a855f2956` |

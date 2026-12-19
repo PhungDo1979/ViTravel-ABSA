@@ -51,3 +51,7 @@ Chưa đạt: không
 ## Bổ sung 19/12/2026 (S7): video Cần Thơ, Sa Pa, Hạ Long mới vào train
 
 `split_gold.py --add-new` thêm 23 video vào train. Cần Thơ: V153, V167, V175, V187, V192, V203, V217, V230, V234, V272. Sa Pa: V579, V593, V598, V614, V615, V645, V685, V686, V687, V724. Hạ Long: V132, V378, V400. Video được chọn theo sản lượng khía cạnh, xem `meta/qc_log.md` (S7). Test, dev, các tập chẩn đoán và mẫu hiệu năng người không đổi. Hash mới: `meta/videos.jsonl` `a9c13412106a9f29306d8283a2be919fddcdda57370fe1c14cdd5fb3e84d0649`, `meta/split/videos_split.csv` `8d12db9ee43b20e5f4e8514db4d79e9bdcfee551791e308378b2dd828f3ed5cd`. Cả ba điểm đến 40/40 video GOLD; sức chứa train sau trần 150: Cần Thơ 3.141, Sa Pa 3.606, Hạ Long 3.067.
+
+## Sửa 19/12/2026 (S9): đổi 9 video train
+
+Xóa tay 9 dòng train (Phú Quốc V1236, V1147, V1243, V1143; Cần Thơ V329, V301, V276, V193, V204; các video này về POOL), rồi `split_gold.py --add-new` thêm 9 video vào train: V1132, V1133, V1150, V1203, V157, V161, V182, V341, V348. Lý do và số đo ở `meta/qc_log.md` (S9). Test, dev, các tập chẩn đoán và mẫu hiệu năng người không đổi. Hash mới: `meta/videos.jsonl` `bc48696bfbae6c2290725477700a5feb39985d7fc4e8c1d9065cb46aa19d7118`, `meta/split/videos_split.csv` `ddeb1c6cf167fedc3f559dd1d9a76996afdaefab671f72e6f9470f3a855f2956`. Sức chứa train sau trần 150: Phú Quốc 2.887, Cần Thơ 3.191.
