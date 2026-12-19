@@ -90,6 +90,7 @@ Quy tắc lọc train (MH làm, CN duyệt):
 Đã làm xong 16/12, không cần người:
 - [x] Chia split và rút test 3.000, dev 1.500, chẩn đoán ngữ cảnh 834, chẩn đoán phương ngữ 119, mẫu hiệu năng người 600: `meta/split/` (seed 20261339, có hash). Video Phú Quốc mới đưa lên sẽ vào train bằng `split_gold.py --add-new`, không rút lại.
 - [x] Bản nháp đáp án 150 câu: `pilot/key/key_plan.csv` (100 sát hạch, 50 đào tạo; 41 câu cần CN quyết), `tasks_key_review.json` để import vào Label Studio kèm gợi ý.
+- [x] 19/12: làm mới gợi ý đáp án theo export 0 ERROR (`key_draft.py --keep`, giữ nguyên 150 câu): còn **39** câu cần CN quyết (Cần Thơ 11, Nha Trang 9, Đà Lạt 6, Sa Pa 6, Hạ Long 5, Phú Quốc 2).
 - [x] `iaa.py --only` và bảng sát hạch 13.5 (tự hiện khi có `KEY.json`).
 - [x] Danh sách lỗi từng người: `pilot/iaa/sua_loi.md`.
 - [x] Ứng viên Phú Quốc cho người duyệt: `clean/s6b_phuquoc.md` (14 video, 20 bình luận mẫu mỗi video; tệp có văn bản nên không lên git).
@@ -106,7 +107,7 @@ Còn lại, cần người:
 |---|---|---|---|---|
 | 1 | ~~Sửa lỗi schema~~ Xong 19/12: 168 → 10 → 1 → 0 ERROR. Còn: B2 sửa C008620 trên Label Studio cho khớp export (xem `pilot/iaa/sua_loi.md`) | B2 | 19/12, trước họp | — |
 | 2 | Gặp T1 (29% câu có khía cạnh) và B2 (58%) | CN | 17/12 | — |
-| 3 | Import `tasks_key_review.json` vào một dự án Label Studio; duyệt 41 câu tranh chấp (lọc `key_contested = Y`), bấm Submit cả 150 câu; Export → `pilot/exports/KEY.json` | CN | 18/12 | — |
+| 3 | Import `tasks_key_review.json` vào một dự án Label Studio; duyệt 39 câu tranh chấp (lọc `key_contested = Y`; bản làm mới 19/12), bấm Submit cả 150 câu; Export → `pilot/exports/KEY.json` | CN | 18/12 | — |
 | 4 | Duyệt `clean/s6b_phuquoc.md`, nhận tới **8 video** ≥ 10/20; sửa `meta/candidates.csv` (data_tier = GOLD), chạy `finalize`, `report`, `log`, rồi `split_gold.py --add-new` | người được CN giao | 18/12 | — |
 | 5 | Họp: chốt v1.4 (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`), duyệt các điểm chờ C1–C4 trong mục Phiên bản 1.4 (ngưỡng F1 sát hạch đã chốt: chồng lấn). Chỉ gửi file cho nhóm sau khi đã thu export sửa lỗi (việc 1) | CN, 6 người gán | 19/12 | 3 |
 | 6 | Sát hạch: `iaa.py pilot/exports/*.json --only pilot/key/sat_hach_ids.txt --videos meta/videos.jsonl --out pilot/sat_hach` | CN | 20/12 | 1, 3, 5 |

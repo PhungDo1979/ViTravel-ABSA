@@ -13,6 +13,7 @@ Ghi:
   pilot/key/sat_hach_ids.txt, dao_tao_ids.txt
   tasks_key_review.json            150 task kèm predictions = lượt trung tâm, để CN duyệt trên Label Studio
                                    (có văn bản: gitignore). Duyệt xong Export JSON → pilot/exports/KEY.json
+Làm mới gợi ý sau khi người gán sửa lỗi, giữ nguyên 150 câu: thêm --keep pilot/key/key_plan.csv
 Sát hạch: python3 scripts/iaa.py pilot/exports/*.json --only pilot/key/sat_hach_ids.txt --out pilot/sat_hach
           rồi đọc các cặp KEY~người.
 """
@@ -64,6 +65,7 @@ def main():
     ap.add_argument("--videos", default="meta/videos.jsonl")
     ap.add_argument("--exclude", default="C036362")
     ap.add_argument("--seed", type=int, default=20261217)
+    ap.add_argument("--keep", help="key_plan.csv cũ: giữ nguyên 150 câu và vai trò, chỉ tính lại gợi ý theo export mới")
     a = ap.parse_args()
     R, info, issues = load(a.exports, {x for x in a.exclude.split(",") if x})
     load_destinations(info, a.videos)
@@ -97,11 +99,17 @@ def main():
                      "contested": "Y" if why else "", "why": "; ".join(why),
                      "special": " ".join(special(recs[med]))})
 
+    kept = {}
+    if a.keep:
+        kept = {r["comment_id"]: r["role"] for r in csv.DictReader(open(a.keep, encoding="utf-8-sig")) if r["role"]}
+        for r in rows:
+            if kept.get(r["comment_id"]):
+                r["role"] = kept[r["comment_id"]]
     # chọn 150 câu: đào tạo trước (đủ trường hợp đặc biệt), sát hạch sau (gần tự nhiên, ~60% có khía cạnh)
     rnd = random.Random(a.seed)
     rnd.shuffle(rows)
     dests = sorted({r["destination"] for r in rows})
-    for role, n, pick in (("DAO_TAO", N_TRAIN, lambda r: (-len(r["special"].split()), r["contested"] == "Y")),
+    for role, n, pick in () if kept else (("DAO_TAO", N_TRAIN, lambda r: (-len(r["special"].split()), r["contested"] == "Y")),
                           ("SAT_HACH", N_TEST, None)):
         for i, d in enumerate(dests):
             q = n // len(dests) + (i < n % len(dests))
