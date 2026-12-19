@@ -100,6 +100,7 @@ Quy tắc lọc train (MH làm, CN duyệt):
 - [x] 18/12: thu export đã sửa lỗi, chạy lại `iaa.py`: 168 → 10 ERROR; cập nhật `pilot/iaa/` và `sua_loi.md`.
 - [x] 18/12 tối: B2, T1, T2 sửa lần hai, chạy lại `iaa.py`: 10 → 1 ERROR (T1, T2 hết lỗi); κ không đổi đáng kể.
 - [x] 19/12: sửa câu cuối B2 C008620 trong `pilot/exports/B2.json` (thêm OPINION và relation, mục 11.3), chạy lại `iaa.py`: **0 ERROR**. B2 cần sửa y như vậy trên Label Studio.
+- [x] 19/12: S6b Phú Quốc. Chấm 14 ứng viên trên 20 bình luận mẫu: V1305, V1213 đạt; V1209 9–10/20, CN nhận làm ngoại lệ; 11 video còn lại không đạt. Đã sửa `meta/candidates.csv`, chạy `finalize`, `report`, `log`, `split_gold.py --add-new`: 3 video vào train. Phú Quốc 35 video GOLD, kênh lớn nhất 10%, sức chứa train 1.860 câu (≥ 1.750). Hash mới trong `meta/qc_log.md`.
 
 Còn lại, cần người:
 
@@ -108,7 +109,7 @@ Còn lại, cần người:
 | 1 | ~~Sửa lỗi schema~~ Xong 19/12: 168 → 10 → 1 → 0 ERROR. Còn: B2 sửa C008620 trên Label Studio cho khớp export (xem `pilot/iaa/sua_loi.md`) | B2 | 19/12, trước họp | — |
 | 2 | Gặp T1 (29% câu có khía cạnh) và B2 (58%) | CN | 17/12 | — |
 | 3 | Import `tasks_key_review.json` vào một dự án Label Studio; duyệt 39 câu tranh chấp (lọc `key_contested = Y`; bản làm mới 19/12), bấm Submit cả 150 câu; Export → `pilot/exports/KEY.json` | CN | 18/12 | — |
-| 4 | Duyệt `clean/s6b_phuquoc.md`, nhận tới **8 video** ≥ 10/20; sửa `meta/candidates.csv` (data_tier = GOLD), chạy `finalize`, `report`, `log`, rồi `split_gold.py --add-new` | người được CN giao | 18/12 | — |
+| 4 | ~~Duyệt video Phú Quốc~~ Xong 19/12: nhận 3/14 video (V1305, V1213, V1209), không đủ 8. Còn: nhóm xác nhận ngoại lệ V1209 ở buổi họp | CN | 19/12 | — |
 | 5 | Họp: chốt v1.4 (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`), duyệt các điểm chờ C1–C4 trong mục Phiên bản 1.4 (ngưỡng F1 sát hạch đã chốt: chồng lấn). Chỉ gửi file cho nhóm sau khi đã thu export sửa lỗi (việc 1) | CN, 6 người gán | 19/12 | 3 |
 | 6 | Sát hạch: `iaa.py pilot/exports/*.json --only pilot/key/sat_hach_ids.txt --videos meta/videos.jsonl --out pilot/sat_hach` | CN | 20/12 | 1, 3, 5 |
 | 7 | Bộ lọc train bằng LLM: chốt mô hình (nghiêng về mô hình mở nhỏ trên Colab), đo trên pilot, hạn trước 01/01. Bộ lọc từ khóa thử trên pilot chỉ đạt 62% câu có khía cạnh khi giữ 30% câu, chưa đủ mức 64–83% | CN | trước 01/01 | chọn mô hình |
@@ -118,6 +119,8 @@ Còn lại, cần người:
 | 11 | Cổng pilot, NT điền `meta/nghiem_thu.md` | NT | 24/12 | 6, 9, 10 |
 
 **Phú Quốc cần khoảng 8 video, không phải 5.** Video train hiện có của Phú Quốc nhỏ: 1.431 câu, sức chứa 1.410 câu sau trần 150. Như vậy train gần như phải lấy hết, không lọc được. Ước tính với 5 video: khoảng 1.450 khía cạnh train + 311 test + 156 dev ≈ 1.900, thiếu mức 2.000. Với 8 video (tổng 40, đúng trần 30–40 của 2.4.1) thì đạt nếu tỷ lệ duyệt cho phép. Nếu không đủ video đạt 10/20, áp dụng 2.4.2 ở tuần 6.
+
+**Cập nhật 19/12:** chỉ 3/14 ứng viên đạt (tính cả V1209 sát ngưỡng). Sức chứa train Phú Quốc lên 1.860 câu, đủ 1.750 nhưng phải lấy gần hết, không lọc được nhiều. Ước tính với 5 video đã chỉ được ~1.900 khía cạnh, nên với 3 video nhiều khả năng mốc tuần 6 phải áp dụng 2.4.2 cho Phú Quốc.
 
 ### Lịch tổng
 

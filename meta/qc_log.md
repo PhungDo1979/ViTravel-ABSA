@@ -1,6 +1,6 @@
 # Biên bản thu thập và làm sạch dữ liệu ViTravel-ABSA
 
-Cập nhật tự động lúc 2026-12-09 10:28 (`python scripts/vitravel_collect.py log`).
+Cập nhật tự động lúc 2026-12-19 02:58 (`python scripts/vitravel_collect.py log`).
 
 ## 1. Thu thập
 
@@ -14,7 +14,7 @@ Cập nhật tự động lúc 2026-12-09 10:28 (`python scripts/vitravel_collec
 | DALAT | 993 | 456 | 345 | 32 | 313 | 25 |
 | HALONG | 1753 | 476 | 354 | 37 | 317 | 29 |
 | NHATRANG | 958 | 433 | 209 | 35 | 174 | 29 |
-| PHUQUOC | 521 | 243 | 189 | 32 | 157 | 26 |
+| PHUQUOC | 521 | 243 | 189 | 35 | 154 | 26 |
 | SAPA | 574 | 277 | 199 | 30 | 169 | 24 |
 
 ## 2. Sàng lọc kép (người B xem lại)
@@ -73,7 +73,7 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 
 == DALAT: 32 GOLD / 313 POOL video; 25 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 3766, pool 23898
 
-== PHUQUOC: 32 GOLD / 157 POOL video; 26 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 2577, pool 18890
+== PHUQUOC: 35 GOLD / 154 POOL video; 26 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 3027, pool 18313
 
 == CANTHO: 30 GOLD / 169 POOL video; 24 kênh gold, kênh lớn nhất 9%; 10 năm, 4 mùa; bình luận gold 3184, pool 12957
 ```
@@ -114,3 +114,16 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 - S6: Hùng Võ chọn 1/7 video (k7X2CE5LXds, 10/20) và đã đưa lên GOLD. Phú Quốc nay có 2.895 bình luận GOLD sạch (≥ 2.500), nên không cần R1.
 - S4: bất đồng giữ/loại 86/426, kappa 0,54; GOLD→POOL 19 ca. Đã tạo `screening/ViTravel_S5.xlsx` (105 dòng) để thống nhất.
 - **Vai A trong sàng lọc kép là cả nhóm miền.** Thực tế mỗi miền do 2 bạn cùng nhóm sàng lọc chung cả 2 điểm đến (Bắc: Đức và Định; Trung: Thái Dương và Ngọc Bích; Nam: Hùng Võ và Nghiệp), khác với phân công mỗi người một điểm đến trong bản kế hoạch đầu. Người B (S4) đều thuộc miền khác điểm đến mình xem lại, và không ai xem lại điểm đến mình từng phụ lọc (Hùng Võ phụ lọc Hạ Long, xem lại Sa Pa), nên kappa vẫn đo giữa hai bên độc lập. Ở S5, nhóm A chốt cùng người B.
+
+### S6b Phú Quốc: đưa thêm video POOL lên GOLD, 19/12/2026
+
+- Lý do: video train Phú Quốc chỉ chứa được 1.410 câu sau trần 150, dưới 1.750 câu train cần (`MASTER_PLAN.md`, quyết định 16/12).
+- Ứng viên: 14 video POOL ≥ 150 bình luận sạch (`clean/s6b_phuquoc.md`, có điểm từng video). Tiêu chí như S6: ≥ 10/20 bình luận mẫu nói về Phú Quốc. Lần này chấm sơ bộ trên 20 bình luận mẫu, chưa xem video.
+- Kết quả: V1305 (10–13/20) và V1213 (10–12/20) đạt; V1209 (9–10/20) sát ngưỡng, CN chấp nhận ngoại lệ để train đủ sức chứa; 11 video còn lại 0–9/20, không nhận. Không đạt mức khoảng 8 video như kế hoạch.
+- Đã sửa `meta/candidates.csv` (data_tier = GOLD), chạy `finalize`, `report`, `log`, `split_gold.py --add-new`: 3 video vào train, test và dev không đổi. Phú Quốc nay 35 video GOLD, 3.027 bình luận GOLD sau trần, 26 kênh, kênh lớn nhất 10%. Sức chứa train 1.860 câu (≥ 1.750), nhưng gần như phải lấy hết nên khó lọc câu giàu khía cạnh: theo dõi ở mốc tuần 6 (mục 2.4.2).
+- `clean/comments_clean.jsonl` không đổi (bình luận POOL đã có từ 09/12). Hash mới:
+
+    | Tệp | Dòng | sha256 |
+    |---|---:|---|
+    | `meta/videos.jsonl` | 1.495 (199 GOLD) | `b198ba6329f7611e2447b5ce6f17dc670e647a9c7559ac0b08126c710367cd89` |
+    | `meta/split/videos_split.csv` | 199 video | `5940d96ffe3e9256f6eaf6c8fd0816823047f0dfac34a1f26d842839fa8cc8ed` |

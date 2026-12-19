@@ -43,3 +43,7 @@ Chưa đạt: không
 | `meta/split/diag_dialect.csv` | `06fca7e1139540c0bfab6047b1c6e767a09cba69fc5f7eadf0ac2e73e5df26d4` |
 | `meta/split/human_perf.csv` | `cca9433afcac45cb3ec8359d78b4863443f1a531b809316f0b76f78e38d1cd09` |
 | `meta/split/test.csv` | `6ad183cb34a1453066b408c9d33b07eb53f776d2af2c94b3330b4c495401facc` |
+
+## Bổ sung 19/12/2026: video Phú Quốc mới vào train
+
+`split_gold.py --add-new` thêm V1209, V1213, V1305 (S6b, xem `meta/qc_log.md`) vào train. Test, dev, các tập chẩn đoán và mẫu hiệu năng người không đổi. Hash mới: `meta/videos.jsonl` `b198ba6329f7611e2447b5ce6f17dc670e647a9c7559ac0b08126c710367cd89`, `meta/split/videos_split.csv` `5940d96ffe3e9256f6eaf6c8fd0816823047f0dfac34a1f26d842839fa8cc8ed`. Sức chứa train Phú Quốc: 1.860 câu sau trần 150.
