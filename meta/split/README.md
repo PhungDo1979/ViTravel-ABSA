@@ -46,4 +46,4 @@ Chưa đạt: không
 
 ## Bổ sung 19/12/2026: video Phú Quốc mới vào train
 
-`split_gold.py --add-new` thêm V1209, V1213, V1305 (S6b, xem `meta/qc_log.md`) vào train. Test, dev, các tập chẩn đoán và mẫu hiệu năng người không đổi. Hash mới: `meta/videos.jsonl` `b198ba6329f7611e2447b5ce6f17dc670e647a9c7559ac0b08126c710367cd89`, `meta/split/videos_split.csv` `5940d96ffe3e9256f6eaf6c8fd0816823047f0dfac34a1f26d842839fa8cc8ed`. Sức chứa train Phú Quốc: 1.860 câu sau trần 150.
+`split_gold.py --add-new` thêm 6 video vào train: V1209, V1213, V1305 (S6b) và V1153, V1178, V1202 (S6c), xem `meta/qc_log.md`. Test, dev, các tập chẩn đoán và mẫu hiệu năng người không đổi. Hash mới: `meta/videos.jsonl` `04c807ba2f6763730962ac4e57ec851495eff0c4fdd2c0f63ba1cda1c5da4170`, `meta/split/videos_split.csv` `f21c34c793f84b7cdb48da4cc6dc358aa4d8a2d880e99f3f4384cf4d6c290a48`. Phú Quốc 38/40 video GOLD; sức chứa train 2.227 câu sau trần 150.

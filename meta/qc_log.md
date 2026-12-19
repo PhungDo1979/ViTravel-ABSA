@@ -1,6 +1,6 @@
 # Biên bản thu thập và làm sạch dữ liệu ViTravel-ABSA
 
-Cập nhật tự động lúc 2026-12-19 02:58 (`python scripts/vitravel_collect.py log`).
+Cập nhật tự động lúc 2026-12-19 03:04 (`python scripts/vitravel_collect.py log`).
 
 ## 1. Thu thập
 
@@ -14,7 +14,7 @@ Cập nhật tự động lúc 2026-12-19 02:58 (`python scripts/vitravel_collec
 | DALAT | 993 | 456 | 345 | 32 | 313 | 25 |
 | HALONG | 1753 | 476 | 354 | 37 | 317 | 29 |
 | NHATRANG | 958 | 433 | 209 | 35 | 174 | 29 |
-| PHUQUOC | 521 | 243 | 189 | 35 | 154 | 26 |
+| PHUQUOC | 521 | 243 | 189 | 38 | 151 | 27 |
 | SAPA | 574 | 277 | 199 | 30 | 169 | 24 |
 
 ## 2. Sàng lọc kép (người B xem lại)
@@ -73,7 +73,7 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 
 == DALAT: 32 GOLD / 313 POOL video; 25 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 3766, pool 23898
 
-== PHUQUOC: 35 GOLD / 154 POOL video; 26 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 3027, pool 18313
+== PHUQUOC: 38 GOLD / 151 POOL video; 27 kênh gold, kênh lớn nhất 11%; 7 năm, 4 mùa; bình luận gold 3394, pool 17946
 
 == CANTHO: 30 GOLD / 169 POOL video; 24 kênh gold, kênh lớn nhất 9%; 10 năm, 4 mùa; bình luận gold 3184, pool 12957
 ```
@@ -127,3 +127,15 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
     |---|---:|---|
     | `meta/videos.jsonl` | 1.495 (199 GOLD) | `b198ba6329f7611e2447b5ce6f17dc670e647a9c7559ac0b08126c710367cd89` |
     | `meta/split/videos_split.csv` | 199 video | `5940d96ffe3e9256f6eaf6c8fd0816823047f0dfac34a1f26d842839fa8cc8ed` |
+
+### S6c Phú Quốc: video POOL 100–149 bình luận, 19/12/2026
+
+- S6 (07/12) và S6b đã chấm hết video POOL ≥ 150 bình luận, mới nhận được 3 video ở S6b. Chấm tiếp 8 video POOL có 100–149 bình luận (`clean/s6c_phuquoc.md`, 20 bình luận rút ngẫu nhiên, seed 20261219), cùng tiêu chí ≥ 10/20, chấm sơ bộ trên bình luận, chưa xem video.
+- Kết quả: V1202 (11–14/20) và V1178 (10–13/20) đạt; V1153 (9–11/20, kênh mới) sát ngưỡng, CN chấp nhận ngoại lệ; V1168 (9/20, nhiều bình luận quảng cáo, xin số điện thoại) và 4 video còn lại (0–9/20) không nhận.
+- Đã sửa `meta/candidates.csv`, chạy `finalize`, `report`, `log`, `split_gold.py --add-new`: 3 video vào train. Phú Quốc nay 38/40 video GOLD (trần 2.4.1), 27 kênh, kênh lớn nhất 11%, 3.394 bình luận GOLD sau trần. Sức chứa train 2.227 câu, dư 477 câu so với 1.750, đủ chỗ cho bộ lọc train.
+- Hash mới (thay hash S6b ở trên):
+
+    | Tệp | Dòng | sha256 |
+    |---|---:|---|
+    | `meta/videos.jsonl` | 1.495 (202 GOLD) | `04c807ba2f6763730962ac4e57ec851495eff0c4fdd2c0f63ba1cda1c5da4170` |
+    | `meta/split/videos_split.csv` | 202 video | `f21c34c793f84b7cdb48da4cc6dc358aa4d8a2d880e99f3f4384cf4d6c290a48` |
