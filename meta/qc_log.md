@@ -1,6 +1,6 @@
 # Biên bản thu thập và làm sạch dữ liệu ViTravel-ABSA
 
-Cập nhật tự động lúc 2026-12-19 03:12 (`python scripts/vitravel_collect.py log`).
+Cập nhật tự động lúc 2026-12-19 04:22 (`python scripts/vitravel_collect.py log`).
 
 ## 1. Thu thập
 
@@ -10,12 +10,12 @@ Cập nhật tự động lúc 2026-12-19 03:12 (`python scripts/vitravel_collec
 | Điểm đến | Ứng viên | Đã xem | Giữ | GOLD | POOL | Kênh GOLD |
 |---|---:|---:|---:|---:|---:|---:|
 |  | 2 | 2 | 0 | 0 | 0 | 0 |
-| CANTHO | 623 | 242 | 199 | 30 | 169 | 24 |
+| CANTHO | 623 | 242 | 199 | 40 | 159 | 28 |
 | DALAT | 993 | 456 | 345 | 32 | 313 | 25 |
-| HALONG | 1753 | 476 | 354 | 37 | 317 | 29 |
+| HALONG | 1753 | 476 | 354 | 40 | 314 | 32 |
 | NHATRANG | 958 | 433 | 209 | 35 | 174 | 29 |
 | PHUQUOC | 521 | 243 | 189 | 40 | 149 | 29 |
-| SAPA | 574 | 277 | 199 | 30 | 169 | 24 |
+| SAPA | 574 | 277 | 199 | 40 | 159 | 28 |
 
 ## 2. Sàng lọc kép (người B xem lại)
 
@@ -65,9 +65,9 @@ Mẫu bị loại không gồm bình luận trùng lặp (so khớp chính xác,
 ```
 Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi video.
 
-== HALONG: 37 GOLD / 317 POOL video; 29 kênh gold, kênh lớn nhất 8%; 8 năm, 4 mùa; bình luận gold 3761, pool 30134
+== HALONG: 40 GOLD / 314 POOL video; 32 kênh gold, kênh lớn nhất 7%; 9 năm, 4 mùa; bình luận gold 4211, pool 29427
 
-== SAPA: 30 GOLD / 169 POOL video; 24 kênh gold, kênh lớn nhất 13%; 9 năm, 4 mùa; bình luận gold 3517, pool 29440
+== SAPA: 40 GOLD / 159 POOL video; 28 kênh gold, kênh lớn nhất 18%; 9 năm, 4 mùa; bình luận gold 4725, pool 24827
 
 == NHATRANG: 35 GOLD / 174 POOL video; 29 kênh gold, kênh lớn nhất 11%; 7 năm, 4 mùa; bình luận gold 4181, pool 14659
 
@@ -75,7 +75,7 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 
 == PHUQUOC: 40 GOLD / 149 POOL video; 29 kênh gold, kênh lớn nhất 10%; 7 năm, 4 mùa; bình luận gold 3577, pool 17763
 
-== CANTHO: 30 GOLD / 169 POOL video; 24 kênh gold, kênh lớn nhất 9%; 10 năm, 4 mùa; bình luận gold 3184, pool 12957
+== CANTHO: 40 GOLD / 159 POOL video; 28 kênh gold, kênh lớn nhất 12%; 10 năm, 4 mùa; bình luận gold 4375, pool 11644
 ```
 
 <!-- AUTO-END: phần trên do lệnh log tạo; phần dưới tự điền, script không ghi đè -->
@@ -152,3 +152,25 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
     |---|---:|---|
     | `meta/videos.jsonl` | 1.495 (204 GOLD) | `f7af63f5d995f7f167f609f149968e64bfd05492a77ceef7002476f5f43ae73e` |
     | `meta/split/videos_split.csv` | 204 video | `48c92ef6ad447db16f1b1ca98b48f56e447a54ae600ff8f629e67e8447f08958` |
+
+### Đo tỷ lệ câu có khía cạnh trong kho train, 19/12/2026
+
+- Mẫu: 150 bình luận/điểm đến rút ngẫu nhiên từ video train (`scripts/do_ty_le.py`, seed 20261219, bỏ 300 câu pilot, mỗi video tối đa 150). Không đưa câu nào vào GOLD nên không rò dữ liệu sang test/dev.
+- Bộ chấm: Qwen2.5-7B (4-bit, notebook `notebooks/aspect_rate_estimation_llm.ipynb`) quá yếu so với nhãn đa số pilot (284 câu không hòa: J = 0,31–0,37, AUC 0,77), khoảng tin cậy sau hiệu chỉnh quá rộng. Thay bằng Claude chấm tay theo §5.4: trên pilot se 0,85, sp 0,94, J 0,79 (người chấm trong nhóm: J 0,62–0,81 so với đa số 5 người còn lại).
+- Tỷ lệ sau hiệu chỉnh Rogan–Gladen (khoảng 95% bootstrap): Cần Thơ 24% (15–34%), Sa Pa 36%, Nha Trang 38%, Đà Lạt 41%, Hạ Long 44%, Phú Quốc 45%. Cần Thơ thấp vì nhiều video thử thách/giải trí gần như không có khía cạnh (V204 0/10, V193 0/9, V173 1/17, V305 1/13).
+- Hệ quả: mục tiêu tỷ lệ khía cạnh trong train 64–83% ở MASTER_PLAN không đạt được ở điểm đến nào; cả kho train có khía cạnh cũng không đủ 1.750 câu. Cần Thơ, Sa Pa, Hạ Long thiếu nhiều nhất theo ước lượng trần (giả sử bộ lọc bắt hết câu có khía cạnh).
+
+### S7 Cần Thơ, Sa Pa, Hạ Long: chọn video POOL theo sản lượng khía cạnh, 19/12/2026
+
+- Tiêu chí mới cho đợt này: sản lượng = (số câu có khía cạnh / 20 bình luận ngẫu nhiên, §5.4) × min(150, n). Khác S6 (đếm câu nói về điểm đến), vì cái cần là khía cạnh gán được, không phải câu nhắc tên điểm đến. Chấm sơ bộ trên bình luận, seed `S7{video_id}`; bảng chấm ở `clean/s7_cantho.md` (44 video), `clean/s7_sapa.md` (54 video), `clean/s7_halong.md` (24 video).
+- Cần Thơ (10 chỗ): V187, V192, V167, V272, V153, V203, V234, V230, V217, V175 (6–9/20). Thêm khoảng 435 câu có khía cạnh. Loại các video thử thách/giải trí 0–4/20.
+- Sa Pa (10 chỗ): V685, V687, V686 (kênh CH369, ẩm thực chợ phiên vùng Lào Cai; giới hạn 3 video để kênh dưới 20%), V614, V598, V645, V579, V593, V615, V724 (4–10/20). Thêm khoảng 375 câu có khía cạnh. Lưu ý: 3 video CH369 quay chợ phiên ngoài thị trấn Sa Pa (Bắc Hà…); trong GOLD đã có 3 video cùng kênh nên giữ cách hiểu điểm đến như cũ.
+- Hạ Long (3 chỗ): V400, V378, V132 (8–10/20), thêm khoảng 205 câu có khía cạnh.
+- Chạy `finalize`, `report`, `log`, `split_gold.py --add-new`: 23 video vào train. Cả ba điểm đến 40/40 video GOLD; kênh lớn nhất Cần Thơ 12%, Sa Pa 18%, Hạ Long 7%; POOL còn Cần Thơ 11.644, Sa Pa 24.827, Hạ Long 29.427 (đều ≥ 10.000).
+- Sức chứa train sau trần: Cần Thơ 3.141, Sa Pa 3.606, Hạ Long 3.067. Ước lượng trần số khía cạnh GOLD (train + 750 câu test/dev): Cần Thơ khoảng 1.360, Sa Pa khoảng 1.960, Hạ Long khoảng 1.990 (trước S7: khoảng 920, 1.530, 1.730). Cần Thơ vẫn thiếu khoảng 650 khía cạnh so với 2.000, không bù được trong trần 40 video.
+- Hash mới (thay hash S6d ở trên):
+
+    | Tệp | Dòng | sha256 |
+    |---|---:|---|
+    | `meta/videos.jsonl` | 1.495 (227 GOLD) | `a9c13412106a9f29306d8283a2be919fddcdda57370fe1c14cdd5fb3e84d0649` |
+    | `meta/split/videos_split.csv` | 227 video | `8d12db9ee43b20e5f4e8514db4d79e9bdcfee551791e308378b2dd828f3ed5cd` |
