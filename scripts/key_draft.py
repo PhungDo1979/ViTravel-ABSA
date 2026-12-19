@@ -139,8 +139,9 @@ def main():
             continue
         t, ann = raw[(r["medoid"], r["comment_id"])]
         data = dict(t["data"], key_role=r["role"], key_contested=r["contested"] or "N", key_why=r["why"],
-                    key_votes=r["has_aspect_votes"])
-        tasks.append({"data": data, "predictions": [{"model_version": f"medoid:{r['medoid']}",
+                    key_votes=r["has_aspect_votes"], key_medoid=r["medoid"])
+        # một model_version chung: Label Studio chỉ điền sẵn predictions của phiên bản đang chọn
+        tasks.append({"data": data, "predictions": [{"model_version": "key_draft",
                                                       "score": r["consensus"], "result": ann.get("result", [])}]})
     json.dump(tasks, open("tasks_key_review.json", "w", encoding="utf-8"), ensure_ascii=False)
 
