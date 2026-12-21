@@ -4,7 +4,7 @@
 __pycache__/
 *.pyc
 *.tmp
-# Dữ liệu (GUIDE_CRAWLING.md): raw/ và private/ chỉ chủ nhiệm giữ; clean/ chứa văn bản bình luận, chia sẻ ngoài GitHub
+# Dữ liệu (docs/GUIDE_CRAWLING.md): raw/ và private/ chỉ chủ nhiệm giữ; clean/ chứa văn bản bình luận, chia sẻ ngoài GitHub
 raw/
 private/
 clean/
@@ -20,3 +20,6 @@ pilot/iaa/disagreements.csv
 
 # cấu hình Claude Code cá nhân (đường dẫn máy riêng)
 .claude/
+
+# sát hạch: disagreements có văn bản bình luận
+pilot/sat_hach/disagreements.csv

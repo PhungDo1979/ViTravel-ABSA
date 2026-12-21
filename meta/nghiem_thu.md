@@ -1,6 +1,6 @@
 # Biên bản nghiệm thu giai đoạn chuẩn bị (02–10/12/2026)
 
-Cách nghiệm thu xem `KE_HOACH_DEN_10-12.md`, mục 8. NT ghi kết quả, không sửa dữ liệu. Mỗi dòng "Không đạt" phải có việc làm lại, người làm và hạn mới.
+Cách nghiệm thu xem `MASTER_PLAN.md`, mục Quy tắc làm việc (bản đầy đủ của giai đoạn chuẩn bị: `git show 4b95e28:KE_HOACH_DEN_10-12.md`, mục 8). NT ghi kết quả, không sửa dữ liệu. Mỗi dòng "Không đạt" phải có việc làm lại, người làm và hạn mới.
 
 ## Cổng nghiệm thu
 
@@ -21,7 +21,7 @@ Theo `MASTER_PLAN.md` mục 4. Chạy lại `iaa.py` sau khi nhóm sửa lỗi; 
 | Lỗi schema pilot | 0 ERROR | `pilot/iaa/issues.csv` sau khi sửa (19/12: 0 ERROR; tối 18/12: 1; sáng 18/12: 10; 16/12: 168) | Đạt (19/12) | B2 sửa C008620 trên Label Studio cho khớp `B2.json`, 19/12 | |
 | Đáp án 150 câu đã duyệt | 150/150, câu tranh chấp đã quyết | `pilot/exports/KEY.json`, `pilot/key/key_plan.csv` | | | |
 | Sát hạch từng người (13.5) | κ target, category, polarity và F1 span ≥ 0,70 so với đáp án | `pilot/sat_hach/report.md` mục Sát hạch | | | |
-| Hướng dẫn v1.4 | đã khóa, có lịch sử phiên bản | `docs/v1.4_de_xuat.md` → bản v1.4 | | | |
+| Hướng dẫn v1.4 | đã khóa, có lịch sử phiên bản | `docs/huong_dan_gan_nhan/v1.4_de_xuat.md` → bản v1.4 | | | |
 | Tập test, dev, chẩn đoán | đã rút, có hash, không trùng video | `meta/split/README.md` (commit `d4632c4`) | | | |
 | Người đo hiệu năng, NT | có tên, không thuộc 6 người gán | `MASTER_PLAN.md` mục Vai trò | | | |
 

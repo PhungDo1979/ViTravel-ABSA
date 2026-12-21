@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 vitravel_collect.py — Thu thập dữ liệu ViTravel-ABSA qua YouTube Data API v3
-(Phần II, Phần III và mục 10.7 của Annotation Guidelines v1.3). Xem GUIDE_CRAWLING.md.
+(Phần II, Phần III và mục 10.7 của Annotation Guidelines v1.3). Xem docs/GUIDE_CRAWLING.md.
 
   python scripts/vitravel_collect.py init
   python scripts/vitravel_collect.py search --dest HALONG CANTHO --pages 2 [--keywords ...] [--by-year 2019 2026]
@@ -181,7 +181,7 @@ def api_key():
             if name.strip() in ("YT_API_KEY", "YOUTUBE_API_KEY"):
                 key = value.strip().strip("'\"")
     if not key:
-        sys.exit("Chưa đặt YT_API_KEY (xem GUIDE_CRAWLING.md, mục 0).")
+        sys.exit("Chưa đặt YT_API_KEY (xem docs/GUIDE_CRAWLING.md, mục 0).")
     return key
 
 
@@ -725,7 +725,7 @@ def cmd_report(args):
             print("  ! " + w)
 
 
-# ============================================================ qc (GUIDE_CRAWLING.md, bước 4)
+# ============================================================ qc (docs/GUIDE_CRAWLING.md, bước 4)
 QC = "clean/qc_sample.csv"
 QC_COLS = ["set", "destination", "comment_id", "reason", "text", "wrong", "aspect", "done", "pii"]
 # luật trùng lặp là so khớp chính xác (có kiểm thử): người chấm không thấy bản kia nên không đưa vào mẫu QC
@@ -812,7 +812,7 @@ def cmd_qc(args):
           f"rồi chạy: python scripts/vitravel_collect.py qc --score")
 
 
-# ============================================================ recheck (sàng lọc kép, GUIDE_CRAWLING.md bước 2)
+# ============================================================ recheck (sàng lọc kép, docs/GUIDE_CRAWLING.md bước 2)
 RECHECK = "meta/recheck.csv"
 RECHECK_SCORE = "meta/recheck_score.json"
 RECHECK_COLS = ["youtube_id", "destination", "url", "title", "channel", "a_keep", "a_video_type", "a_data_tier",
@@ -1004,7 +1004,7 @@ def cmd_pilot(args):
 
 # ============================================================ main
 def main():
-    ap = argparse.ArgumentParser(description="Thu thập dữ liệu ViTravel-ABSA (xem GUIDE_CRAWLING.md)")
+    ap = argparse.ArgumentParser(description="Thu thập dữ liệu ViTravel-ABSA (xem docs/GUIDE_CRAWLING.md)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init")
     s = sub.add_parser("search")

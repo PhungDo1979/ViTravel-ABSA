@@ -95,5 +95,5 @@ Gửi: [bộ phận pháp chế hoặc hội đồng đạo đức nghiên cứu
 
 ### 6. Phụ lục đính kèm
 - Hướng dẫn gán nhãn v1.3, mục 2.5, 2.6, 18.2, 19.4.
-- `GUIDE_CRAWLING.md`: quy trình thu thập và làm sạch.
+- `docs/GUIDE_CRAWLING.md`: quy trình thu thập và làm sạch.
 - Mẫu một bản ghi đã làm sạch, đã che thông tin cá nhân.

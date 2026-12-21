@@ -1,4 +1,4 @@
-# MASTER PLAN ViTravel-ABSA · Paper 1 · cập nhật 19/12/2026
+# MASTER PLAN ViTravel-ABSA · Paper 1 · cập nhật 21/12/2026
 
 Mục tiêu 1: bộ dữ liệu GOLD, benchmark và Paper 1 nộp *Language Resources and Evaluation* ngày **25/03/2027**, hạn cứng **31/03/2027**. Đây là kế hoạch duy nhất còn hiệu lực. Mọi việc phải khớp với hai nguồn quy định ở mục 0. Gặp chỗ lệch thì ghi vào mục 7, không tự đặt quy trình mới.
 
@@ -8,13 +8,13 @@ Master timeline (sơ đồ phụ thuộc, lịch tuần, mốc): repo [`master-p
 
 | Thứ tự | Nguồn | Quy định điều gì |
 |---|---|---|
-| 1 | [Dàn ý Paper 1](docs/Dan_y_paper1.md) | Nội dung bài, bảng, chỉ số, nơi đăng |
-| 2 | Hướng dẫn gán nhãn v1.3 (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx`). Bản v1.4 (dự thảo, khóa 22/12): `docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và bản `.md` cùng tên, dựng bằng `scripts/build_guideline_v14.py` | Quy mô, lấy mẫu, quy trình gán, IAA, benchmark, phát hành. Dàn ý dẫn về các mục này |
-| 3 | Bản thảo `docs/Paper1_draft_v0.1_LRE.docx` | Câu chữ của bài; sửa theo 1 và 2 |
+| 1 | [Dàn ý Paper 1](docs/paper/Dan_y_paper1.md) | Nội dung bài, bảng, chỉ số, nơi đăng |
+| 2 | Hướng dẫn gán nhãn v1.3 (`docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx`). Bản v1.4 (dự thảo, khóa 22/12): `docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và bản `.md` cùng tên, dựng bằng `scripts/build_guideline_v14.py` | Quy mô, lấy mẫu, quy trình gán, IAA, benchmark, phát hành. Dàn ý dẫn về các mục này |
+| 3 | Bản thảo `docs/paper/Paper1_draft_v0.1_LRE.docx` | Câu chữ của bài; sửa theo 1 và 2 |
 
 Số liệu: chỉ dùng snapshot khóa **09/12** (`meta/qc_log.md` có hash, `meta/cleaning_stats.csv`) và kết quả chạy script (`pilot/iaa/`, `validate_absa.py --stats`).
 
-Tài liệu cũ, chỉ để tra cứu và không cập nhật nữa: `KE_HOACH_DU_AN.md` (còn số snapshot 03/12), `KE_HOACH_DEN_10-12.md`, `docs/Kế hoạch 4 tháng.xlsx`, `docs/ban_nhap_02-12.md`. Khi sửa file này thì sửa luôn master timeline cho khớp.
+Kế hoạch cũ đã xóa khỏi repo 21/12 (`KE_HOACH_DU_AN.md`, `KE_HOACH_DEN_10-12.md`, `THONG_KE_CRAWL.md`, `THONG_KE_PILOT.md`); cần tra thì `git show 4b95e28:<tên file>`. Còn để tra cứu, không cập nhật: `docs/luu_tru/Kế hoạch 4 tháng.xlsx`, `docs/luu_tru/ban_nhap_02-12.md` (bản nháp P1–P3). Khi sửa file này thì sửa luôn master timeline cho khớp.
 
 ## Vai trò
 
@@ -30,7 +30,13 @@ Tài liệu cũ, chỉ để tra cứu và không cập nhật nữa: `KE_HOACH_
 | MH | *chưa có người*; CN tạm làm bộ lọc train | Bộ lọc train, code benchmark (P5), chạy thí nghiệm | Code benchmark cần chạy được trước tuần 3 (benchmark sơ bộ) |
 | NT | *chưa có tên* (cần trước 24/12) | Nghiệm thu các cổng, ghi `meta/nghiem_thu.md` | Không phải CN, không sửa dữ liệu |
 
-Quyền với dữ liệu: API key, `raw/`, `private/` chỉ CN giữ. Người gán chỉ làm việc trên Label Studio. Liên lạc và báo cáo hằng ngày theo `KE_HOACH_DEN_10-12.md` mục 1 và S7.
+Quyền với dữ liệu: API key, `raw/`, `private/` chỉ CN giữ. Người gán chỉ làm việc trên Label Studio. Liên lạc và báo cáo hằng ngày theo mục Quy tắc làm việc ngay dưới.
+
+### Quy tắc làm việc
+
+- **Báo cáo hằng ngày** trước 21:00 trên kênh chung: `[mã] ngày` rồi 4 dòng *Xong* (kèm số đếm, ví dụ 40/75), *Đang làm*, *Vướng* (ghi "không" nếu không có), *Ngày mai*.
+- **Nghiệm thu:** người làm không tự nghiệm thu (việc của người gán do CN kiểm; việc của CN, MH do NT kiểm). "Đạt" phải có bằng chứng: output lệnh, commit, tệp, ảnh chụp hoặc email. Không qua cổng trước thì không làm việc của cổng sau, trừ khi NT ghi ngoại lệ. Không đạt thì ghi ngay việc làm lại, người làm, hạn mới. Kết quả ghi vào `meta/nghiem_thu.md`.
+- **Repo:** trên GitHub chỉ có code, tài liệu, `meta/`, `screening/`; không bao giờ có `.env`, `raw/`, `private/`, `clean/`, `tasks_*.json` (đã có trong `.gitignore`). Chỉ CN chạy `vitravel_collect.py` và sửa `meta/`, `screening/`, file `.xlsx` (máy khác chạy sẽ ra bộ mã V/C khác; git không gộp được Excel). MH viết code benchmark trong thư mục hoặc nhánh riêng, mở pull request cho CN duyệt. Trước khi push, CN chạy `git status` và kiểm không có `raw/`, `private/`, `clean/`, `.env`.
 
 ## 1. Quyết định đã chốt
 
@@ -47,6 +53,7 @@ Quyền với dữ liệu: API key, `raw/`, `private/` chỉ CN giữ. Người 
 | 16/12 | Sát hạch 13.5: F1 span ≥ 0,70 tính theo **khớp chồng lấn**; bài báo báo cáo cả khớp chính xác và chồng lấn | v1.3 mục 13.5, 14.2 |
 | 16/12 | Gán kép test: **cặp khác miền, xoay vòng 3 tuần** (9 cặp khác nhau); người thứ ba phân xử thuộc miền không có trong cặp; mỗi lô chèn 5% câu KEY, không ai gặp lại câu cũ. Lịch: `meta/split/test_assignment.csv` | v1.3 mục 13.2, 13.5 |
 | 16/12 | Bộ lọc train dùng LLM: **chưa chốt**, nghiêng về mô hình mở cỡ nhỏ chạy trên Colab. Cần chốt và đo trên pilot trước khi bắt đầu gán train (01/01) | v1.3 mục 2.4.1 |
+| 21/12 | Góp ý 19/12 (lọc bằng từ khóa, rút train 70% HIGH / 30% LOW): **lọc từ khóa chỉ làm mốc so sánh trong §3.4, không thay bộ lọc LLM** (số đo ở mục 2). Train đã lọc ghi `selection_strategy` = `STRATIFIED` (danh mục v1.3 không có `MODEL_RANKED`); v1.4 ghi rõ `STRATIFIED` gồm cả chọn theo điểm bộ lọc. Không dùng lệnh `split`/`prescreen`/`sample` của script 19/12: split đã khóa bằng `split_gold.py` (seed 20261339) | v1.3 mục 2.4.1, 13.4 |
 
 ## 2. Quy mô và lấy mẫu (mỗi điểm đến)
 
@@ -70,6 +77,8 @@ Quy tắc lọc train (MH làm, CN duyệt):
 - Khoảng 85% số câu lấy từ nhóm được đoán có khía cạnh, khoảng 15% từ nhóm được đoán không có.
 - Trong nhóm có khía cạnh: đặt trần cho câu chỉ có VIDEO_QUALITY ở gần tỷ lệ tự nhiên; ưu tiên câu negative, câu có mã hiếm, câu có nhiều khía cạnh.
 - ~~Tỷ lệ câu train có khía cạnh cần đạt: Đà Lạt 64%, Phú Quốc 66%, Nha Trang 72%, Sa Pa 75%, Cần Thơ 81%, Hạ Long 83%.~~ Bỏ 19/12: đo trên kho train (150 câu/điểm đến) thì tỷ lệ tự nhiên chỉ 24–45%, và tổng số câu có khía cạnh trong kho train của mọi điểm đến đều dưới 1.750. Mục tiêu mới: bộ lọc lấy được càng nhiều câu có khía cạnh trong kho càng tốt (độ phủ cao), phần còn lại của 1.750 câu lấy câu không có khía cạnh. Số đo ở `meta/qc_log.md` (Đo tỷ lệ, 19/12).
+- Vì số câu có khía cạnh trong kho train luôn dưới 1.750, phần câu không có khía cạnh trong train tự nhiên chiếm hơn 30%: mô hình vẫn học được cách nhận ra câu không có khía cạnh, không cần đặt riêng tỷ lệ 70/30.
+- Mốc từ khóa (21/12, 284 câu pilot có nhãn đa số, tỷ lệ tự nhiên 37%): chấm 0–3 điểm (≥ 5 từ, có từ khía cạnh, có từ đánh giá). Ngưỡng ≥ 2: độ chính xác 63%, độ phủ **78%**, J 0,51. Claude trên cùng tập: 90%, **85%**, J **0,79**. Không dùng từ khóa làm bộ lọc vì độ phủ dưới 0,85, nhóm LOW còn khoảng 15% câu có khía cạnh mà quy tắc 70/30 sẽ bỏ mất phần lớn, và danh sách từ làm lệch về khía cạnh nói thẳng (bỏ sót câu ngầm ý, tiếng lóng, không dấu). Pilot nhỏ nên khoảng tin cậy còn rộng; nếu prompt Claude từng chỉnh trên pilot thì J 0,79 có thể hơi lạc quan, kiểm lại trên các câu test đầu tiên đã gán kép.
 
 ## 3. Hiện trạng ngày 19/12
 
@@ -80,8 +89,10 @@ Quy tắc lọc train (MH làm, CN duyệt):
   - κ target / category / sentiment = 0,772 / 0,778 / **0,842** (0,771 / 0,768 / 0,771): sentiment đạt mục tiêu 0,80; target và category trên mức tối thiểu 0,60, chưa tới 0,80 (mục 14.4).
   - F1 span khía cạnh 0,471 (chính xác) và 0,627 (chồng lấn) (0,465 / 0,623): lệch chủ yếu ở ranh giới span.
   - Lỗi schema: **0 ERROR** (19/12), từ 168 ngày 16/12, 10 sáng 18/12, 1 tối 18/12. Danh sách: `pilot/iaa/sua_loi.md`.
-- Hướng dẫn v1.4: đã có dự thảo (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và `.md`), gồm quy tắc ranh giới span, gán kép 10%, 4 điểm chờ duyệt C1–C4. Khóa 22/12.
-- Chưa có: tập đáp án `pilot/exports/KEY.json` và sát hạch từng người (mục 13.5), bộ lọc train, code benchmark (P5).
+- Hướng dẫn v1.4: đã có dự thảo (`docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và `.md`), gồm quy tắc ranh giới span, gán kép 10%, 4 điểm chờ duyệt C1–C4. Khóa 22/12.
+- Đáp án `pilot/exports/KEY.json` (20/12): 150 câu, 0 ERROR. CN sửa 61/150 câu so với gợi ý lượt trung tâm (21/39 câu tranh chấp, 40/111 câu còn lại); ghi số này vào §4 cạnh hạn chế "người được sát hạch cũng góp phiếu".
+- Sát hạch 13.5 (20/12, 100 câu, ngưỡng chồng lấn): **5/6 đạt** (B1, B2, N1, N2, T2). **T1 chưa đạt**: κ category 0,605, κ polarity 0,722, F1 span chồng lấn 0,662. Bảng: `pilot/sat_hach/report.md`.
+- Chưa có: sát hạch lại T1, bộ lọc train, code benchmark (P5).
 
 ## 4. Lịch
 
@@ -94,7 +105,7 @@ Quy tắc lọc train (MH làm, CN duyệt):
 - [x] `iaa.py --only` và bảng sát hạch 13.5 (tự hiện khi có `KEY.json`).
 - [x] Danh sách lỗi từng người: `pilot/iaa/sua_loi.md`.
 - [x] Ứng viên Phú Quốc cho người duyệt: `clean/s6b_phuquoc.md` (14 video, 20 bình luận mẫu mỗi video; tệp có văn bản nên không lên git).
-- [x] Đề xuất v1.4: `docs/v1.4_de_xuat.md`. Tóm tắt gửi thầy: `docs/tom_tat_gui_thay.md`. Biên bản: `meta/nghiem_thu.md` đã điền bằng chứng và thêm bảng cổng pilot.
+- [x] Đề xuất v1.4: `docs/huong_dan_gan_nhan/v1.4_de_xuat.md`. Tóm tắt gửi thầy: `docs/bao_cao/tom_tat_gui_thay.md`. Biên bản: `meta/nghiem_thu.md` đã điền bằng chứng và thêm bảng cổng pilot.
 - [x] Bản thảo: "three seeds" → "five seeds".
 - [x] 18/12: dự thảo hướng dẫn v1.4 (`scripts/build_guideline_v14.py` dựng `.docx` và `.md`), 4 điểm chờ C1–C4.
 - [x] 18/12: thu export đã sửa lỗi, chạy lại `iaa.py`: 168 → 10 ERROR; cập nhật `pilot/iaa/` và `sua_loi.md`.
@@ -106,6 +117,8 @@ Quy tắc lọc train (MH làm, CN duyệt):
 - [x] 19/12: S7. Chọn video POOL theo sản lượng khía cạnh (câu có khía cạnh/20 × min(150, n)): Cần Thơ +10, Sa Pa +10, Hạ Long +3, cả ba 40/40 video GOLD. Ước lượng ban đầu (giả sử rút ngẫu nhiên 150 câu/video) đã thay bằng S8.
 - [x] 19/12: S8. Tính lại khi bộ lọc chọn câu trong video (2.4.5 chỉ giới hạn 150 câu/video, không bắt rút ngẫu nhiên ở train). Tổng khía cạnh GOLD ước lượng, bộ lọc phủ 100% / 85%: Cần Thơ 2.040 / 1.850, Phú Quốc 1.980 / 1.760, bốn điểm đến còn lại ≥ 2.280. Chi tiết trong `meta/qc_log.md`.
 - [x] 19/12: S9. Đổi 9 video train ít khía cạnh lấy video POOL tốt hơn: Phú Quốc 4 (lên V1150, V1133, V1203, V1132), Cần Thơ 5 (lên V341, V182, V348, V157, V161). Tổng khía cạnh GOLD ước lượng, bộ lọc phủ 100% / 85%: Phú Quốc 2.610 / 2.360, Cần Thơ 2.110 / 1.910. Hash mới trong `meta/qc_log.md`.
+- [x] 20/12: CN duyệt xong đáp án 150 câu trên Label Studio (3 lượt export, sửa hết lỗi schema), lưu `pilot/exports/KEY.json`. Chạy sát hạch → `pilot/sat_hach/`: 5/6 đạt, T1 chưa đạt. Lưu ý: chạy lại nghiệm thu pilot (`pilot/iaa`) thì không đưa KEY.json vào danh sách tệp.
+- [x] 21/12: xem góp ý 19/12 (`updated_2112/`: readMe, hướng dẫn thu thập mục 7, script có `split`/`prescreen`/`sample`). Đã có sẵn trong kế hoạch, trừ 3 ý đã thêm: định nghĩa `STRATIFIED` trong v1.4, báo cáo tỷ lệ tự nhiên và sau lọc ở §3.4, mốc từ khóa cho việc 7. Đã xóa `updated_2112/` và `docs/ViTravel_thu_thap_du_lieu_0512.zip` (cùng dòng script cũ; `channel-scan`, `autoscreen` giống hệt nhau, lấy lại bằng `git show 2fd14e5:docs/ViTravel_thu_thap_du_lieu_0512.zip`).
 - [x] 19/12: S6d Phú Quốc. Chấm 16 video POOL 60–99 bình luận, 3 video đạt; 2 chỗ cuối ưu tiên kênh mới: nhận V1222, V1199 (V1159 đạt nhưng kênh đã có 252 câu). **Phú Quốc đủ 40/40 video GOLD**, 29 kênh, kênh lớn nhất 10%, sức chứa train **2.410 câu**. Hash mới trong `meta/qc_log.md`.
 
 Còn lại, cần người:
@@ -114,12 +127,12 @@ Còn lại, cần người:
 |---|---|---|---|---|
 | 1 | ~~Sửa lỗi schema~~ Xong 19/12: 168 → 10 → 1 → 0 ERROR. Còn: B2 sửa C008620 trên Label Studio cho khớp export (xem `pilot/iaa/sua_loi.md`) | B2 | 19/12, trước họp | — |
 | 2 | Gặp T1 (29% câu có khía cạnh) và B2 (58%) | CN | 17/12 | — |
-| 3 | Import `tasks_key_review.json` vào một dự án Label Studio; duyệt 39 câu tranh chấp (lọc `key_contested = Y`; bản làm mới 19/12), bấm Submit cả 150 câu; Export → `pilot/exports/KEY.json` | CN | 18/12 | — |
+| 3 | ~~Duyệt đáp án 150 câu, export `pilot/exports/KEY.json`~~ Xong 20/12: 0 ERROR, CN sửa 61/150 câu so với gợi ý | CN | 18/12 | — |
 | 4 | ~~Duyệt video Phú Quốc~~ Xong 19/12: nhận 8 video (S6b: V1305, V1213, V1209; S6c: V1202, V1178, V1153; S6d: V1222, V1199), Phú Quốc 40/40. V1209, V1153 không còn là ngoại lệ: theo sản lượng khía cạnh (cách chọn S7) cả hai vẫn hơn các video thay thế; dự phòng nếu cần đổi: V1159, V1165, V1291, V1254, V1279 | CN | 19/12 | — |
-| 5 | Họp: chốt v1.4 (`docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`), duyệt các điểm chờ C1–C4 trong mục Phiên bản 1.4 (ngưỡng F1 sát hạch đã chốt: chồng lấn). Chỉ gửi file cho nhóm sau khi đã thu export sửa lỗi (việc 1) | CN, 6 người gán | 19/12 | 3 |
-| 6 | Sát hạch: `iaa.py pilot/exports/*.json --only pilot/key/sat_hach_ids.txt --videos meta/videos.jsonl --out pilot/sat_hach` | CN | 20/12 | 1, 3, 5 |
-| 7 | Bộ lọc train bằng LLM: chốt mô hình, đo trên pilot, hạn trước 01/01. Bộ lọc chấm hết bình luận của video train (khoảng 58.000 câu) rồi chọn tối đa 150 câu/video; cần độ phủ ≥ 0,85, Cần Thơ khoảng 0,9. Qwen2.5-7B zero-shot không đủ (J 0,31–0,37); cần mô hình mạnh hơn. Mục tiêu là độ phủ cao (bắt hết câu có khía cạnh), không còn mức 64–83% | CN | trước 01/01 | chọn mô hình |
-| 8 | Gửi `docs/tom_tat_gui_thay.md` cho thầy | CN | 20/12 | 5 |
+| 5 | Họp: chốt v1.4 (`docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`), duyệt các điểm chờ C1–C4 trong mục Phiên bản 1.4 (ngưỡng F1 sát hạch đã chốt: chồng lấn). Chỉ gửi file cho nhóm sau khi đã thu export sửa lỗi (việc 1) | CN, 6 người gán | 19/12 | 3 |
+| 6 | ~~Sát hạch~~ Xong 20/12 (`pilot/sat_hach/report.md`): 5/6 đạt. **T1 chưa đạt** (κ category 0,605, polarity 0,722, F1 chồng lấn 0,662): chưa được gán test. Cần chốt cách sát hạch lại: cả 150 câu đáp án T1 đã gán ở pilot, nên phải có tập mới (đề xuất: ôn lỗi category trên 50 câu đào tạo, rồi gán 30–50 câu mới có đáp án của CN). Nếu T1 chưa đạt trước 25/12 thì chia lại cặp trong `meta/split/test_assignment.csv` | CN, T1 | 24/12 | 1, 3, 5 |
+| 7 | Bộ lọc train bằng LLM: chốt mô hình, đo trên pilot, hạn trước 01/01. Bộ lọc chấm hết bình luận của video train (khoảng 58.000 câu) rồi chọn tối đa 150 câu/video; cần độ phủ ≥ 0,85, Cần Thơ khoảng 0,9. Qwen2.5-7B zero-shot không đủ (J 0,31–0,37); cần mô hình mạnh hơn. Mục tiêu là độ phủ cao (bắt hết câu có khía cạnh), không còn mức 64–83%. Ghi kết quả đối chiếu trên pilot (kèm mốc từ khóa J 0,51) vào `meta/qc_log.md` | CN | trước 01/01 | chọn mô hình |
+| 8 | Gửi `docs/bao_cao/tom_tat_gui_thay.md` cho thầy | CN | 20/12 | 5 |
 | 9 | Khóa v1.4; tạo dự án Label Studio cho test theo `meta/split/test_assignment.csv` (đã chia cặp và chèn 5% câu KEY) | CN | 22/12 | 3, 5 |
 | 10 | Có tên người đo hiệu năng (ngoài nhóm) và NT | CN | 22/12 | — |
 | 11 | Cổng pilot, NT điền `meta/nghiem_thu.md` | NT | 24/12 | 6, 9, 10 |
@@ -158,7 +171,7 @@ Còn lại, cần người:
 | Mục | Số liệu | Lấy từ |
 |---|---|---|
 | §3.3 Làm sạch | Phễu theo lý do loại, QC kèm khoảng tin cậy 95% theo điểm đến, số câu có che thông tin | `meta/cleaning_stats.csv`, `meta/qc_log.md` |
-| §3.4 Lấy mẫu, chia tập | Kích thước các tập, quy tắc lọc train và trọng số, 2 tập chẩn đoán, video Phú Quốc đưa lên GOLD | Split và log lọc của MH |
+| §3.4 Lấy mẫu, chia tập | Kích thước các tập, quy tắc lọc train và trọng số, 2 tập chẩn đoán, video Phú Quốc đưa lên GOLD; tỷ lệ câu có khía cạnh **tự nhiên** (từ test) và **sau lọc** (từ train), nêu tỷ lệ tự nhiên thấp như một phát hiện; bộ lọc LLM so với mốc từ khóa | Split và log lọc của MH |
 | §4.5 IAA | κ target / category / sentiment; F1 span chính xác và chồng lấn; F1 bộ đầy đủ; **trước** (pilot) và **sau** (test) hiệu chỉnh | `scripts/iaa.py` |
 | §4.6 Hiệu năng người | F1 theo từng tác vụ trên 600 câu | `iaa.py`, so với nhãn đã phân xử |
 | §4.7 Chi phí | Giây/câu và giây/khía cạnh (trung vị, IQR) | `annotation_seconds` |
@@ -179,6 +192,7 @@ Còn lại, cần người:
 ## 7. Việc đồng bộ tài liệu
 
 - [ ] Bản thảo: ~~"three seeds" → 5 seed~~ (đã sửa 16/12); ESM_4; §4 và phụ lục ghi 10%; §3.4 mô tả bộ lọc train, 2 tập chẩn đoán, video Phú Quốc.
+- [ ] Hướng dẫn v1.4, phần `selection_strategy`: `STRATIFIED` gồm cả chọn theo điểm bộ lọc (LLM hoặc từ khóa) (quyết định 21/12; trước khi khóa 22/12).
 - [x] Hướng dẫn v1.4: bảng mục 2.4.1 ghi gán kép 10%; quy tắc ranh giới span (có trong dự thảo 18/12, khóa 22/12).
 - [x] `KE_HOACH_DU_AN.md`, `KE_HOACH_DEN_10-12.md`, README: đã đánh dấu thay bằng file này (16/12). Excel ghi "cũ" trong README.
 - [x] Master timeline (`master-plan-vitravel/index.html`) cập nhật theo file này (18/12); bỏ bản sao trong repo này, bảng vai trò chuyển về đây.

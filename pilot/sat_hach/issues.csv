@@ -1,0 +1,23 @@
+﻿annotator,comment_id,level,issue,detail
+B1,C021433,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trụng', 'nước lèo']"
+B1,C023335,WARN,question_thieu_question_aspects,
+B1,C023365,WARN,question_thieu_question_aspects,
+B1,C051308,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['ạ']
+B1,C058691,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['quá chừng']
+B1,C066738,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['heng']
+B1,C074175,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trái']
+B2,C058691,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['quá chừng', 'nha']"
+B2,C066738,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['heng']
+B2,C073058,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['coi']
+N1,C016774,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['coi']
+N1,C021433,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trụng', 'nước lèo']"
+N1,C036297,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['có lý']
+T1,C021433,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['dơ']
+T1,C065982,WARN,phan_xu_thieu_ghi_chu,
+T1,C067624,WARN,phan_xu_thieu_ghi_chu,
+T2,C021433,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trụng', 'nước lèo', 'dơ']"
+T2,C029910,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['kêu']
+T2,C053463,WARN,question_thieu_question_aspects,
+T2,C058630,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['a']
+T2,C058631,WARN,validator_warn,"[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['a', 'nha']"
+T2,C074175,WARN,validator_warn,[10.11] Từ chưa có trong từ điển phương ngữ (cân nhắc bổ sung): ['trái']

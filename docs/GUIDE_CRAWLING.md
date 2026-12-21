@@ -11,7 +11,7 @@ Việc đầu tiên của kế hoạch (27/11 – 10/12/2026): tìm và chốt v
 | Tập vàng thô (GOLD) | 5.000–8.000 | 2.500–4.000, từ 30–40 video, ≥ 10 kênh | 10/12/2026 |
 | Tổng kho thô (GOLD + POOL) | 50.000–80.000 | 25.000–40.000, khoảng 100–150 video | 31/01/2027 |
 
-Ngày 06/12 cả ba miền đã thu 24.000–26.000 GOLD thô, cao hơn dải trên; nghiệm thu GOLD theo ngưỡng GOLD sạch sau cap ở bảng dưới, không theo dải này (`KE_HOACH_DU_AN.md` mục 3).
+Ngày 06/12 cả ba miền đã thu 24.000–26.000 GOLD thô, cao hơn dải trên; nghiệm thu GOLD theo ngưỡng GOLD sạch sau cap ở bảng dưới, không theo dải này (`git show 4b95e28:KE_HOACH_DU_AN.md`, mục 3).
 
 Script `scripts/vitravel_collect.py` theo Phần II, Phần III và mục 10.7 của hướng dẫn gán nhãn v1.3, chỉ dùng thư viện chuẩn của Python 3.8 trở lên.
 
@@ -221,7 +221,7 @@ Tệp đầu ra:
 python scripts/vitravel_collect.py qc
 ```
 
-Lệnh rút ngẫu nhiên 100 bình luận bị loại và 100 bình luận được giữ mỗi điểm đến vào `clean/qc_sample.csv`. Nhóm thường làm trên Google Sheet chung (`KE_HOACH_DEN_10-12.md`, quy trình S1–S2). Với mỗi dòng:
+Lệnh rút ngẫu nhiên 100 bình luận bị loại và 100 bình luận được giữ mỗi điểm đến vào `clean/qc_sample.csv`. Nhóm thường làm trên Google Sheet chung (`git show 4b95e28:KE_HOACH_DEN_10-12.md`, quy trình S1–S2). Với mỗi dòng:
 
 - Đánh `x` vào cột **`done`** cho **mọi** dòng đã đọc. Dòng thiếu `done` không được tính và bị `qc --score` báo "chưa chấm".
 - Với dòng `kept`, đánh `x` vào cột **`aspect`** nếu bình luận nhắc ít nhất một khía cạnh của điểm đến. `qc --score` dùng cột này để in tỷ lệ r.
@@ -311,7 +311,7 @@ Import `tasks_pilot.json` vào Label Studio cho đợt đào tạo bắt đầu 
 
 ## 6. Mở rộng kho POOL (11/12/2026 – 31/01/2027)
 
-> **Chưa chạy được trên repo.** `channel-scan` và `autoscreen` chỉ có trong script bản 05/12 (`docs/ViTravel_thu_thap_du_lieu_0512.zip`), bản đó dùng `raw/V*.jsonl`, sơ đồ ID và cột CSV khác repo. Port hai lệnh vào `scripts/vitravel_collect.py`, thử `autoscreen --dry-run` trên bản sao và khóa GOLD trước khi chạy thật (xem `KE_HOACH_DU_AN.md` mục 3).
+> **Chưa chạy được trên repo.** `channel-scan` và `autoscreen` chỉ có trong script bản 05/12 (đã xóa khỏi repo 21/12; lấy lại bằng `git show 2fd14e5:docs/ViTravel_thu_thap_du_lieu_0512.zip > bk.zip`), bản đó dùng `raw/V*.jsonl`, sơ đồ ID và cột CSV khác repo. Port hai lệnh vào `scripts/vitravel_collect.py`, thử `autoscreen --dry-run` trên bản sao và khóa GOLD trước khi chạy thật (xem `git show 4b95e28:KE_HOACH_DU_AN.md`, mục 3).
 
 POOL là kho chưa gán nhãn, phục vụ mục tiêu 2–3. Không cần xem từng video như GOLD, nên phần lớn việc được tự động.
 

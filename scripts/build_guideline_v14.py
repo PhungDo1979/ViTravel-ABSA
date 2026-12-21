@@ -1,7 +1,7 @@
 """Dựng hướng dẫn v1.4 từ docx v1.3: chèn/sửa đúng chỗ, giữ định dạng gốc; rồi xuất Markdown từ chính docx kết quả.
 Cần python-docx. Chạy từ thư mục gốc repo:
-  python scripts/build_guideline_v14.py docs/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx \
-      docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx docs/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.md
+  python scripts/build_guideline_v14.py docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx \
+      docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.md
 Sửa nội dung v1.4 ở script này rồi chạy lại; không sửa tay bản .md."""
 import copy, re, sys
 import docx
