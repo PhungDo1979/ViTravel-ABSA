@@ -10,6 +10,10 @@
 | Hướng dẫn gán nhãn v1.3 (`docs/huong_dan_gan_nhan/…version1.3…docx`); v1.4 dự thảo, khóa 22/12 (`docs/huong_dan_gan_nhan/…version1.4…docx` / `.md`) | Quy mô, lấy mẫu, quy trình gán, IAA, benchmark |
 | [docs/GUIDE_CRAWLING.md](docs/GUIDE_CRAWLING.md) | Cách thu thập, sàng lọc, làm sạch dữ liệu |
 
+## Sàng lọc LLM trên Colab
+
+[Hướng dẫn](docs/LLM_SCREENING_COLAB.md) · [Notebook](notebooks/ViTravel_LLM_Screening.ipynb) · Đầu vào riêng `clean/llm_screening/vitravel_input.json.gz`. Chạy PILOT trước, sau đó dùng FULL cho train.
+
 ## Script (`scripts/`, chỉ dùng thư viện chuẩn Python ≥ 3.8, trừ `build_guideline_v14.py` cần python-docx)
 
 | Script | Việc |
@@ -23,6 +27,7 @@
 | `split_gold.py` | Chia GOLD theo video, rút test/dev/tập chẩn đoán (đã khóa) → `meta/split/` |
 | `assign_test.py` | Chia cặp gán test khác miền → `meta/split/test_assignment.csv` |
 | `do_ty_le.py` | Rút mẫu đo tỷ lệ câu có khía cạnh trong kho train → `clean/do_ty_le/` |
+| `prepare_llm_screening.py`, `build_screening_notebook.py` | Tạo gói train và pilot cục bộ, dựng notebook từ `llm_screening.py` |
 | `build_guideline_v14.py` | Dựng hướng dẫn v1.4 `.docx` và `.md` |
 | `test_vitravel_collect.py`, `test_iaa.py` | Kiểm thử offline |
 
