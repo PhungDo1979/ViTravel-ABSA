@@ -28,7 +28,7 @@ TERMS = {
     "CLEANLINESS": "(?:phòng|khách sạn|hotel|ks|homestay|resort|nhà tắm).{0,48}\\b(?:sạch|bẩn|dơ|hôi|mốc|dơ dáy)|ga giường|chăn ga|dọn phòng|vệ sinh phòng|rệp giường",
     "FACILITIES": "wifi|wi-fi|hồ bơi|bể bơi|điều hòa|điều hoà|máy lạnh|thang máy|nước nóng|tiện nghi|bồn tắm",
     "FOOD": "ngon|món|bún|hải sản|ẩm thực|đồ ăn|quán ăn|bánh|tươi|nhậu|quán cà phê",
-    "SERVICE": "phục vụ|nhân viên|thái độ|hướng dẫn viên|người bán|lễ tân|chủ quán|tài xế|phuc vu",
+    "SERVICE_QUALITY": "phục vụ|nhân viên|thái độ|hướng dẫn viên|người bán|lễ tân|chủ quán|tài xế|phuc vu",
     "PRICE": "giá|đắt|rẻ|mắc|chặt chém|chi phí|đáng tiền|bao nhiêu tiền|[0-9]+ ?(?:k|ngàn|nghìn|triệu|đ)",
     "ACTIVITY": "trải nghiệm|lặn|tắm biển|chèo|trekking|leo núi|săn mây|chụp hình|chụp ảnh|câu cá",
     "SAFETY": "nguy hiểm|an toàn|trộm|cướp|móc túi|lừa đảo|tai nạn|sạt lở|nước xiết|lừa khách|chạy ẩu|an ninh|đuối nước",

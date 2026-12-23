@@ -12,7 +12,7 @@
 
 **HƯỚNG DẪN GÁN NHÃN DỮ LIỆU PHÂN TÍCH CẢM XÚC THEO KHÍA CẠNH (ASPECT-BASED SENTIMENT ANALYSIS — ABSA) CHO BÌNH LUẬN YOUTUBE VỀ DU LỊCH TẠI SÁU ĐIỂM ĐẾN THUỘC BA MIỀN BẮC – TRUNG – NAM**
 
-**Phiên bản:** 1.4 (dự thảo 18/12/2026, khóa dự kiến 22/12/2026)
+**Phiên bản:** 1.4 (chốt nội dung 22/12/2026, khóa 24/12/2026)
 
 **Ngôn ngữ:** Tiếng Việt
 
@@ -34,7 +34,7 @@
 
 ## Phiên bản 1.4 (so với 1.3)
 
-Phiên bản 1.4 bổ sung quy tắc và ví dụ cho các trường hợp mà người gán nhãn hiểu khác nhau trong đợt gán nhãn thử 300 bình luận với 6 người (κ của quyết định có khía cạnh hay không là 0,605; F1 span khía cạnh khớp chính xác 0,465; tỷ lệ bình luận có khía cạnh giữa các người gán nhãn dao động từ 29% đến 58%). **Mọi bổ sung đều suy ra từ nguyên tắc và quy tắc sẵn có của phiên bản 1.3**; mỗi chỗ bổ sung ghi rõ mục căn cứ. Lược đồ nhãn, 18 mã danh mục, 3 target, 5 nhãn cảm xúc và schema các tệp không thay đổi.
+Phiên bản 1.4 bổ sung quy tắc và ví dụ cho các trường hợp mà người gán nhãn hiểu khác nhau trong đợt gán nhãn thử 300 bình luận với 6 người (κ của quyết định có khía cạnh hay không là 0,605; F1 span khía cạnh khớp chính xác 0,471; tỷ lệ bình luận có khía cạnh giữa các người gán nhãn dao động từ 28,4% đến 56,9%). **Các bổ sung suy ra từ nguyên tắc và quy tắc sẵn có của phiên bản 1.3**, trừ bốn trường hợp C1–C4 và các quyết định của nhóm được ghi rõ bên dưới. Phiên bản này đổi tên một mã và ba nhóm cho khỏi trùng với target (mục 5.5.1). Số lượng mã danh mục (18), nhóm (13), target (3), nhãn cảm xúc (5), nghĩa của từng mã và schema các tệp không thay đổi. Đợt gán nhãn thử dùng phiên bản 1.3; tập test, dev và train được gán nhãn theo phiên bản 1.4.
 
 | **STT** | **Nội dung thay đổi** | **Vị trí** | **Căn cứ trong v1.3** |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Phiên bản 1.4 bổ sung quy tắc và ví dụ cho các trường hợp mà n
 | 2 | Làm rõ điều kiện khía cạnh ẩn: lời khen chung, từ đánh giá chỉ ra danh mục, từ chỉ việc đi hoặc trải nghiệm | Mục 5.3; 10.2 | Mục 5.3, 10.2, 4.4, Ví dụ 8 |
 | 3 | Ranh giới span: aspect_text, opinion span, evidence span; khoảng trắng, dấu câu, placeholder | Mục 5.2; 7.1; 7.2; 7.3 | Mục 5.2, 7.1 (đoạn ngắn nhất), 7.2 |
 | 4 | Ví dụ target cho các danh mục có hai target | Mục 4.3; 4.4 | Mục 4.1, 4.2, 4.3 |
-| 5 | Cặp danh mục dễ nhầm: SCENERY và ACCOMMODATION, tiện nghi ngoài cơ sở lưu trú, SAFETY và ENVIRONMENT, PRICE và SERVICE khi bị nói thách; thứ tự chọn danh mục | Mục 5.6.1, 5.6.2, 5.6.5, 5.6.9–5.6.13 | Mục 4.3, 5.5.2, 5.7, 8.5, 10.9 |
+| 5 | Cặp danh mục dễ nhầm: SCENERY và ACCOMMODATION, tiện nghi ngoài cơ sở lưu trú, SAFETY và ENVIRONMENT, PRICE và SERVICE_QUALITY khi bị nói thách; thứ tự chọn danh mục | Mục 5.6.1, 5.6.2, 5.6.5, 5.6.9–5.6.13 | Mục 4.3, 5.5.2, 5.7, 8.5, 10.9 |
 | 6 | Ví dụ cho các cụm đánh giá mức trung bình; từ mô tả không tự mang cực tính; so sánh trước và nay | Mục 6.9; 6.10; 6.11 | Mục 6.3, 6.4, 6.6, 6.7, 6.9, 7.2, 11.3 |
 | 7 | comment_type: hệ quả của thứ tự ưu tiên, câu cảm thán dạng hỏi, câu hỏi kèm lời khen; sarcasm cần đủ hai vế | Mục 9.2; 9.3 | Mục 6.8, 9.2, 9.3, 10.4.2, 15.3 |
 | 8 | Trường hợp đặc biệt mới: người xuất hiện trong video, video sai thông tin, bình luận dài nhiều chủ đề, chơi chữ; thêm dòng cho các bảng 10.2, 10.5, 10.9; phản ứng cảm xúc bằng chữ; danh tiếng; vùng và cả nước | Mục 10.2, 10.3, 10.5, 10.6, 10.9, 10.10, 10.12–10.15 | Mục 4.1, 5.5.2, 10.3, 10.4, 10.6, 10.10 |
@@ -51,17 +51,20 @@ Phiên bản 1.4 bổ sung quy tắc và ví dụ cho các trường hợp mà n
 | 11 | Thao tác trên công cụ gán nhãn: vùng, thuộc tính, relation | Mục 11.4 | Mục 11.1–11.3, 13.6 |
 | 12 | Gán nhãn kép train và dev 10%; cặp gán nhãn test khác miền, đổi cặp hằng tuần; F1 span sát hạch tính theo khớp chồng lấn; cách chấm sát hạch đợt đầu | Mục 2.4.1; 2.4.4; 13.2; 13.5 | Quyết định của nhóm ngày 09/12 và 16/12/2026; mục 13.2 (10–15%) |
 | 13 | Bổ sung checklist | Mục 17.1 | — |
+| 14 | Đổi tên mã SERVICE thành SERVICE_QUALITY; đổi tên nhóm DESTINATION thành NATURE_ENVIRONMENT, SERVICE thành SERVICE_QUALITY, VIDEO thành VIDEO_QUALITY. Tên target giữ nguyên | Mục 5.5.1; 5.5.2; 5.7 | Mục 4.1, 5.5.1 |
+| 15 | Bình luận có ý kiến về video kèm thông tin du lịch neutral là VIDEO_OPINION, thống nhất với thứ tự ưu tiên ở mục 9.2 | Mục 9.1; 15.3 | Mục 9.2 |
+| 16 | selection_strategy: STRATIFIED gồm cả cách chọn theo điểm của bộ lọc | Mục 3.6 | Quyết định của nhóm ngày 21/12/2026 |
 
 Ba đề xuất trong bản nháp họp ngày 16/12 không được đưa vào vì trái với phiên bản 1.3: khu vui chơi có vé là SERVICE (mục 4.3 quy định DESTINATION khi được đánh giá như điểm tham quan); cảnh nhìn từ nơi lưu trú là ACCOMMODATION (mục 4.3 và 8.5 quy định SCENERY, target SERVICE); “tạm” mặc định là positive (mục 6.9 quy định theo ngữ cảnh).
 
-**Các điểm chờ nhóm duyệt.** Phiên bản 1.3 chưa có quy định cho bốn trường hợp dưới đây. Trong lúc chờ duyệt (họp 19/12, khóa phiên bản 22/12/2026), người gán nhãn dùng cách gán tạm thời ghi trong bảng.
+**Bốn trường hợp phiên bản 1.3 chưa quy định.** Chủ nhiệm dự án duyệt cách gán dưới đây ngày 22/12/2026; áp dụng cho toàn bộ dữ liệu gán theo phiên bản 1.4.
 
-| **Mã** | **Trường hợp** | **Cách gán tạm thời** | **Lý do** |
+| **Mã** | **Trường hợp** | **Cách gán** | **Lý do** |
 |---|---|---|---|
 | C1 | Địa điểm lân cận thuộc tỉnh khác mà video giới thiệu trong chuyến đi (ví dụ một điểm thuộc Lai Châu trong video về Sa Pa) | Gán như thuộc điểm đến khi tiêu đề hoặc mô tả đặt địa điểm đó trong chuyến đi tới điểm đến | Video tập gold đã được duyệt là thuộc điểm đến; mục 10.10 chưa nói đến trường hợp này |
 | C2 | Bình luận chỉ dùng từ trỏ nơi chốn, không kèm danh từ (“Ở đây đẹp quá”) | Khía cạnh ẩn, đối tượng lấy từ tiêu đề; context_used TITLE | Mục 5.3: đối tượng không được nêu bằng chữ; mục 10.8 chỉ có ví dụ kèm danh từ (“Ở đây biển đẹp thật”) |
-| C3 | Lời khen chung kèm lời cảm ơn chia sẻ (“Hay quá, cảm ơn bạn chia sẻ”) | Không gán: các mảng rỗng, OTHER. Chỉ gán VIDEO_QUALITY khi bình luận nêu video, clip, kênh hoặc cách làm video | Nguyên tắc 2 và mục 10.2. Nếu nhóm thấy chữ “chia sẻ” đủ chỉ video thì đổi thành VIDEO_QUALITY, aspect_text “chia sẻ” |
-| C4 | Thêm vào bảng 10.9: hoang sơ, yên bình, mộc mạc, trong lành → thường positive | Áp dụng như các dòng “Thường positive” khác của bảng | Bảng 10.9 là danh sách mở; nguyên tắc 8 yêu cầu duyệt trước khi dùng |
+| C3 | Lời khen chung kèm lời cảm ơn chia sẻ (“Hay quá, cảm ơn bạn chia sẻ”) | Không gán: các mảng rỗng, OTHER. Chỉ gán VIDEO_QUALITY khi bình luận nêu video, clip, kênh hoặc cách làm video | Nguyên tắc 2 và mục 10.2. |
+| C4 | Thêm vào bảng 10.9: hoang sơ, yên bình, mộc mạc, trong lành → thường positive | Áp dụng như các dòng “Thường positive” khác của bảng | Bảng 10.9 là danh sách mở; đã duyệt theo nguyên tắc 8 |
 
 ## Phiên bản 1.3 (so với 1.2)
 
@@ -277,7 +280,7 @@ Từ bảng trên, tính mới của bộ dữ liệu gồm:
 | Tính khái quát hóa | Địa điểm: 6 điểm đến theo 3 miền × 2 loại hình; 6 loại video; ≥ 10 kênh mỗi điểm đến; trải nhiều năm và nhiều mùa; chia tập theo video. Vùng miền ngôn ngữ: nhãn dấu hiệu phương ngữ, phân tầng theo phương ngữ, tập chẩn đoán phương ngữ | Mỗi điểm đến có tập test khoảng 500 bình luận theo phân bố tự nhiên; báo cáo độ phân kỳ Jensen–Shannon của phân bố khía cạnh và tỷ lệ từ ngoài từ vựng giữa các điểm đến; báo cáo phân bố phương ngữ theo điểm đến và bảng chéo miền điểm đến × phương ngữ; ≥ 300 bình luận gold có dấu hiệu phương ngữ mỗi miền; kết quả mô hình theo điểm đến và theo nhóm phương ngữ | 2.1, 2.4.5, 10.11, 16.2–16.4 |
 | Đủ độ lớn | Hai tầng: tập gold và kho chưa gán nhãn | Gold khoảng 15.000 bình luận, tối thiểu 2.000 khía cạnh mỗi điểm đến (tổng tối thiểu 12.000 khía cạnh); kho tối thiểu 60.000 bình luận; mã chi tiết có dưới 100 khía cạnh được gộp lên nhóm cấp cao khi huấn luyện | 2.4, 5.5 |
 | Được chuẩn hóa | Schema cố định, Unicode NFC, mã nhãn cố định, một công cụ gán nhãn cố định, script kiểm tra tự động, quản lý phiên bản | 100% bản ghi qua validate_absa.py; công bố schema, script kiểm tra và phiên bản hướng dẫn | Phần III, 7.3, 13.6, XV |
-| Đủ độ tin cậy | Người gán nhãn từ cả ba miền, được đào tạo và sát hạch; gán nhãn độc lập, phân xử; tập test gán nhãn kép 100%; tập train và dev gán nhãn kép 10–15%; rà soát có hỗ trợ LLM | Kappa cho target, category, polarity đạt mục tiêu 0,80 (tối thiểu 0,60); báo cáo F1 bộ đầy đủ giữa người gán nhãn, đặt cạnh ACOS (75,86%) và MEMD-ABSA (68,52%); báo cáo số nhãn được sửa sau rà soát | 13.5, XIII, XIV, 15.6 |
+| Đủ độ tin cậy | Người gán nhãn từ cả ba miền, được đào tạo và sát hạch; gán nhãn độc lập, phân xử; tập test gán nhãn kép 100%; tập train và dev gán nhãn kép 10%; rà soát có hỗ trợ LLM | Kappa cho target, category, polarity đạt mục tiêu 0,80 (tối thiểu 0,60); báo cáo F1 bộ đầy đủ giữa người gán nhãn, đặt cạnh ACOS (75,86%) và MEMD-ABSA (68,52%); báo cáo số nhãn được sửa sau rà soát | 13.5, XIII, XIV, 15.6 |
 | Đánh giá bằng LLM | Hai nghĩa: (1) dùng bộ dữ liệu làm benchmark đánh giá LLM; (2) dùng LLM hỗ trợ đánh giá chất lượng nhãn | (1) Công bố lời nhắc; báo cáo tỷ lệ đầu ra hợp lệ, F1 theo miền, đồng thuận LLM – người. (2) Báo cáo số bản ghi được LLM đánh dấu, tỷ lệ được người xác nhận là lỗi | 16.5, 15.6 |
 | Benchmark tái lập | Tập test cố định trước, chia theo video, nhiều hạt ngẫu nhiên; chính sách phát hành dữ liệu | Công bố mã định danh, nhãn, tệp chia tập, script tải lại và kiểm tra, cấu hình; báo cáo tỷ lệ bình luận còn tải lại được; kết quả có trung bình và độ lệch chuẩn | 2.6, 13.4, 15.5, 16.2 |
 
@@ -341,7 +344,7 @@ Lý do lựa chọn:
 
 Tên điểm đến dùng tên du lịch quen thuộc. Đơn vị hành chính sau sắp xếp năm 2025 (ví dụ Phú Quốc là đặc khu thuộc tỉnh An Giang; Đà Lạt thuộc tỉnh Lâm Đồng mới) được ghi trong tài liệu mô tả bộ dữ liệu, không ảnh hưởng đến nhãn.
 
-Danh sách là cố định cho phiên bản 1.3. Một điểm đến chỉ được thay bằng điểm dự phòng cùng miền khi khảo sát ban đầu cho thấy không đủ video tập trung vào điểm đến đó hoặc không đủ bình luận để đạt quy mô ở mục 2.4. Nếu thay Đà Lạt bằng Huế, thí nghiệm chuyển gần Sa Pa ↔ Đà Lạt không còn; điều này phải được ghi nhận phiên bản.
+Danh sách là cố định từ phiên bản 1.3. Một điểm đến chỉ được thay bằng điểm dự phòng cùng miền khi khảo sát ban đầu cho thấy không đủ video tập trung vào điểm đến đó hoặc không đủ bình luận để đạt quy mô ở mục 2.4. Nếu thay Đà Lạt bằng Huế, thí nghiệm chuyển gần Sa Pa ↔ Đà Lạt không còn; điều này phải được ghi nhận phiên bản.
 
 ## 2.2. Tiêu chí lựa chọn video
 
@@ -609,7 +612,7 @@ status: DONE, NEEDS_ADJUDICATION, ADJUDICATED, EXCLUDED.
 adjudication: mô tả quyết định phân xử; note: ghi chú.
 label_source: HUMAN (người gán từ đầu) hoặc LLM_CORRECTED (LLM gán trước, người kiểm tra và sửa).
 annotation_round: số thứ tự vòng gán nhãn (0 là tập khởi tạo; 1, 2, … là các vòng học chủ động).
-selection_strategy: cách bình luận được chọn để gán nhãn (RANDOM, STRATIFIED, UNCERTAINTY, DIVERSITY, HYBRID).
+selection_strategy: cách bình luận được chọn để gán nhãn (RANDOM, STRATIFIED, UNCERTAINTY, DIVERSITY, HYBRID). STRATIFIED gồm cả chọn theo điểm của bộ lọc (LLM hoặc từ khóa).
 annotation_seconds: thời gian gán nhãn, dùng để tính chi phí gán nhãn trong mục tiêu 3.
 ```
 
@@ -660,7 +663,7 @@ Bảng sau cho biết các tổ hợp thường gặp. Ràng buộc **bắt bu�
 | FOOD | SERVICE hoặc DESTINATION | Quán cụ thể → SERVICE; ẩm thực của vùng → DESTINATION. |
 | PRICE | SERVICE hoặc DESTINATION | Giá của cơ sở kinh doanh cụ thể (lưu trú, ăn uống, tour, nhà xe) → SERVICE; giá vé điểm tham quan (cáp treo, khu vui chơi) và chi phí chung của chuyến đi hoặc điểm đến → DESTINATION. |
 | TRANSPORT, LOCATION | DESTINATION hoặc SERVICE | Đường sá, khả năng tiếp cận → DESTINATION; nhà xe, vị trí khách sạn → SERVICE. |
-| SERVICE, ACTIVITY | SERVICE hoặc DESTINATION | Nhân viên, tour → SERVICE; hoạt động tự do như tắm biển → DESTINATION. |
+| SERVICE_QUALITY, ACTIVITY | SERVICE hoặc DESTINATION | Nhân viên, tour → SERVICE; hoạt động tự do như tắm biển → DESTINATION. |
 | VIDEO_QUALITY | VIDEO (bắt buộc) | — |
 
 **Ví dụ bổ sung (v1.4).** Với các danh mục có thể đi với hai target, áp dụng quy tắc 4.2: cơ sở, sản phẩm hoặc một lần dùng dịch vụ cụ thể là SERVICE; đặc điểm chung của điểm đến là DESTINATION.
@@ -745,7 +748,7 @@ Không dùng khía cạnh ẩn khi bình luận chỉ có từ cảm thán chung
 - Điều kiện “danh mục có thể xác định mà không cần suy đoán” được thỏa khi từ đánh giá tự nó chỉ ra danh mục, hoặc chỉ ra danh mục khi đọc cùng tiêu đề: “mắc”, “rẻ” → PRICE (“Mắc quá!” ở mục 10.2); “trong lành” → ENVIRONMENT; “đông”, “chen chúc” → CROWDING; “lạnh”, “nóng”, “mưa” → WEATHER; “ngon”, “dở” dưới video về món ăn → FOOD.
 - Khía cạnh ẩn luôn có opinion span (điều kiện thứ nhất) nên không bao giờ mang nhãn neutral. Khía cạnh ẩn luôn ghi TITLE hoặc DESCRIPTION trong context_used (mục 15.3); không chỉ ra được tiêu đề hay mô tả nào xác định đối tượng thì không phải khía cạnh ẩn.
 - VIDEO_QUALITY không dùng khía cạnh ẩn: chỉ gán khi bình luận nêu video, clip, kênh, cách quay, cách dẫn hoặc người làm video (mục 4.4).
-- Bình luận chỉ dùng từ trỏ nơi chốn, không kèm danh từ (“Ở đây đẹp quá”, “Chỗ này thích ghê”): từ trỏ nơi chốn cho biết người viết nói về nơi chốn, không nói về video. Tạm thời gán khía cạnh ẩn với đối tượng lấy từ tiêu đề (điểm chờ duyệt C2).
+- Bình luận chỉ dùng từ trỏ nơi chốn, không kèm danh từ (“Ở đây đẹp quá”, “Chỗ này thích ghê”): từ trỏ nơi chốn cho biết người viết nói về nơi chốn, không nói về video. Gán khía cạnh ẩn với đối tượng lấy từ tiêu đề (trường hợp C2).
 
 **Lưu ý:** Khía cạnh ẩn cần được đánh dấu khi thống kê bộ dữ liệu (tỷ lệ khía cạnh tường minh và khía cạnh ẩn), tương tự cách ACOS và MEMD-ABSA báo cáo.
 
@@ -755,7 +758,7 @@ Một đối tượng chỉ được tạo thành khía cạnh khi có căn cứ
 
 Ví dụ: “Mình đi Fansipan, bản Cát Cát và chợ Sa Pa.” chỉ là liệt kê địa điểm, không tạo khía cạnh. Nếu bình luận là “Mình đi Fansipan, bản Cát Cát và chợ Sa Pa. Bản Cát Cát đẹp nhất.” thì chỉ tạo khía cạnh cho phần được đánh giá: aspect_text "Bản Cát Cát", ATTRACTION, DESTINATION, positive.
 
-**Bốn câu hỏi trước khi tạo khía cạnh (v1.4).** Trong đợt gán nhãn thử, tỷ lệ bình luận có khía cạnh giữa các người gán nhãn dao động từ 29% đến 58%, chủ yếu vì mỗi người hiểu khác nhau thế nào là “đối tượng được đánh giá”. Trước khi tạo khía cạnh, trả lời lần lượt bốn câu hỏi dưới đây; dừng ở câu đầu tiên có câu trả lời “không” và để các mảng rỗng.
+**Bốn câu hỏi trước khi tạo khía cạnh (v1.4).** Trong đợt gán nhãn thử, tỷ lệ bình luận có khía cạnh giữa các người gán nhãn dao động từ 28,4% đến 56,9%, chủ yếu vì mỗi người hiểu khác nhau thế nào là “đối tượng được đánh giá”. Trước khi tạo khía cạnh, trả lời lần lượt bốn câu hỏi dưới đây; dừng ở câu đầu tiên có câu trả lời “không” và để các mảng rỗng.
 
 - **(1) Đọc hiểu được không?** Chỉ gán khi bình luận có một cách hiểu hợp lý duy nhất, kể cả khi viết không dấu hoặc sai chính tả (mục 10.9). Nếu một phần bình luận có hai cách đọc cho ra nhãn khác nhau và phần còn lại không giúp phân định, không gán phần đó.
 - **(2) Đối tượng có thuộc phạm vi không?** Xem bảng phạm vi dưới đây.
@@ -770,7 +773,7 @@ Phạm vi đối tượng:
 | Vùng chứa điểm đến, khi nói đặc điểm chung của vùng: “Người dân miền Tây hiếu khách” (ví dụ LOCAL_CULTURE, mục 5.5.2) | Cả nước: “Việt Nam đẹp quá”, “non sông gấm vóc”, vì không phải một trong sáu điểm đến (mục 10.10) |
 | Cơ sở, dịch vụ, món ăn, hoạt động, người dân và người bán ở điểm đến | Người xuất hiện trong video khi bình luận nói về ngoại hình, tính cách, đời tư, cách ăn uống của họ (mục 10.12) |
 | Video và người làm video trong vai trò làm video: cách quay, dựng, dẫn, nội dung, độ chính xác (VIDEO_QUALITY) | Chính người bình luận, các bình luận khác, các kênh YouTube khác, chính trị |
-| Địa điểm lân cận mà tiêu đề hoặc mô tả giới thiệu là một phần của chuyến đi tới điểm đến (tạm thời, điểm chờ duyệt C1) | “Du lịch” nói chung, không gắn với điểm đến nào: “Đi du lịch thích thật” |
+| Địa điểm lân cận mà tiêu đề hoặc mô tả giới thiệu là một phần của chuyến đi tới điểm đến (trường hợp C1) | “Du lịch” nói chung, không gắn với điểm đến nào: “Đi du lịch thích thật” |
 
 Đánh giá và không đánh giá:
 
@@ -797,20 +800,22 @@ Taxonomy được tổ chức hai cấp, kế thừa cách tổ chức Entity �
 | **Nhóm cấp cao** | **Mã chi tiết (aspect_category)** | **Phạm vi** |
 |---|---|---|
 | OVERALL – Đánh giá tổng thể | OVERALL | Hài lòng, không hài lòng chung về chuyến đi hoặc điểm đến |
-| DESTINATION – Điểm đến | SCENERY, WEATHER, ENVIRONMENT | Cảnh quan, khí hậu, thời tiết, môi trường, không khí |
+| NATURE_ENVIRONMENT – Thiên nhiên, môi trường | SCENERY, WEATHER, ENVIRONMENT | Cảnh quan, khí hậu, thời tiết, môi trường, không khí |
 | ATTRACTION – Điểm tham quan | ATTRACTION | Danh lam, di tích, khu vui chơi cụ thể |
 | TRANSPORTATION – Giao thông | TRANSPORT, LOCATION | Phương tiện, đường đi, vị trí và khả năng tiếp cận |
 | ACCOMMODATION – Lưu trú | ACCOMMODATION, CLEANLINESS, FACILITIES | Phòng, vệ sinh, tiện nghi của cơ sở lưu trú |
 | FOOD – Ẩm thực | FOOD | Món ăn, đặc sản, thức uống, nhà hàng |
-| SERVICE – Dịch vụ | SERVICE | Thái độ và chất lượng phục vụ |
+| SERVICE_QUALITY – Dịch vụ | SERVICE_QUALITY | Thái độ và chất lượng phục vụ |
 | PRICE – Chi phí | PRICE | Giá vé, giá dịch vụ, chi phí tổng thể |
 | ACTIVITIES – Hoạt động | ACTIVITY | Tham quan, vui chơi, trải nghiệm |
 | SAFETY – An toàn | SAFETY | An ninh, lừa đảo, tai nạn, an toàn cá nhân |
 | CROWD – Mật độ khách | CROWDING | Đông đúc, chờ đợi, quá tải |
 | LOCAL_CULTURE – Văn hóa địa phương | LOCAL_CULTURE | Phong tục, lễ hội, bản sắc, người dân |
-| VIDEO – Video (bổ sung) | VIDEO_QUALITY | Chất lượng và nội dung video |
+| VIDEO_QUALITY – Video (bổ sung) | VIDEO_QUALITY | Chất lượng và nội dung video |
 
-Nhóm VIDEO được bổ sung ngoài 12 nhóm về du lịch để ghi nhận ý kiến về video (target VIDEO), vì các nghiên cứu về bình luận YouTube du lịch cho thấy bình luận đề cập cả điểm đến lẫn chất lượng video.
+Nhóm VIDEO_QUALITY được bổ sung ngoài 12 nhóm về du lịch để ghi nhận ý kiến về video (target VIDEO), vì các nghiên cứu về bình luận YouTube du lịch cho thấy bình luận đề cập cả điểm đến lẫn chất lượng video.
+
+**Tên mã và tên target (v1.4).** Trong phiên bản 1.3, ba tên DESTINATION, SERVICE và VIDEO vừa là target vừa là tên nhóm, riêng SERVICE còn là một mã. Từ phiên bản 1.4, ba tên này chỉ dùng cho target; nhóm và mã dùng tên trong bảng trên.
 
 ### 5.5.2. Định nghĩa mã chi tiết
 
@@ -827,7 +832,7 @@ Nhóm VIDEO được bổ sung ngoài 12 nhóm về du lịch để ghi nhận �
 | CLEANLINESS | Mức độ sạch sẽ hoặc vệ sinh của cơ sở lưu trú | “Phòng tắm rất bẩn.” |
 | FACILITIES | Cơ sở vật chất, trang thiết bị, tiện nghi của cơ sở lưu trú | “Hồ bơi resort rộng.”<br>“Mất nước cả buổi.” |
 | FOOD | Hương vị, chất lượng, độ đa dạng, vệ sinh an toàn của món ăn, thức uống | “Bánh xèo ngon.”<br>“Hải sản ở chợ không tươi.” |
-| SERVICE | Chất lượng phục vụ, thái độ nhân viên, hướng dẫn viên, người bán hàng | “Nhân viên resort nhiệt tình.”<br>“Người bán hàng chặt chém.” |
+| SERVICE_QUALITY | Chất lượng phục vụ, thái độ nhân viên, hướng dẫn viên, người bán hàng | “Nhân viên resort nhiệt tình.”<br>“Người bán hàng chặt chém.” |
 | PRICE | Giá cả, chi phí, đánh giá đắt rẻ hoặc đáng tiền | “Vé cáp treo hơi mắc.” |
 | ACTIVITY | Hoạt động hoặc trải nghiệm du lịch cụ thể | “Chèo SUP ở vịnh rất thích.”<br>“Trekking Sa Pa mệt nhưng vui.” |
 | SAFETY | An toàn, an ninh, lừa đảo, rủi ro tai nạn | “Đi đêm ở đây khá yên tâm.” |
@@ -859,9 +864,9 @@ Quy mô hoặc đặc điểm của chính điểm tham quan (“Chợ gì mà r
 - ACTIVITY: đánh giá **việc làm** tại nơi đó (“Đi xuồng ra chợ nổi rất thú vị”).
 - LOCAL_CULTURE: đánh giá **bản sắc, phong tục, con người** (“Văn hóa mua bán trên sông của miền Tây đặc sắc”).
 
-### 5.6.4. SERVICE và LOCAL_CULTURE
+### 5.6.4. SERVICE_QUALITY và LOCAL_CULTURE
 
-Người đang phục vụ du khách trong vai trò dịch vụ (nhân viên, hướng dẫn viên, tài xế, người bán hàng) → SERVICE. Người dân địa phương nói chung, không trong vai trò cung cấp dịch vụ → LOCAL_CULTURE. “Cô bán hàng ở chợ nói thách” → SERVICE; “Người Đà Lạt nói chuyện nhẹ nhàng” → LOCAL_CULTURE.
+Người đang phục vụ du khách trong vai trò dịch vụ (nhân viên, hướng dẫn viên, tài xế, người bán hàng) → SERVICE_QUALITY. Người dân địa phương nói chung, không trong vai trò cung cấp dịch vụ → LOCAL_CULTURE. “Cô bán hàng ở chợ nói thách” → SERVICE_QUALITY; “Người Đà Lạt nói chuyện nhẹ nhàng” → LOCAL_CULTURE.
 
 ### 5.6.5. ENVIRONMENT và CLEANLINESS
 
@@ -893,15 +898,15 @@ FACILITIES chỉ dùng cho cơ sở lưu trú (mục 5.5.2). Theo mục 5.7: ti�
 
 Rác, ô nhiễm, nước đục, tiếng ồn → ENVIRONMENT. Nguy hiểm cho người: lừa đảo, trộm cắp, tai nạn, nước xiết, sạt lở, sinh vật gây hại (đỉa, sứa) → SAFETY (mục 5.5.2). Bình luận có cả hai (“Sông nhiều rác, lại có đỉa”) → hai khía cạnh.
 
-### 5.6.12. PRICE và SERVICE khi bị nói thách
+### 5.6.12. PRICE và SERVICE_QUALITY khi bị nói thách
 
-Danh mục theo chủ thể bị chê (mục 10.9). Chủ thể là giá, hàng hóa hoặc nơi chốn (“Đồ ăn chặt chém”, “Bãi biển chặt chém”) → PRICE, negative. Chủ thể là người bán hoặc nhân viên (“Người bán hàng chặt chém”, ví dụ SERVICE ở mục 5.5.2) → SERVICE, negative. Bình luận chê cả hai (“Bán mắc mà còn quát khách”) → hai khía cạnh.
+Danh mục theo chủ thể bị chê (mục 10.9). Chủ thể là giá, hàng hóa hoặc nơi chốn (“Đồ ăn chặt chém”, “Bãi biển chặt chém”) → PRICE, negative. Chủ thể là người bán hoặc nhân viên (“Người bán hàng chặt chém”, ví dụ SERVICE_QUALITY ở mục 5.5.2) → SERVICE_QUALITY, negative. Bình luận chê cả hai (“Bán mắc mà còn quát khách”) → hai khía cạnh.
 
 ### 5.6.13. Thứ tự chọn danh mục khi phân vân
 
 Cụ thể hóa năm bước cuối mục 8.5:
 
-- Từ đánh giá chỉ ra thuộc tính → chọn theo thuộc tính: “đẹp” với cảnh → SCENERY; “sạch”, “bẩn” → theo nơi chốn (mục 5.6.5); “ngon” → FOOD; “đắt”, “rẻ” → PRICE; “đông” → CROWDING; “thân thiện” → SERVICE hoặc LOCAL_CULTURE theo vai trò (mục 5.6.4).
+- Từ đánh giá chỉ ra thuộc tính → chọn theo thuộc tính: “đẹp” với cảnh → SCENERY; “sạch”, “bẩn” → theo nơi chốn (mục 5.6.5); “ngon” → FOOD; “đắt”, “rẻ” → PRICE; “đông” → CROWDING; “thân thiện” → SERVICE_QUALITY hoặc LOCAL_CULTURE theo vai trò (mục 5.6.4).
 - Từ đánh giá chung (“tuyệt”, “thích”, “đáng đi”, “ổn”) → chọn theo loại đối tượng: cả điểm đến → OVERALL; điểm tham quan có tên → ATTRACTION; nơi lưu trú → ACCOMMODATION; món ăn → FOOD; hoạt động → ACTIVITY; xe, tàu, đường → TRANSPORT.
 - “Đẹp” với đối tượng không phải cảnh: nơi lưu trú → ACCOMMODATION; tàu, xe → TRANSPORT; món ăn → FOOD; video → VIDEO_QUALITY; người trong video → không gán (mục 10.12).
 - Vẫn còn hai mã: chọn mã cụ thể hơn (khác OVERALL) và chọn NEEDS_ADJUDICATION (mục 8.5, bước 5).
@@ -917,6 +922,8 @@ Dữ liệu đã gán nhãn theo phiên bản 1.0 (nếu có) được chuyển 
 | FACILITIES (ngoài lưu trú) | Mã phù hợp | Rà soát thủ công: tiện nghi của khu tham quan → ATTRACTION, bãi đỗ xe → TRANSPORT. |
 | Các mã còn lại | Giữ nguyên | Bổ sung target theo Phần IV. |
 | Câu hỏi gán neutral | — | Xóa khía cạnh; ghi comment_type QUESTION và question_aspects. |
+
+**Từ phiên bản 1.3 sang 1.4.** Nhãn của đợt gán nhãn thử không phải gán lại. Khi chuyển đổi dữ liệu, giá trị SERVICE trong aspect_category và question_aspects được đổi tự động thành SERVICE_QUALITY; giá trị SERVICE trong target giữ nguyên. Nhóm cấp cao được suy ra lại theo bảng ở mục 5.5.1.
 
 # PHẦN VI. NHÃN CẢM XÚC
 
@@ -1117,7 +1124,7 @@ Hai nhãn trong phần này được lưu ở comments_meta.jsonl. Chúng không
 | **comment_type** | **Định nghĩa** | **Ví dụ** |
 |---|---|---|
 | OPINION | Có ít nhất một khía cạnh với target DESTINATION hoặc SERVICE mang cảm xúc positive, negative, mixed hoặc undetermined | “Biển Nha Trang sạch, nước trong.” |
-| VIDEO_OPINION | Chỉ có ý kiến về video (mọi khía cạnh đều có target VIDEO) | “Video quay đẹp thật, xem rất cuốn.” |
+| VIDEO_OPINION | Có khía cạnh target VIDEO; khía cạnh về điểm đến hoặc dịch vụ, nếu có, đều neutral | “Video quay đẹp thật, xem rất cuốn.” |
 | QUESTION | Hỏi thông tin, không biểu đạt đánh giá | “Đi từ Hà Nội lên Sa Pa mất bao lâu?” |
 | INFORMATION | Cung cấp thông tin thuộc phạm vi taxonomy; mọi khía cạnh (nếu có) đều neutral | “Resort cách chợ đêm 3 km.”<br>“Vé cáp treo giờ là 800 nghìn.” |
 | OTHER | Lời chào, cảm ơn chung, kể lại không đánh giá, cảm thán hoặc emoji không xác định được đối tượng | “Cảm ơn bạn.”, “Đẹp quá!”, “Mình đi rồi.” |
@@ -1195,7 +1202,7 @@ Bình luận ngắn thường thiếu đối tượng được đánh giá hoặ
 | “Nhìn thích quá!” (video có nhiều đối tượng) | Các mảng rỗng; OTHER | Không xác định được đối tượng |
 | “Trong lành ghê!” (video về một điểm đến) | ENVIRONMENT, DESTINATION, positive, aspect_text "" | “trong lành” chỉ ra danh mục |
 | “Dạ không ạ”, “Chuẩn rồi” (trả lời bình luận khác) | Các mảng rỗng; OTHER | Không hiểu được khi tách khỏi bình luận cha (mục 10.8) |
-| “Hay quá, cảm ơn bạn chia sẻ” | Tạm thời: các mảng rỗng; OTHER (điểm chờ duyệt C3) | Không nêu video hay cách làm video |
+| “Hay quá, cảm ơn bạn chia sẻ” | Các mảng rỗng; OTHER (trường hợp C3) | Không nêu video hay cách làm video |
 
 ## 10.3. Bình luận chỉ có emoji
 
@@ -1217,12 +1224,12 @@ Bình luận mỉa mai được gán nhãn theo ý nghĩa mà người bình lu�
 | “Phòng sạch sẽ ghê, bụi bám đầy.” | CLEANLINESS | negative | Khen ngược với bằng chứng |
 | “Đúng là thiên đường du lịch, bãi biển đông đến mức không nhúc nhích nổi!” | CROWDING | negative | Lời khen trái ngược tình trạng đông đúc |
 | “Giá rẻ quá nhỉ, có mỗi đĩa ghẹ mà hết cả triệu!” | PRICE | negative | Mỉa mai về giá |
-| “Dịch vụ nhanh thật, gọi nhân viên mãi không thấy.” | SERVICE | negative | Lời khen mâu thuẫn với trải nghiệm |
+| “Dịch vụ nhanh thật, gọi nhân viên mãi không thấy.” | SERVICE_QUALITY | negative | Lời khen mâu thuẫn với trải nghiệm |
 | “Sa Pa tháng 1 mà, đúng là thiên đường nhiệt đới!” | WEATHER | negative hoặc undetermined | So sánh trái ngược, cần ngữ cảnh |
 
 ### 10.4.2. Xử lý khi không chắc chắn có phải mỉa mai hay không
 
-**Trường hợp A — Có bằng chứng mỉa mai rõ:** “Dịch vụ tuyệt vời thật, chờ nhận phòng hai tiếng.” → SERVICE, negative; sarcasm = YES.
+**Trường hợp A — Có bằng chứng mỉa mai rõ:** “Dịch vụ tuyệt vời thật, chờ nhận phòng hai tiếng.” → SERVICE_QUALITY, negative; sarcasm = YES.
 
 **Trường hợp B — Có thể là mỉa mai nhưng thiếu ngữ cảnh:** “Đỉnh cao luôn!” → nếu không xác định được đối tượng, để các mảng rỗng; sarcasm = NO; đánh dấu NEEDS_ADJUDICATION.
 
@@ -1247,7 +1254,7 @@ Bình luận có hàm ý là bình luận mà người đọc cần suy ra ý ki
 | “Giá này thì chắc lần sau mình chọn chỗ khác.” | PRICE | negative | Hàm ý không hài lòng với giá |
 | “Phòng nhỏ đến mức mở vali cũng khó.” | ACCOMMODATION | negative | Hàm ý phòng không đáp ứng nhu cầu |
 | “Khách sạn xa phố cổ, tối muốn đi chơi cũng ngại.” | LOCATION | negative | Hàm ý vị trí gây bất tiện |
-| “Mới 9 giờ tối mà hàng quán đã đóng gần hết.” | SERVICE hoặc LOCAL_CULTURE | Có thể negative | Cần phân xử phạm vi danh mục |
+| “Mới 9 giờ tối mà hàng quán đã đóng gần hết.” | SERVICE_QUALITY hoặc LOCAL_CULTURE | Có thể negative | Cần phân xử phạm vi danh mục |
 | “Đi một lần là đủ rồi.” | Chưa chắc xác định được | Có thể negative | Thiếu đối tượng cụ thể |
 | “Đường xa thật, bù lại cảnh đẹp.” | TRANSPORT và SCENERY | negative và positive | Hai ý kiến thuộc hai khía cạnh khác nhau |
 | “Nên quy hoạch cảnh quan thêm.” | Không tạo khía cạnh | — | Chỉ đề xuất, không đánh giá hiện trạng |
@@ -1361,7 +1368,7 @@ Dữ liệu ba miền chứa nhiều từ địa phương và cách viết tắt
 |---|---|---|
 | mắc, mắc dữ | đắt, rất đắt | PRICE, negative |
 | rẻ rề, rẻ bèo | rất rẻ | PRICE, thường positive |
-| chặt chém, chém, hét giá | bán giá cao bất hợp lý | PRICE negative; nếu nhắm vào người bán thì có thể thêm SERVICE negative |
+| chặt chém, chém, hét giá | bán giá cao bất hợp lý | PRICE negative; nếu nhắm vào người bán thì có thể thêm SERVICE_QUALITY negative |
 | dữ thần, dữ dằn, quá trời, hết nấc, xỉu | rất (nhấn mạnh) | Giữ trong opinion span, không đổi cực tính |
 | hông, hổng, hong, k, ko, hk, kh | không | Lưu ý phủ định: “hông ngon” là negative |
 | răng, rứa, mô, tê, chi | sao, thế, đâu, kia, gì (miền Trung) | Thường xuất hiện trong câu hỏi; xác định comment_type |
@@ -1370,7 +1377,7 @@ Dữ liệu ba miền chứa nhiều từ địa phương và cách viết tắt
 | bt | bình thường hoặc biết | Xác định theo ngữ cảnh; nếu không rõ, không dùng làm opinion span |
 | đỉnh, xịn, xịn sò, chill, phê | rất tốt, dễ chịu | Thường positive |
 | tệ hại, phèn, xu cà na | kém | Thường negative |
-| hoang sơ, yên bình, mộc mạc, trong lành | còn nguyên vẻ tự nhiên, yên tĩnh, giản dị, không khí sạch | Thường positive (điểm chờ duyệt C4) |
+| hoang sơ, yên bình, mộc mạc, trong lành | còn nguyên vẻ tự nhiên, yên tĩnh, giản dị, không khí sạch | Thường positive (trường hợp C4) |
 | Bãi chém (chơi chữ từ Bãi Cháy) | nơi hay chặt chém | PRICE negative (mục 10.15) |
 
 Bình luận không dấu (“bien dep qua”) vẫn được gán nhãn nếu hiểu được; aspect_text là "bien", không thêm dấu. Từ không có trong bảng và chưa rõ nghĩa được ghi vào tệp quản trị để bổ sung bảng ở phiên bản sau.
@@ -1387,7 +1394,7 @@ Chữ không dấu có hai cách đọc cho ra nhãn khác nhau (“canh” là 
 **Bổ sung (v1.4):**
 
 - Vùng chứa điểm đến (“miền Tây” với Cần Thơ, “Tây Bắc” với Sa Pa) được gán khi nói về đặc điểm chung của vùng, như ví dụ “Người dân miền Tây hiếu khách” (mục 5.5.2). Cả nước (“Việt Nam đẹp quá”, “non sông gấm vóc”) không phải một trong sáu điểm đến nên không gán.
-- Địa điểm lân cận thuộc tỉnh khác mà tiêu đề hoặc mô tả giới thiệu như một phần chuyến đi tới điểm đến: tạm thời gán như thuộc điểm đến (điểm chờ duyệt C1).
+- Địa điểm lân cận thuộc tỉnh khác mà tiêu đề hoặc mô tả giới thiệu như một phần chuyến đi tới điểm đến: gán như thuộc điểm đến (trường hợp C1).
 - So sánh mà chỉ nêu địa điểm ngoài phạm vi (“[nơi khác] không sánh được”): không gán (mục 6.11).
 
 ## 10.11. Nhãn dấu hiệu phương ngữ
@@ -1428,7 +1435,7 @@ Mục 4.1 xếp vào VIDEO “cách dẫn của người làm video”; ngoại 
 | “Bạn review kỹ, thông tin chi tiết.” | VIDEO_QUALITY, VIDEO, positive | Nội dung, tính hữu ích |
 | “Chị xinh quá.”, “Cả nhà dễ thương ghê.”, “Anh này ăn khỏe thật.” | Các mảng rỗng; OTHER | Ngoại hình, tính cách, thói quen |
 | Trêu chọc hoặc xúc phạm người làm video | Các mảng rỗng; OTHER; nếu nặng thì ghi chú “LOAI: CONG_KICH” (mục 10.7) | — |
-| “Cô bán hàng trong clip dễ thương ghê.” | SERVICE, SERVICE, positive | Người bán là người cung cấp dịch vụ ở điểm đến (mục 5.6.4) |
+| “Cô bán hàng trong clip dễ thương ghê.” | SERVICE_QUALITY, SERVICE, positive | Người bán là người cung cấp dịch vụ ở điểm đến (mục 5.6.4) |
 
 ## 10.13. Bình luận chỉ ra video sai thông tin
 
@@ -2112,7 +2119,7 @@ Tệp nhãn bổ sung (comments_meta.jsonl):
 {"comment_id":"C000009","video_id":"V008","parent_comment_id":"","language":"vi","comment_type":"OPINION","sarcasm":"NO","dialect_markers":"SOUTH","dialect_terms":["dữ thần","rẻ rề"],"question_aspects":[],"context_used":[],"transcript_segment_ids":[]}
 ```
 
-**Giải thích:** “dữ thần” là từ nhấn mạnh (= rất), “rẻ rề” = rất rẻ. Người dân không phải nhân viên phục vụ nên dùng LOCAL_CULTURE, không dùng SERVICE. “đặc sản ở đây” nói chung về ẩm thực của điểm đến, không chỉ đích danh quán nào, nên target là DESTINATION.
+**Giải thích:** “dữ thần” là từ nhấn mạnh (= rất), “rẻ rề” = rất rẻ. Người dân không phải nhân viên phục vụ nên dùng LOCAL_CULTURE, không dùng SERVICE_QUALITY. “đặc sản ở đây” nói chung về ẩm thực của điểm đến, không chỉ đích danh quán nào, nên target là DESTINATION.
 
 ## 12.10. Ví dụ 10 — Bình luận không có khía cạnh được đánh giá (Nha Trang, miền Trung)
 
@@ -2393,7 +2400,7 @@ Báo cáo chỉ số đồng thuận theo từng miền để phát hiện khó 
 Tổng hợp bất đồng theo nhóm:
 
 - OVERALL so với SCENERY; SCENERY so với ATTRACTION; ATTRACTION so với ACTIVITY và LOCAL_CULTURE.
-- SERVICE so với LOCAL_CULTURE; ENVIRONMENT so với CLEANLINESS; ACCOMMODATION so với PRICE.
+- SERVICE_QUALITY so với LOCAL_CULTURE; ENVIRONMENT so với CLEANLINESS; ACCOMMODATION so với PRICE.
 - DESTINATION so với SERVICE; ý kiến về video so với ý kiến về điểm đến.
 - neutral so với undetermined; mixed so với nhiều khía cạnh riêng biệt.
 - Câu hỏi so với ý kiến; nghĩa đen so với mỉa mai; ý kiến người viết so với ý kiến trích dẫn.
@@ -2456,7 +2463,7 @@ Hiệu năng con người là mức tham chiếu để diễn giải kết quả
 | neutral | Không có opinion span liên kết; có ít nhất một evidence span |
 | Khía cạnh ẩn | aspect_text = "" thì phải có ít nhất một link |
 | comment_type = QUESTION | aspect_sentiment là [] |
-| comment_type = VIDEO_OPINION | Mọi khía cạnh có target VIDEO |
+| comment_type = VIDEO_OPINION | Có ít nhất một khía cạnh target VIDEO; mọi khía cạnh target khác đều neutral |
 | comment_type = OPINION | Có ít nhất một khía cạnh target khác VIDEO với cảm xúc khác neutral |
 | comment_type = INFORMATION | Mọi khía cạnh đều neutral |
 | comment_type = OTHER | aspect_sentiment là [] |
@@ -2489,6 +2496,7 @@ Mỗi lần sửa hướng dẫn phải ghi nhận: mã phiên bản, ngày cậ
 | 1.1 | 11/2026 | Chỉnh sửa lược đồ nhãn, schema và quy trình kiểm soát chất lượng (xem phần Tóm tắt thay đổi). | Có, nếu đã có dữ liệu v1.0: chuyển đổi theo mục 5.7 |
 | 1.2 | 11/2026 | Chốt 6 điểm đến theo mục tiêu đề tài; đính chính nguồn; bổ sung học chủ động, đánh giá LLM, phần mở rộng bản chép lời. | Không với nhãn cốt lõi; bổ sung context_used cho dữ liệu đã gán |
 | 1.3 | 11/2026 | Bổ sung nội dung phục vụ công bố bộ dữ liệu: ghi nhận thời gian gán nhãn, hiệu năng con người, bộ mô hình cơ sở của benchmark, hồ sơ công bố (Phần XIX). | Không |
+| 1.4 | 22/12/2026 (khóa 24/12/2026) | Bổ sung quy tắc và ví dụ sau đợt gán nhãn thử; duyệt bốn trường hợp C1–C4; đổi tên mã và nhóm trùng với target. Chủ nhiệm dự án duyệt. | Không. Mã SERVICE của đợt gán nhãn thử được đổi tên tự động (mục 5.7) |
 
 ## 15.6. Rà soát chất lượng có hỗ trợ LLM
 

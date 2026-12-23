@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-absa_labelstudio.py — Cầu nối giữa Label Studio và schema của Annotation Guidelines v1.3.
+absa_labelstudio.py — Cầu nối giữa Label Studio và schema của Annotation Guidelines v1.4.
 
 Ba lệnh con:
   config   Tạo tệp cấu hình giao diện gán nhãn (label_config.xml) cho Label Studio.
@@ -28,20 +28,28 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
-    from validate_absa import (CATEGORIES, TARGETS, COMMENT_TYPES, SARCASM, DIALECT_LABELS,
+    from validate_absa import (CATEGORIES, CATEGORY_RENAMED, TARGETS, COMMENT_TYPES, SARCASM, DIALECT_LABELS,
                                TOP_FIELDS, META_FIELDS)
 except ImportError:
     sys.exit("Không tìm thấy validate_absa.py. Hãy đặt absa_labelstudio.py cùng thư mục với validate_absa.py.")
 
-GUIDELINE_VERSION = "1.3"
+GUIDELINE_VERSION = "1.4"
 CATEGORY_ORDER = ["OVERALL", "SCENERY", "WEATHER", "ENVIRONMENT", "ATTRACTION", "TRANSPORT", "LOCATION",
-                  "ACCOMMODATION", "CLEANLINESS", "FACILITIES", "FOOD", "SERVICE", "PRICE", "ACTIVITY",
+                  "ACCOMMODATION", "CLEANLINESS", "FACILITIES", "FOOD", "SERVICE_QUALITY", "PRICE", "ACTIVITY",
                   "SAFETY", "CROWDING", "LOCAL_CULTURE", "VIDEO_QUALITY"]
 assert set(CATEGORY_ORDER) == CATEGORIES
 
 # Tên các thẻ trong cấu hình (from_name trong dữ liệu xuất)
 SPAN_TAG = "label"
 ASPECT, IMPLICIT, OPINION, EVIDENCE = "ASPECT", "IMPLICIT_ASPECT", "OPINION", "EVIDENCE"
+
+
+def choice_values(name, val):
+    """Giá trị đã chọn; mã khía cạnh của v1.3 được đổi sang tên v1.4 (target giữ nguyên)."""
+    v = val.get("choices")
+    if v and name in ("aspect_category", "question_aspects"):
+        v = [CATEGORY_RENAMED.get(x, x) for x in v]
+    return v
 
 
 # ============================================================ config
@@ -231,7 +239,7 @@ def convert_task(task, ann):
             s, e = resolve_span(text, val, f"{cid} vùng {r.get('id')}")
             regions[r["id"]] = {"label": labels[0], "start": s, "end": e}
         elif typ in ("choices", "textarea"):
-            content = val.get("choices") if typ == "choices" else val.get("text")
+            content = choice_values(name, val) if typ == "choices" else val.get("text")
             if "start" in val or r.get("id") in span_ids:  # thuộc tính theo vùng
                 per_region[r["id"]][name] = content
             else:
@@ -329,7 +337,7 @@ def convert_task(task, ann):
     return record, meta, admin
 
 
-def write_outputs(out_dir, rows):
+def write_outputs(out_dir, rows, version=GUIDELINE_VERSION):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "absa_labels.jsonl"), "w", encoding="utf-8") as f:
         for rec, _, _ in rows:
@@ -343,7 +351,7 @@ def write_outputs(out_dir, rows):
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         for _, _, a in rows:
-            w.writerow(a)
+            w.writerow({**a, "guideline_version": version})
 
 
 def export(args):
@@ -362,7 +370,7 @@ def export(args):
                     errors.append(f"[{annotator_id(a)}] {e}")
         for who, rows in by_ann.items():
             safe = re.sub(r"[^\w.@-]", "_", who)
-            write_outputs(os.path.join(args.out_dir, safe), rows)
+            write_outputs(os.path.join(args.out_dir, safe), rows, args.guideline_version)
             print(f"Người gán nhãn {who}: {len(rows)} bình luận → {os.path.join(args.out_dir, safe)}")
     else:
         rows, errors = [], []
@@ -371,7 +379,7 @@ def export(args):
                 rows.append(convert_task(t, pick_annotation(t, args.annotator, args.ground_truth)))
             except ConvertError as e:
                 errors.append(str(e))
-        write_outputs(args.out_dir, rows)
+        write_outputs(args.out_dir, rows, args.guideline_version)
         print(f"Đã chuyển {len(rows)}/{len(tasks)} bình luận → {args.out_dir}")
     for e in errors:
         print("[LỖI]", e)
@@ -382,7 +390,7 @@ def export(args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Label Studio ↔ schema ABSA du lịch (Guidelines v1.3)")
+    ap = argparse.ArgumentParser(description="Label Studio ↔ schema ABSA du lịch (Guidelines v1.4)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("config", help="Tạo label_config.xml")
     c.add_argument("--out", default="label_config.xml")
@@ -393,6 +401,8 @@ def main():
     e = sub.add_parser("export", help="Chuyển JSON xuất từ Label Studio sang schema")
     e.add_argument("--ls-export", required=True, help="Tệp JSON xuất từ Label Studio (Export → JSON)")
     e.add_argument("--out-dir", required=True)
+    e.add_argument("--guideline-version", default=GUIDELINE_VERSION,
+                   help="Phiên bản hướng dẫn dùng khi gán lô này (đợt gán thử: 1.3)")
     g = e.add_mutually_exclusive_group()
     g.add_argument("--annotator", help="Chỉ lấy annotation của người này (email hoặc id)")
     g.add_argument("--ground-truth", action="store_true", help="Lấy annotation được đánh dấu ground truth (bản đã phân xử)")

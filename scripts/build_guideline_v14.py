@@ -210,7 +210,7 @@ W2, W3, W4 = [4536, 4535], [2600, 3271, 3200], [2400, 2700, 1400, 2571]
 # =====================================================================
 # 0. Trang bìa và mục lục
 # =====================================================================
-set_text(find_p("Phiên bản: "), "1.3", "1.4 (dự thảo 18/12/2026, khóa dự kiến 22/12/2026)")
+set_text(find_p("Phiên bản: "), "1.3", "1.4 (chốt nội dung 22/12/2026, khóa 24/12/2026)")
 set_text(find_p("TP. HỒ CHÍ MINH, THÁNG 11"), "THÁNG 11", "THÁNG 12")
 
 # Mục lục tĩnh (số trang cũ) -> trường TOC, Word cập nhật khi mở
@@ -238,14 +238,14 @@ h13 = find_p("Phiên bản 1.3 (so với 1.2)", exact=True)
 anchor = h13.getprevious()
 insert_after(anchor, [
     ("h2", "Phiên bản 1.4 (so với 1.3)"),
-    ("body", "Phiên bản 1.4 bổ sung quy tắc và ví dụ cho các trường hợp mà người gán nhãn hiểu khác nhau trong đợt gán nhãn thử 300 bình luận với 6 người (κ của quyết định có khía cạnh hay không là 0,605; F1 span khía cạnh khớp chính xác 0,465; tỷ lệ bình luận có khía cạnh giữa các người gán nhãn dao động từ 29% đến 58%). **Mọi bổ sung đều suy ra từ nguyên tắc và quy tắc sẵn có của phiên bản 1.3**; mỗi chỗ bổ sung ghi rõ mục căn cứ. Lược đồ nhãn, 18 mã danh mục, 3 target, 5 nhãn cảm xúc và schema các tệp không thay đổi."),
+    ("body", "Phiên bản 1.4 bổ sung quy tắc và ví dụ cho các trường hợp mà người gán nhãn hiểu khác nhau trong đợt gán nhãn thử 300 bình luận với 6 người (κ của quyết định có khía cạnh hay không là 0,605; F1 span khía cạnh khớp chính xác 0,471; tỷ lệ bình luận có khía cạnh giữa các người gán nhãn dao động từ 28,4% đến 56,9%). **Các bổ sung suy ra từ nguyên tắc và quy tắc sẵn có của phiên bản 1.3**, trừ bốn trường hợp C1–C4 và các quyết định của nhóm được ghi rõ bên dưới. Phiên bản này đổi tên một mã và ba nhóm cho khỏi trùng với target (mục 5.5.1). Số lượng mã danh mục (18), nhóm (13), target (3), nhãn cảm xúc (5), nghĩa của từng mã và schema các tệp không thay đổi. Đợt gán nhãn thử dùng phiên bản 1.3; tập test, dev và train được gán nhãn theo phiên bản 1.4."),
     ("table", [
         ["STT", "Nội dung thay đổi", "Vị trí", "Căn cứ trong v1.3"],
         ["1", "Bốn câu hỏi kiểm tra trước khi tạo khía cạnh; bảng phạm vi đối tượng; bảng phân biệt đánh giá và không đánh giá; cách xử lý khi còn phân vân", "Mục 5.4; 13.1", "Nguyên tắc 1, 2, 10; mục 4.4, 5.3, 5.4, 6.4, 10.2, 10.6, 10.10, Ví dụ 10"],
         ["2", "Làm rõ điều kiện khía cạnh ẩn: lời khen chung, từ đánh giá chỉ ra danh mục, từ chỉ việc đi hoặc trải nghiệm", "Mục 5.3; 10.2", "Mục 5.3, 10.2, 4.4, Ví dụ 8"],
         ["3", "Ranh giới span: aspect_text, opinion span, evidence span; khoảng trắng, dấu câu, placeholder", "Mục 5.2; 7.1; 7.2; 7.3", "Mục 5.2, 7.1 (đoạn ngắn nhất), 7.2"],
         ["4", "Ví dụ target cho các danh mục có hai target", "Mục 4.3; 4.4", "Mục 4.1, 4.2, 4.3"],
-        ["5", "Cặp danh mục dễ nhầm: SCENERY và ACCOMMODATION, tiện nghi ngoài cơ sở lưu trú, SAFETY và ENVIRONMENT, PRICE và SERVICE khi bị nói thách; thứ tự chọn danh mục", "Mục 5.6.1, 5.6.2, 5.6.5, 5.6.9–5.6.13", "Mục 4.3, 5.5.2, 5.7, 8.5, 10.9"],
+        ["5", "Cặp danh mục dễ nhầm: SCENERY và ACCOMMODATION, tiện nghi ngoài cơ sở lưu trú, SAFETY và ENVIRONMENT, PRICE và SERVICE_QUALITY khi bị nói thách; thứ tự chọn danh mục", "Mục 5.6.1, 5.6.2, 5.6.5, 5.6.9–5.6.13", "Mục 4.3, 5.5.2, 5.7, 8.5, 10.9"],
         ["6", "Ví dụ cho các cụm đánh giá mức trung bình; từ mô tả không tự mang cực tính; so sánh trước và nay", "Mục 6.9; 6.10; 6.11", "Mục 6.3, 6.4, 6.6, 6.7, 6.9, 7.2, 11.3"],
         ["7", "comment_type: hệ quả của thứ tự ưu tiên, câu cảm thán dạng hỏi, câu hỏi kèm lời khen; sarcasm cần đủ hai vế", "Mục 9.2; 9.3", "Mục 6.8, 9.2, 9.3, 10.4.2, 15.3"],
         ["8", "Trường hợp đặc biệt mới: người xuất hiện trong video, video sai thông tin, bình luận dài nhiều chủ đề, chơi chữ; thêm dòng cho các bảng 10.2, 10.5, 10.9; phản ứng cảm xúc bằng chữ; danh tiếng; vùng và cả nước", "Mục 10.2, 10.3, 10.5, 10.6, 10.9, 10.10, 10.12–10.15", "Mục 4.1, 5.5.2, 10.3, 10.4, 10.6, 10.10"],
@@ -254,15 +254,18 @@ insert_after(anchor, [
         ["11", "Thao tác trên công cụ gán nhãn: vùng, thuộc tính, relation", "Mục 11.4", "Mục 11.1–11.3, 13.6"],
         ["12", "Gán nhãn kép train và dev 10%; cặp gán nhãn test khác miền, đổi cặp hằng tuần; F1 span sát hạch tính theo khớp chồng lấn; cách chấm sát hạch đợt đầu", "Mục 2.4.1; 2.4.4; 13.2; 13.5", "Quyết định của nhóm ngày 09/12 và 16/12/2026; mục 13.2 (10–15%)"],
         ["13", "Bổ sung checklist", "Mục 17.1", "—"],
+        ["14", "Đổi tên mã SERVICE thành SERVICE_QUALITY; đổi tên nhóm DESTINATION thành NATURE_ENVIRONMENT, SERVICE thành SERVICE_QUALITY, VIDEO thành VIDEO_QUALITY. Tên target giữ nguyên", "Mục 5.5.1; 5.5.2; 5.7", "Mục 4.1, 5.5.1"],
+        ["15", "Bình luận có ý kiến về video kèm thông tin du lịch neutral là VIDEO_OPINION, thống nhất với thứ tự ưu tiên ở mục 9.2", "Mục 9.1; 15.3", "Mục 9.2"],
+        ["16", "selection_strategy: STRATIFIED gồm cả cách chọn theo điểm của bộ lọc", "Mục 3.6", "Quyết định của nhóm ngày 21/12/2026"],
     ], [700, 4371, 2000, 2000]),
     ("body", "Ba đề xuất trong bản nháp họp ngày 16/12 không được đưa vào vì trái với phiên bản 1.3: khu vui chơi có vé là SERVICE (mục 4.3 quy định DESTINATION khi được đánh giá như điểm tham quan); cảnh nhìn từ nơi lưu trú là ACCOMMODATION (mục 4.3 và 8.5 quy định SCENERY, target SERVICE); “tạm” mặc định là positive (mục 6.9 quy định theo ngữ cảnh)."),
-    ("body", "**Các điểm chờ nhóm duyệt.** Phiên bản 1.3 chưa có quy định cho bốn trường hợp dưới đây. Trong lúc chờ duyệt (họp 19/12, khóa phiên bản 22/12/2026), người gán nhãn dùng cách gán tạm thời ghi trong bảng."),
+    ("body", "**Bốn trường hợp phiên bản 1.3 chưa quy định.** Chủ nhiệm dự án duyệt cách gán dưới đây ngày 22/12/2026; áp dụng cho toàn bộ dữ liệu gán theo phiên bản 1.4."),
     ("table", [
-        ["Mã", "Trường hợp", "Cách gán tạm thời", "Lý do"],
+        ["Mã", "Trường hợp", "Cách gán", "Lý do"],
         ["C1", "Địa điểm lân cận thuộc tỉnh khác mà video giới thiệu trong chuyến đi (ví dụ một điểm thuộc Lai Châu trong video về Sa Pa)", "Gán như thuộc điểm đến khi tiêu đề hoặc mô tả đặt địa điểm đó trong chuyến đi tới điểm đến", "Video tập gold đã được duyệt là thuộc điểm đến; mục 10.10 chưa nói đến trường hợp này"],
         ["C2", "Bình luận chỉ dùng từ trỏ nơi chốn, không kèm danh từ (“Ở đây đẹp quá”)", "Khía cạnh ẩn, đối tượng lấy từ tiêu đề; context_used TITLE", "Mục 5.3: đối tượng không được nêu bằng chữ; mục 10.8 chỉ có ví dụ kèm danh từ (“Ở đây biển đẹp thật”)"],
-        ["C3", "Lời khen chung kèm lời cảm ơn chia sẻ (“Hay quá, cảm ơn bạn chia sẻ”)", "Không gán: các mảng rỗng, OTHER. Chỉ gán VIDEO_QUALITY khi bình luận nêu video, clip, kênh hoặc cách làm video", "Nguyên tắc 2 và mục 10.2. Nếu nhóm thấy chữ “chia sẻ” đủ chỉ video thì đổi thành VIDEO_QUALITY, aspect_text “chia sẻ”"],
-        ["C4", "Thêm vào bảng 10.9: hoang sơ, yên bình, mộc mạc, trong lành → thường positive", "Áp dụng như các dòng “Thường positive” khác của bảng", "Bảng 10.9 là danh sách mở; nguyên tắc 8 yêu cầu duyệt trước khi dùng"],
+        ["C3", "Lời khen chung kèm lời cảm ơn chia sẻ (“Hay quá, cảm ơn bạn chia sẻ”)", "Không gán: các mảng rỗng, OTHER. Chỉ gán VIDEO_QUALITY khi bình luận nêu video, clip, kênh hoặc cách làm video", "Nguyên tắc 2 và mục 10.2."],
+        ["C4", "Thêm vào bảng 10.9: hoang sơ, yên bình, mộc mạc, trong lành → thường positive", "Áp dụng như các dòng “Thường positive” khác của bảng", "Bảng 10.9 là danh sách mở; đã duyệt theo nguyên tắc 8"],
     ], [700, 2900, 2900, 2571]),
 ])
 
@@ -319,11 +322,11 @@ insert_after(find_p("Không dùng khía cạnh ẩn khi bình luận chỉ có t
     ("bullet", "Điều kiện “danh mục có thể xác định mà không cần suy đoán” được thỏa khi từ đánh giá tự nó chỉ ra danh mục, hoặc chỉ ra danh mục khi đọc cùng tiêu đề: “mắc”, “rẻ” → PRICE (“Mắc quá!” ở mục 10.2); “trong lành” → ENVIRONMENT; “đông”, “chen chúc” → CROWDING; “lạnh”, “nóng”, “mưa” → WEATHER; “ngon”, “dở” dưới video về món ăn → FOOD."),
     ("bullet", "Khía cạnh ẩn luôn có opinion span (điều kiện thứ nhất) nên không bao giờ mang nhãn neutral. Khía cạnh ẩn luôn ghi TITLE hoặc DESCRIPTION trong context_used (mục 15.3); không chỉ ra được tiêu đề hay mô tả nào xác định đối tượng thì không phải khía cạnh ẩn."),
     ("bullet", "VIDEO_QUALITY không dùng khía cạnh ẩn: chỉ gán khi bình luận nêu video, clip, kênh, cách quay, cách dẫn hoặc người làm video (mục 4.4)."),
-    ("bullet", "Bình luận chỉ dùng từ trỏ nơi chốn, không kèm danh từ (“Ở đây đẹp quá”, “Chỗ này thích ghê”): từ trỏ nơi chốn cho biết người viết nói về nơi chốn, không nói về video. Tạm thời gán khía cạnh ẩn với đối tượng lấy từ tiêu đề (điểm chờ duyệt C2)."),
+    ("bullet", "Bình luận chỉ dùng từ trỏ nơi chốn, không kèm danh từ (“Ở đây đẹp quá”, “Chỗ này thích ghê”): từ trỏ nơi chốn cho biết người viết nói về nơi chốn, không nói về video. Gán khía cạnh ẩn với đối tượng lấy từ tiêu đề (trường hợp C2)."),
 ])
 
 insert_after(find_p("Ví dụ: “Mình đi Fansipan, bản Cát Cát và chợ Sa Pa.”"), [
-    ("body", "**Bốn câu hỏi trước khi tạo khía cạnh (v1.4).** Trong đợt gán nhãn thử, tỷ lệ bình luận có khía cạnh giữa các người gán nhãn dao động từ 29% đến 58%, chủ yếu vì mỗi người hiểu khác nhau thế nào là “đối tượng được đánh giá”. Trước khi tạo khía cạnh, trả lời lần lượt bốn câu hỏi dưới đây; dừng ở câu đầu tiên có câu trả lời “không” và để các mảng rỗng."),
+    ("body", "**Bốn câu hỏi trước khi tạo khía cạnh (v1.4).** Trong đợt gán nhãn thử, tỷ lệ bình luận có khía cạnh giữa các người gán nhãn dao động từ 28,4% đến 56,9%, chủ yếu vì mỗi người hiểu khác nhau thế nào là “đối tượng được đánh giá”. Trước khi tạo khía cạnh, trả lời lần lượt bốn câu hỏi dưới đây; dừng ở câu đầu tiên có câu trả lời “không” và để các mảng rỗng."),
     ("bullet", "**(1) Đọc hiểu được không?** Chỉ gán khi bình luận có một cách hiểu hợp lý duy nhất, kể cả khi viết không dấu hoặc sai chính tả (mục 10.9). Nếu một phần bình luận có hai cách đọc cho ra nhãn khác nhau và phần còn lại không giúp phân định, không gán phần đó."),
     ("bullet", "**(2) Đối tượng có thuộc phạm vi không?** Xem bảng phạm vi dưới đây."),
     ("bullet", "**(3) Người viết có đánh giá, hoặc cung cấp thông tin thuộc phạm vi taxonomy không?** Xem bảng đánh giá dưới đây."),
@@ -335,7 +338,7 @@ insert_after(find_p("Ví dụ: “Mình đi Fansipan, bản Cát Cát và chợ 
         ["Vùng chứa điểm đến, khi nói đặc điểm chung của vùng: “Người dân miền Tây hiếu khách” (ví dụ LOCAL_CULTURE, mục 5.5.2)", "Cả nước: “Việt Nam đẹp quá”, “non sông gấm vóc”, vì không phải một trong sáu điểm đến (mục 10.10)"],
         ["Cơ sở, dịch vụ, món ăn, hoạt động, người dân và người bán ở điểm đến", "Người xuất hiện trong video khi bình luận nói về ngoại hình, tính cách, đời tư, cách ăn uống của họ (mục 10.12)"],
         ["Video và người làm video trong vai trò làm video: cách quay, dựng, dẫn, nội dung, độ chính xác (VIDEO_QUALITY)", "Chính người bình luận, các bình luận khác, các kênh YouTube khác, chính trị"],
-        ["Địa điểm lân cận mà tiêu đề hoặc mô tả giới thiệu là một phần của chuyến đi tới điểm đến (tạm thời, điểm chờ duyệt C1)", "“Du lịch” nói chung, không gắn với điểm đến nào: “Đi du lịch thích thật”"],
+        ["Địa điểm lân cận mà tiêu đề hoặc mô tả giới thiệu là một phần của chuyến đi tới điểm đến (trường hợp C1)", "“Du lịch” nói chung, không gắn với điểm đến nào: “Đi du lịch thích thật”"],
     ], W2),
     ("body", "Đánh giá và không đánh giá:"),
     ("table", [
@@ -370,11 +373,11 @@ insert_after(end_of_section("5.6.8. VIDEO_QUALITY và các khía cạnh điểm 
     ("body", "FACILITIES chỉ dùng cho cơ sở lưu trú (mục 5.5.2). Theo mục 5.7: tiện nghi của khu tham quan → ATTRACTION; bãi đỗ xe, tiện nghi trên xe, tàu, bến → TRANSPORT. Với du thuyền: đánh giá con tàu hoặc chuyến đi tàu → TRANSPORT; đánh giá cabin hay phòng ngủ trên tàu → ACCOMMODATION. Tiện nghi của quán ăn hoặc cơ sở khác chưa có mã phù hợp: tạm thời không tạo khía cạnh, chọn NEEDS_ADJUDICATION với ghi chú “TAXONOMY: …” để người phụ trách taxonomy xem xét (mục 5.5.2), không tự gán FACILITIES."),
     ("h3", "5.6.11. SAFETY và ENVIRONMENT"),
     ("body", "Rác, ô nhiễm, nước đục, tiếng ồn → ENVIRONMENT. Nguy hiểm cho người: lừa đảo, trộm cắp, tai nạn, nước xiết, sạt lở, sinh vật gây hại (đỉa, sứa) → SAFETY (mục 5.5.2). Bình luận có cả hai (“Sông nhiều rác, lại có đỉa”) → hai khía cạnh."),
-    ("h3", "5.6.12. PRICE và SERVICE khi bị nói thách"),
-    ("body", "Danh mục theo chủ thể bị chê (mục 10.9). Chủ thể là giá, hàng hóa hoặc nơi chốn (“Đồ ăn chặt chém”, “Bãi biển chặt chém”) → PRICE, negative. Chủ thể là người bán hoặc nhân viên (“Người bán hàng chặt chém”, ví dụ SERVICE ở mục 5.5.2) → SERVICE, negative. Bình luận chê cả hai (“Bán mắc mà còn quát khách”) → hai khía cạnh."),
+    ("h3", "5.6.12. PRICE và SERVICE_QUALITY khi bị nói thách"),
+    ("body", "Danh mục theo chủ thể bị chê (mục 10.9). Chủ thể là giá, hàng hóa hoặc nơi chốn (“Đồ ăn chặt chém”, “Bãi biển chặt chém”) → PRICE, negative. Chủ thể là người bán hoặc nhân viên (“Người bán hàng chặt chém”, ví dụ SERVICE_QUALITY ở mục 5.5.2) → SERVICE_QUALITY, negative. Bình luận chê cả hai (“Bán mắc mà còn quát khách”) → hai khía cạnh."),
     ("h3", "5.6.13. Thứ tự chọn danh mục khi phân vân"),
     ("body", "Cụ thể hóa năm bước cuối mục 8.5:"),
-    ("bullet", "Từ đánh giá chỉ ra thuộc tính → chọn theo thuộc tính: “đẹp” với cảnh → SCENERY; “sạch”, “bẩn” → theo nơi chốn (mục 5.6.5); “ngon” → FOOD; “đắt”, “rẻ” → PRICE; “đông” → CROWDING; “thân thiện” → SERVICE hoặc LOCAL_CULTURE theo vai trò (mục 5.6.4)."),
+    ("bullet", "Từ đánh giá chỉ ra thuộc tính → chọn theo thuộc tính: “đẹp” với cảnh → SCENERY; “sạch”, “bẩn” → theo nơi chốn (mục 5.6.5); “ngon” → FOOD; “đắt”, “rẻ” → PRICE; “đông” → CROWDING; “thân thiện” → SERVICE_QUALITY hoặc LOCAL_CULTURE theo vai trò (mục 5.6.4)."),
     ("bullet", "Từ đánh giá chung (“tuyệt”, “thích”, “đáng đi”, “ổn”) → chọn theo loại đối tượng: cả điểm đến → OVERALL; điểm tham quan có tên → ATTRACTION; nơi lưu trú → ACCOMMODATION; món ăn → FOOD; hoạt động → ACTIVITY; xe, tàu, đường → TRANSPORT."),
     ("bullet", "“Đẹp” với đối tượng không phải cảnh: nơi lưu trú → ACCOMMODATION; tàu, xe → TRANSPORT; món ăn → FOOD; video → VIDEO_QUALITY; người trong video → không gán (mục 10.12)."),
     ("bullet", "Vẫn còn hai mã: chọn mã cụ thể hơn (khác OVERALL) và chọn NEEDS_ADJUDICATION (mục 8.5, bước 5)."),
@@ -446,7 +449,7 @@ add_rows(tables_in_section("10.2. Bình luận ngắn")[0], [
     ["“Nhìn thích quá!” (video có nhiều đối tượng)", "Các mảng rỗng; OTHER", "Không xác định được đối tượng"],
     ["“Trong lành ghê!” (video về một điểm đến)", "ENVIRONMENT, DESTINATION, positive, aspect_text \"\"", "“trong lành” chỉ ra danh mục"],
     ["“Dạ không ạ”, “Chuẩn rồi” (trả lời bình luận khác)", "Các mảng rỗng; OTHER", "Không hiểu được khi tách khỏi bình luận cha (mục 10.8)"],
-    ["“Hay quá, cảm ơn bạn chia sẻ”", "Tạm thời: các mảng rỗng; OTHER (điểm chờ duyệt C3)", "Không nêu video hay cách làm video"],
+    ["“Hay quá, cảm ơn bạn chia sẻ”", "Các mảng rỗng; OTHER (trường hợp C3)", "Không nêu video hay cách làm video"],
 ])
 insert_after(find_p("Khi emoji đi kèm văn bản (“Biển đẹp quá 😍”)"), [
     ("body", "Phản ứng cảm xúc viết bằng chữ (“Cười xỉu”, “Rùng mình luôn”, “Wow”, “Huhu”) được xử lý như emoji: các mảng rỗng, OTHER, trừ khi bình luận nêu rõ đối tượng và đánh giá (“Video hài quá” → VIDEO_QUALITY)."),
@@ -481,7 +484,7 @@ insert_after(end_of_section("10.8. Sử dụng ngữ cảnh tiêu đề và mô 
     ("bullet", "context_used trong mục tiêu 1 chỉ dùng TITLE và DESCRIPTION; không chọn TRANSCRIPT và không điền transcript_segment_ids (bản chép lời thuộc phần mở rộng, Phần XVIII). Khía cạnh ẩn luôn có TITLE hoặc DESCRIPTION. Khía cạnh tường minh chỉ ghi context_used khi bỏ ngữ cảnh thì nhãn sẽ khác."),
 ])
 add_rows(tables_in_section("10.9. Phương ngữ, teencode và cách viết không chuẩn")[0], [
-    ["hoang sơ, yên bình, mộc mạc, trong lành", "còn nguyên vẻ tự nhiên, yên tĩnh, giản dị, không khí sạch", "Thường positive (điểm chờ duyệt C4)"],
+    ["hoang sơ, yên bình, mộc mạc, trong lành", "còn nguyên vẻ tự nhiên, yên tĩnh, giản dị, không khí sạch", "Thường positive (trường hợp C4)"],
     ["Bãi chém (chơi chữ từ Bãi Cháy)", "nơi hay chặt chém", "PRICE negative (mục 10.15)"],
 ])
 insert_after(find_p("Bình luận không dấu (“bien dep qua”) vẫn được gán nhãn nếu hiểu được"), [
@@ -490,7 +493,7 @@ insert_after(find_p("Bình luận không dấu (“bien dep qua”) vẫn đư�
 insert_after(end_of_section("10.10. Bình luận nhắc nhiều điểm đến hoặc so sánh"), [
     ("body", "**Bổ sung (v1.4):**"),
     ("bullet", "Vùng chứa điểm đến (“miền Tây” với Cần Thơ, “Tây Bắc” với Sa Pa) được gán khi nói về đặc điểm chung của vùng, như ví dụ “Người dân miền Tây hiếu khách” (mục 5.5.2). Cả nước (“Việt Nam đẹp quá”, “non sông gấm vóc”) không phải một trong sáu điểm đến nên không gán."),
-    ("bullet", "Địa điểm lân cận thuộc tỉnh khác mà tiêu đề hoặc mô tả giới thiệu như một phần chuyến đi tới điểm đến: tạm thời gán như thuộc điểm đến (điểm chờ duyệt C1)."),
+    ("bullet", "Địa điểm lân cận thuộc tỉnh khác mà tiêu đề hoặc mô tả giới thiệu như một phần chuyến đi tới điểm đến: gán như thuộc điểm đến (trường hợp C1)."),
     ("bullet", "So sánh mà chỉ nêu địa điểm ngoài phạm vi (“[nơi khác] không sánh được”): không gán (mục 6.11)."),
 ])
 insert_after(end_of_section("10.11. Nhãn dấu hiệu phương ngữ"), [
@@ -503,7 +506,7 @@ insert_after(end_of_section("10.11. Nhãn dấu hiệu phương ngữ"), [
         ["“Bạn review kỹ, thông tin chi tiết.”", "VIDEO_QUALITY, VIDEO, positive", "Nội dung, tính hữu ích"],
         ["“Chị xinh quá.”, “Cả nhà dễ thương ghê.”, “Anh này ăn khỏe thật.”", "Các mảng rỗng; OTHER", "Ngoại hình, tính cách, thói quen"],
         ["Trêu chọc hoặc xúc phạm người làm video", "Các mảng rỗng; OTHER; nếu nặng thì ghi chú “LOAI: CONG_KICH” (mục 10.7)", "—"],
-        ["“Cô bán hàng trong clip dễ thương ghê.”", "SERVICE, SERVICE, positive", "Người bán là người cung cấp dịch vụ ở điểm đến (mục 5.6.4)"],
+        ["“Cô bán hàng trong clip dễ thương ghê.”", "SERVICE_QUALITY, SERVICE, positive", "Người bán là người cung cấp dịch vụ ở điểm đến (mục 5.6.4)"],
     ], W3),
     ("h2", "10.13. Bình luận chỉ ra video sai thông tin"),
     ("body", "VIDEO_QUALITY gồm nội dung và tính hữu ích của video (mục 5.5.2), nên bình luận nói rõ video sai là đánh giá tiêu cực về video. Bình luận chỉ cập nhật thông tin thì không phải đánh giá video, vì video có thể đúng ở thời điểm quay."),
@@ -569,6 +572,59 @@ insert_after(last171, [
     ("bullet", "Bình luận cần loại đã được đánh dấu theo mục 10.7; NEEDS_ADJUDICATION có ghi chú theo mẫu ở mục 13.1."),
     ("bullet", "Không chọn TRANSCRIPT trong mục tiêu 1."),
 ])
+
+# =====================================================================
+# 12. Đổi tên mã và nhóm trùng với target; các chỗ v1.3 còn lại. Mỗi thay thế phải khớp đúng một chỗ.
+# =====================================================================
+def swap(old, new, inside=None):
+    """Thay trong đúng một đoạn văn (kể cả trong bảng), giữ định dạng của run."""
+    hits = [p for p in body.iter(qn("w:p")) if old in txt(p) and (inside is None or inside in txt(p))]
+    assert len(hits) == 1, (old, inside, len(hits))
+    set_text(hits[0], old, new)
+
+
+def set_cell(tbl, row_start, col, old, new):
+    rows = [tr for tr in tbl.findall(qn("w:tr")) if txt(tr).startswith(row_start)]
+    assert len(rows) == 1, (row_start, len(rows))
+    set_text(rows[0].findall(qn("w:tc"))[col], old, new)
+
+
+SQ = "SERVICE_QUALITY"
+set_cell(tables_in_section("4.3. Ràng buộc giữa target và aspect_category")[0], "SERVICE, ACTIVITY", 0, "SERVICE", SQ)
+t551 = tables_in_section("5.5.1. Ánh xạ nhóm cấp cao – mã chi tiết")[0]
+set_cell(t551, "DESTINATION –", 0, "DESTINATION – Điểm đến", "NATURE_ENVIRONMENT – Thiên nhiên, môi trường")
+set_cell(t551, "SERVICE –", 1, "SERVICE", SQ)
+set_cell(t551, "SERVICE –", 0, "SERVICE", SQ)
+set_cell(t551, "VIDEO –", 0, "VIDEO", "VIDEO_QUALITY")
+swap("Nhóm VIDEO được", "Nhóm VIDEO_QUALITY được")
+insert_after(find_p("Nhóm VIDEO_QUALITY được"), [
+    ("body", "**Tên mã và tên target (v1.4).** Trong phiên bản 1.3, ba tên DESTINATION, SERVICE và VIDEO vừa là target vừa là tên nhóm, riêng SERVICE còn là một mã. Từ phiên bản 1.4, ba tên này chỉ dùng cho target; nhóm và mã dùng tên trong bảng trên."),
+])
+set_cell(tables_in_section("5.5.2. Định nghĩa mã chi tiết")[0], "SERVICEChất", 0, "SERVICE", SQ)
+swap("5.6.4. SERVICE và", "5.6.4. SERVICE_QUALITY và")
+swap("người bán hàng) → SERVICE.", "người bán hàng) → SERVICE_QUALITY.")
+swap("nói thách” → SERVICE;", "nói thách” → SERVICE_QUALITY;")
+insert_after(end_of_section("5.7. Ánh xạ từ phiên bản 1.0"), [
+    ("body", "**Từ phiên bản 1.3 sang 1.4.** Nhãn của đợt gán nhãn thử không phải gán lại. Khi chuyển đổi dữ liệu, giá trị SERVICE trong aspect_category và question_aspects được đổi tự động thành SERVICE_QUALITY; giá trị SERVICE trong target giữ nguyên. Nhóm cấp cao được suy ra lại theo bảng ở mục 5.5.1."),
+])
+t1041 = [p for p in body.iter(qn("w:tr")) if txt(p).startswith("“Dịch vụ nhanh thật")]
+assert len(t1041) == 1
+set_text(t1041[0].findall(qn("w:tc"))[1], "SERVICE", SQ)
+swap("→ SERVICE, negative; sarcasm", "→ SERVICE_QUALITY, negative; sarcasm")
+swap("SERVICE hoặc LOCAL_CULTURE", "SERVICE_QUALITY hoặc LOCAL_CULTURE")
+swap("có thể thêm SERVICE negative", "có thể thêm SERVICE_QUALITY negative")
+swap("không dùng SERVICE.", "không dùng SERVICE_QUALITY.")
+swap("SERVICE so với LOCAL_CULTURE", "SERVICE_QUALITY so với LOCAL_CULTURE")
+swap("Chỉ có ý kiến về video (mọi khía cạnh đều có target VIDEO)", "Có khía cạnh target VIDEO; khía cạnh về điểm đến hoặc dịch vụ, nếu có, đều neutral")
+swap("Mọi khía cạnh có target VIDEO", "Có ít nhất một khía cạnh target VIDEO; mọi khía cạnh target khác đều neutral")
+swap("(RANDOM, STRATIFIED, UNCERTAINTY, DIVERSITY, HYBRID).", "(RANDOM, STRATIFIED, UNCERTAINTY, DIVERSITY, HYBRID). STRATIFIED gồm cả chọn theo điểm của bộ lọc (LLM hoặc từ khóa).")
+swap("tập train và dev gán nhãn kép 10–15%", "tập train và dev gán nhãn kép 10%")
+swap("Danh sách là cố định cho phiên bản 1.3.", "Danh sách là cố định từ phiên bản 1.3.")
+t155 = tables_in_section("15.5. Quản lý phiên bản")[0]
+add_rows(t155, [[
+    "1.4", "22/12/2026 (khóa 24/12/2026)",
+    "Bổ sung quy tắc và ví dụ sau đợt gán nhãn thử; duyệt bốn trường hợp C1–C4; đổi tên mã và nhóm trùng với target. Chủ nhiệm dự án duyệt.",
+    "Không. Mã SERVICE của đợt gán nhãn thử được đổi tên tự động (mục 5.7)"]])
 
 for sec in d.sections:
     for part in (sec.header, sec.footer, sec.first_page_header, sec.even_page_header):

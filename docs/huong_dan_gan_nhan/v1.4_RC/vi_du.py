@@ -1,15 +1,11 @@
-"""Tình huống tự soạn. Chạy python3 vi_du.py ở thư mục này để kiểm tra hai bộ quy tắc."""
+"""Tình huống tự soạn. Chạy python3 vi_du.py ở thư mục này để kiểm tra validate_absa.py theo v1.4."""
 import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from shutil import copy
-import subprocess
-import importlib.util
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-import validate_absa as old
+import validate_absa
 
 D, S, V = "DESTINATION", "SERVICE", "VIDEO"
 P, N, U, Z = "positive", "negative", "undetermined", "neutral"
@@ -48,7 +44,7 @@ def errors(module, example):
     module.check_label_record(r, report)
     module.check_meta(m, report, {"DEMO"})
     module.check_consistency(r, m, report)
-    return report.count("ERROR")
+    return report.count("ERROR") + report.count("WARN")
 
 
 def main():
@@ -82,20 +78,8 @@ def main():
         make("Clip hay, biển đẹp", "VIDEO_OPINION", [
             ("Clip", "VIDEO_QUALITY", V, "Clip hay", [("hay", P)]),
             ("biển", "SCENERY", D, "biển đẹp", [("đẹp", P)])])]
-    with TemporaryDirectory() as temp:
-        folder = Path(temp) / "scripts"
-        folder.mkdir()
-        for script in ("validate_absa.py", "absa_labelstudio.py"):
-            copy(ROOT / "scripts" / script, folder)
-        subprocess.run(["git", "apply", str(HERE/"tuong_thich.patch")], check=True, cwd=temp)
-        spec = importlib.util.spec_from_file_location("candidate", folder/"validate_absa.py")
-        rc = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(rc)
-        for mod in [old, rc]:
-            print(mod.__name__, "ca hợp lệ bị từ chối",
-                  [i for i, x in enumerate(good, 1) if errors(mod, x)],
-                  "ca sai lọt qua", [i for i, x in enumerate(bad, 1) if not errors(mod, x)])
-        assert all(not errors(rc, x) for x in good) and all(errors(rc, x) for x in bad)
+    assert all(not errors(validate_absa, x) for x in good) and all(errors(validate_absa, x) for x in bad)
+    print("OK", len(good), "ca hợp lệ,", len(bad), "ca sai")
 
 
 if __name__ == "__main__":

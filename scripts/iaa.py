@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-iaa.py — Độ đồng thuận giữa người gán nhãn (Hướng dẫn v1.3, mục 14.2–14.3) từ JSON xuất của Label Studio.
+iaa.py — Độ đồng thuận giữa người gán nhãn (Hướng dẫn v1.4, mục 14.2–14.3) từ JSON xuất của Label Studio.
 
 Dùng cho pilot (6 người cùng gán) và cho phần gán kép của test/train/dev (2 người).
 
@@ -43,7 +43,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from absa_labelstudio import (SPAN_TAG, ASPECT, IMPLICIT, OPINION, EVIDENCE,  # noqa: E402
+from absa_labelstudio import (choice_values, SPAN_TAG, ASPECT, IMPLICIT, OPINION, EVIDENCE,  # noqa: E402
                               ConvertError, resolve_span, annotator_id, split_list, convert_task)
 from validate_absa import (CATEGORIES, CATEGORY_GROUP, TARGETS, SENTIMENTS, LINK_SENTIMENTS,  # noqa: E402
                            COMMENT_TYPES, SARCASM, DIALECT_LABELS, Report, check_label_record,
@@ -110,7 +110,7 @@ def parse_annotation(task, ann):
                 issues.append(("vung_trung_id", f"vùng {rid}"))
             regions[rid] = {"kind": labels[0], "start": s, "end": e}
         elif typ in ("choices", "textarea"):
-            content = val.get("choices") if typ == "choices" else val.get("text")
+            content = choice_values(name, val) if typ == "choices" else val.get("text")
             if "start" in val or rid in span_ids:
                 attrs[rid][name] = content
             else:

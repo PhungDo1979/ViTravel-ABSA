@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 validate_absa.py — Kiểm tra tự động bộ dữ liệu ABSA bình luận du lịch YouTube
-(theo Phần XV của Annotation Guidelines v1.3).
+(theo Phần XV của Annotation Guidelines v1.4).
 
 Chỉ dùng thư viện chuẩn của Python (>= 3.8).
 
@@ -30,14 +30,17 @@ SPAN_FIELDS = {"opinion_spans": ["opinion_id", "text", "start", "end"],
 LINK_FIELDS = ["aspect_id", "opinion_id", "evidence_id", "sentiment"]
 
 CATEGORIES = {"OVERALL", "SCENERY", "WEATHER", "ENVIRONMENT", "ATTRACTION", "TRANSPORT", "LOCATION",
-              "ACCOMMODATION", "CLEANLINESS", "FACILITIES", "FOOD", "SERVICE", "PRICE", "ACTIVITY",
+              "ACCOMMODATION", "CLEANLINESS", "FACILITIES", "FOOD", "SERVICE_QUALITY", "PRICE", "ACTIVITY",
               "SAFETY", "CROWDING", "LOCAL_CULTURE", "VIDEO_QUALITY"}
+# Mã đổi tên ở v1.4 (mục 5.7). Chỉ áp dụng cho aspect_category và question_aspects, không cho target.
+CATEGORY_RENAMED = {"SERVICE": "SERVICE_QUALITY"}
 CATEGORY_GROUP = {
-    "OVERALL": "OVERALL", "SCENERY": "DESTINATION", "WEATHER": "DESTINATION", "ENVIRONMENT": "DESTINATION",
+    "OVERALL": "OVERALL", "SCENERY": "NATURE_ENVIRONMENT", "WEATHER": "NATURE_ENVIRONMENT",
+    "ENVIRONMENT": "NATURE_ENVIRONMENT",
     "ATTRACTION": "ATTRACTION", "TRANSPORT": "TRANSPORTATION", "LOCATION": "TRANSPORTATION",
     "ACCOMMODATION": "ACCOMMODATION", "CLEANLINESS": "ACCOMMODATION", "FACILITIES": "ACCOMMODATION",
-    "FOOD": "FOOD", "SERVICE": "SERVICE", "PRICE": "PRICE", "ACTIVITY": "ACTIVITIES", "SAFETY": "SAFETY",
-    "CROWDING": "CROWD", "LOCAL_CULTURE": "LOCAL_CULTURE", "VIDEO_QUALITY": "VIDEO"}
+    "FOOD": "FOOD", "SERVICE_QUALITY": "SERVICE_QUALITY", "PRICE": "PRICE", "ACTIVITY": "ACTIVITIES", "SAFETY": "SAFETY",
+    "CROWDING": "CROWD", "LOCAL_CULTURE": "LOCAL_CULTURE", "VIDEO_QUALITY": "VIDEO_QUALITY"}
 TARGETS = {"DESTINATION", "SERVICE", "VIDEO"}
 SENTIMENTS = {"positive", "negative", "neutral", "mixed", "undetermined"}
 LINK_SENTIMENTS = {"positive", "negative", "undetermined"}
@@ -245,6 +248,9 @@ def check_consistency(r, m, rep):
         if not ok:
             rep.error(F, cid, "11.3", f"{a['aspect_id']}: sentiment tổng hợp '{s}' không khớp links {ls}")
         if a["aspect_text"] == "":
+            if a["target"] == "VIDEO" or a["sentiment"] == "neutral":
+                # cảnh báo, không phải lỗi: quy tắc mới của v1.4, nhãn gán thử theo v1.3 chưa áp dụng
+                rep.warn(F, cid, "15.3", f"{a['aspect_id']}: khía cạnh ẩn không được là VIDEO_QUALITY hoặc neutral")
             if not links:
                 rep.error(F, cid, "15.3", f"{a['aspect_id']}: khía cạnh ẩn phải có ít nhất một link")
             if m is not None and not m.get("context_used"):
@@ -265,10 +271,12 @@ def check_consistency(r, m, rep):
     non_video_opinion = any(a["target"] != "VIDEO" and a["sentiment"] != "neutral" for a in aspects)
     if ct in ("QUESTION", "OTHER") and aspects:
         rep.error(F, cid, "15.3", f"comment_type = {ct} thì aspect_sentiment phải rỗng")
-    if ct == "VIDEO_OPINION" and (not aspects or any(a["target"] != "VIDEO" for a in aspects)):
-        rep.error(F, cid, "15.3", "comment_type = VIDEO_OPINION thì mọi khía cạnh phải có target VIDEO")
+    if ct == "VIDEO_OPINION" and not any(a["target"] == "VIDEO" for a in aspects):
+        rep.error(F, cid, "15.3", "comment_type = VIDEO_OPINION cần ít nhất một khía cạnh target VIDEO")
     if ct == "OPINION" and not non_video_opinion:
         rep.error(F, cid, "15.3", "comment_type = OPINION cần ít nhất một khía cạnh target khác VIDEO, cảm xúc khác neutral")
+    if ct == "INFORMATION" and not aspects:
+        rep.warn(F, cid, "9.2", "comment_type = INFORMATION cần ít nhất một khía cạnh neutral")
     if ct == "INFORMATION" and any(a["sentiment"] != "neutral" for a in aspects):
         rep.error(F, cid, "15.3", "comment_type = INFORMATION thì mọi khía cạnh phải neutral")
     # thứ tự ưu tiên 9.2
@@ -505,7 +513,7 @@ def suggest_dialect(labels, meta, path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Kiểm tra bộ dữ liệu ABSA du lịch (Annotation Guidelines v1.3, Phần XV)")
+    ap = argparse.ArgumentParser(description="Kiểm tra bộ dữ liệu ABSA du lịch (Annotation Guidelines v1.4, Phần XV)")
     ap.add_argument("--labels", required=True)
     ap.add_argument("--meta", required=True)
     ap.add_argument("--videos", required=True)

@@ -1,5 +1,7 @@
 # ViTravel-ABSA · Rà soát v1.4 và kế hoạch làm giàu dữ liệu
 
+> 22/12: v1.4 đã chốt. Từ báo cáo này, bản chốt đã nhận việc sửa điều kiện `VIDEO_OPINION` và cập nhật công cụ; bản vá `tuong_thich.patch` đã đưa vào `scripts/` nên đã xóa. Các đề xuất khác ở §2 chưa được đưa vào. Sổ tay là bản rút gọn, khác nhau thì theo bản đầy đủ. Phần dưới giữ nguyên như ngày 21/12.
+
 ## Material Passport
 
 **21/12/2026 · experiment-agent / plan · RC1**. Phân tích mô tả từ [bản dài v1.4](../ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.md), [kế hoạch hiện hành](../../../MASTER_PLAN.md), [IAA](../../../pilot/iaa/report.md), [sát hạch](../../../pilot/sat_hach/report.md), KEY và split sau [S9](../../../meta/qc_log.md). Đã chạy kiểm kê cục bộ. Hiệu quả hướng dẫn mới, nhãn của mẫu mới và điều kiện phát hành đều chưa được xác nhận. Đây là đề xuất để nhóm duyệt, không thay đổi các mốc đã khóa.
@@ -45,7 +47,7 @@ KEY 150 câu được chọn cho đào tạo và sát hạch. 83 câu có A, 24 
 | §10.11 và công cụ | Cái Răng là địa danh. “Răng” riêng trong từ điển không đủ. make_tasks chưa điền sẵn phương ngữ như bản dài mô tả. Gợi ý có thể gây neo, nên để trống ở lô đo IAA. |
 | §13.5 và §15 | Ghi đích danh F1 khía cạnh chồng lấn ≥0,70 khi sát hạch, báo cả exact. Export đang ghi cứng 1.3. Lưu phiên bản theo lô, không xuất lại lô cũ dưới phiên bản mới. Không gộp KEY vào IAA sáu người. |
 
-**Công cụ đi kèm.** [Bản vá tùy chọn](tuong_thich.patch) cho lô RC thay điều kiện VIDEO_OPINION, chặn VIDEO_QUALITY ẩn, INFORMATION rỗng và đổi phiên bản xuất. Chỉ áp dụng trên bản riêng dùng cho RC sau khi nhóm duyệt. [16 ca kiểm tra](vi_du.py) áp bản vá trong thư mục tạm và chạy check_label_record, check_meta, check_consistency. Bản đang dùng từ chối 2/11 ca hợp lệ và cho qua 2/5 ca sai theo RC. Bản vá qua 16/16. Đây là kiểm tra lược đồ trên ca tự soạn, chưa kiểm thử giao diện, độ đúng ngữ nghĩa hay toàn bộ lô thật.
+**Công cụ đi kèm.** Bản vá tùy chọn (`tuong_thich.patch`) cho lô RC thay điều kiện VIDEO_OPINION, chặn VIDEO_QUALITY ẩn, INFORMATION rỗng và đổi phiên bản xuất. Chỉ áp dụng trên bản riêng dùng cho RC sau khi nhóm duyệt. [16 ca kiểm tra](vi_du.py) áp bản vá trong thư mục tạm và chạy check_label_record, check_meta, check_consistency. Bản đang dùng từ chối 2/11 ca hợp lệ và cho qua 2/5 ca sai theo RC. Bản vá qua 16/16. Đây là kiểm tra lược đồ trên ca tự soạn, chưa kiểm thử giao diện, độ đúng ngữ nghĩa hay toàn bộ lô thật.
 
 **Giới hạn còn lại.** JSONL không lưu offset A và không giữ cạnh A–E neutral trực tiếp. Giữ export gốc nội bộ, tạo bảng phụ comment_id, aspect_id, start, end, evidence_id khi chuyển đổi, để trống offset A ẩn. Kiểm tra round-trip bằng văn bản lặp, emoji, hai A chung vùng và hai sự kiện neutral. Phải kiểm tra O nằm trong đúng E, vùng thừa khoảng trắng, nguồn ẩn, edge mồ côi và từ phương ngữ có thật. Không coi 0 ERROR là xong. Không đổi 9 trường lõi.
 

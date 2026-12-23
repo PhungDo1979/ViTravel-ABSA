@@ -9,7 +9,7 @@ Master timeline (sơ đồ phụ thuộc, lịch tuần, mốc): repo [`master-p
 | Thứ tự | Nguồn | Quy định điều gì |
 |---|---|---|
 | 1 | [Dàn ý Paper 1](docs/paper/Dan_y_paper1.md) | Nội dung bài, bảng, chỉ số, nơi đăng |
-| 2 | Hướng dẫn gán nhãn v1.3 (`docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx`). Bản v1.4 (dự thảo, khóa 22/12): `docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và bản `.md` cùng tên, dựng bằng `scripts/build_guideline_v14.py` | Quy mô, lấy mẫu, quy trình gán, IAA, benchmark, phát hành. Dàn ý dẫn về các mục này |
+| 2 | Hướng dẫn gán nhãn **v1.4** (chốt nội dung 22/12, khóa 24/12): `docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và bản `.md` cùng tên, dựng bằng `scripts/build_guideline_v14.py`. v1.3 (`docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.3_DoThiMinhPhung.docx`) chỉ áp dụng cho pilot và sát hạch đợt đầu; số mục ghi "v1.3" trong tài liệu này vẫn đúng ở v1.4 | Quy mô, lấy mẫu, quy trình gán, IAA, benchmark, phát hành. Dàn ý dẫn về các mục này |
 | 3 | Bản thảo `docs/paper/Paper1_draft_v0.1_LRE.docx` | Câu chữ của bài; sửa theo 1 và 2 |
 
 Số liệu: chỉ dùng snapshot khóa **09/12** (`meta/qc_log.md` có hash, `meta/cleaning_stats.csv`) và kết quả chạy script (`pilot/iaa/`, `validate_absa.py --stats`).
@@ -54,6 +54,7 @@ Quyền với dữ liệu: API key, `raw/`, `private/` chỉ CN giữ. Người 
 | 16/12 | Gán kép test: **cặp khác miền, xoay vòng 3 tuần** (9 cặp khác nhau); người thứ ba phân xử thuộc miền không có trong cặp; mỗi lô chèn 5% câu KEY, không ai gặp lại câu cũ. Lịch: `meta/split/test_assignment.csv` | v1.3 mục 13.2, 13.5 |
 | 16/12 | Bộ lọc train dùng LLM: **chưa chốt**, nghiêng về mô hình mở cỡ nhỏ chạy trên Colab. Cần chốt và đo trên pilot trước khi bắt đầu gán train (01/01) | v1.3 mục 2.4.1 |
 | 21/12 | Góp ý 19/12 (lọc bằng từ khóa, rút train 70% HIGH / 30% LOW): **lọc từ khóa chỉ làm mốc so sánh trong §3.4, không thay bộ lọc LLM** (số đo ở mục 2). Train đã lọc ghi `selection_strategy` = `STRATIFIED` (danh mục v1.3 không có `MODEL_RANKED`); v1.4 ghi rõ `STRATIFIED` gồm cả chọn theo điểm bộ lọc. Không dùng lệnh `split`/`prescreen`/`sample` của script 19/12: split đã khóa bằng `split_gold.py` (seed 20261339) | v1.3 mục 2.4.1, 13.4 |
+| 22/12 | **Chốt v1.4 làm chuẩn duy nhất** cho test, dev, train; khóa 24/12 (thay 22/12), trước khi gán test. Duyệt C1–C4 theo cách gán ghi trong dự thảo. Đổi tên mã `SERVICE` → `SERVICE_QUALITY`; nhóm `DESTINATION` → `NATURE_ENVIRONMENT`, `SERVICE` → `SERVICE_QUALITY`, `VIDEO` → `VIDEO_QUALITY`; target giữ nguyên. Nhãn pilot không gán lại, script tự đổi mã khi đọc. `VIDEO_OPINION` được kèm khía cạnh du lịch neutral. Sổ tay là bản rút gọn, khác nhau thì theo bản đầy đủ | v1.4 mục 5.5.1, 5.7, 9.1, 15.3, 15.5 |
 
 ## 2. Quy mô và lấy mẫu (mỗi điểm đến)
 
@@ -89,7 +90,7 @@ Quy tắc lọc train (MH làm, CN duyệt):
   - κ target / category / sentiment = 0,772 / 0,778 / **0,842** (0,771 / 0,768 / 0,771): sentiment đạt mục tiêu 0,80; target và category trên mức tối thiểu 0,60, chưa tới 0,80 (mục 14.4).
   - F1 span khía cạnh 0,471 (chính xác) và 0,627 (chồng lấn) (0,465 / 0,623): lệch chủ yếu ở ranh giới span.
   - Lỗi schema: **0 ERROR** (19/12), từ 168 ngày 16/12, 10 sáng 18/12, 1 tối 18/12. Danh sách: `pilot/iaa/sua_loi.md`.
-- Hướng dẫn v1.4: đã có dự thảo (`docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và `.md`), gồm quy tắc ranh giới span, gán kép 10%, 4 điểm chờ duyệt C1–C4. Khóa 22/12.
+- Hướng dẫn v1.4: đã chốt nội dung 22/12 (`docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` và `.md`), C1–C4 đã duyệt, đã đổi tên mã trùng với target. Khóa 24/12. `label_config.xml`, `validate_absa.py`, `iaa.py` và sổ tay đã theo v1.4; còn phải dán `label_config.xml` mới vào dự án Label Studio.
 - Đáp án `pilot/exports/KEY.json` (20/12): 150 câu, 0 ERROR. CN sửa 61/150 câu so với gợi ý lượt trung tâm (21/39 câu tranh chấp, 40/111 câu còn lại); ghi số này vào §4 cạnh hạn chế "người được sát hạch cũng góp phiếu".
 - Sát hạch 13.5 (20/12, 100 câu, ngưỡng chồng lấn): **5/6 đạt** (B1, B2, N1, N2, T2). **T1 chưa đạt**: κ category 0,605, κ polarity 0,722, F1 span chồng lấn 0,662. Bảng: `pilot/sat_hach/report.md`.
 - Chưa có: sát hạch lại T1, bộ lọc train, code benchmark (P5).
@@ -129,11 +130,11 @@ Còn lại, cần người:
 | 2 | Gặp T1 (29% câu có khía cạnh) và B2 (58%) | CN | 17/12 | — |
 | 3 | ~~Duyệt đáp án 150 câu, export `pilot/exports/KEY.json`~~ Xong 20/12: 0 ERROR, CN sửa 61/150 câu so với gợi ý | CN | 18/12 | — |
 | 4 | ~~Duyệt video Phú Quốc~~ Xong 19/12: nhận 8 video (S6b: V1305, V1213, V1209; S6c: V1202, V1178, V1153; S6d: V1222, V1199), Phú Quốc 40/40. V1209, V1153 không còn là ngoại lệ: theo sản lượng khía cạnh (cách chọn S7) cả hai vẫn hơn các video thay thế; dự phòng nếu cần đổi: V1159, V1165, V1291, V1254, V1279 | CN | 19/12 | — |
-| 5 | Họp: chốt v1.4 (`docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`), duyệt các điểm chờ C1–C4 trong mục Phiên bản 1.4 (ngưỡng F1 sát hạch đã chốt: chồng lấn). Chỉ gửi file cho nhóm sau khi đã thu export sửa lỗi (việc 1) | CN, 6 người gán | 19/12 | 3 |
+| 5 | ~~Chốt v1.4, duyệt C1–C4~~ Xong 22/12 (`docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx`). Còn: gửi file và sổ tay cho 6 người gán | CN | 23/12 | — |
 | 6 | ~~Sát hạch~~ Xong 20/12 (`pilot/sat_hach/report.md`): 5/6 đạt. **T1 chưa đạt** (κ category 0,605, polarity 0,722, F1 chồng lấn 0,662): chưa được gán test. Cần chốt cách sát hạch lại: cả 150 câu đáp án T1 đã gán ở pilot, nên phải có tập mới (đề xuất: ôn lỗi category trên 50 câu đào tạo, rồi gán 30–50 câu mới có đáp án của CN). Nếu T1 chưa đạt trước 25/12 thì chia lại cặp trong `meta/split/test_assignment.csv` | CN, T1 | 24/12 | 1, 3, 5 |
 | 7 | Bộ lọc train bằng LLM: chốt mô hình, đo trên pilot, hạn trước 01/01. Bộ lọc chấm hết bình luận của video train (khoảng 58.000 câu) rồi chọn tối đa 150 câu/video; cần độ phủ ≥ 0,85, Cần Thơ khoảng 0,9. Qwen2.5-7B zero-shot không đủ (J 0,31–0,37); cần mô hình mạnh hơn. Mục tiêu là độ phủ cao (bắt hết câu có khía cạnh), không còn mức 64–83%. Ghi kết quả đối chiếu trên pilot (kèm mốc từ khóa J 0,51) vào `meta/qc_log.md` | CN | trước 01/01 | chọn mô hình |
 | 8 | Gửi `docs/bao_cao/tom_tat_gui_thay.md` cho thầy | CN | 20/12 | 5 |
-| 9 | Khóa v1.4; tạo dự án Label Studio cho test theo `meta/split/test_assignment.csv` (đã chia cặp và chèn 5% câu KEY) | CN | 22/12 | 3, 5 |
+| 9 | Khóa v1.4; tạo dự án Label Studio cho test bằng `label_config.xml` mới, theo `meta/split/test_assignment.csv` (đã chia cặp và chèn 5% câu KEY) | CN | 24/12 | 5 |
 | 10 | Có tên người đo hiệu năng (ngoài nhóm) và NT | CN | 22/12 | — |
 | 11 | Cổng pilot, NT điền `meta/nghiem_thu.md` | NT | 24/12 | 6, 9, 10 |
 
@@ -149,7 +150,7 @@ Còn lại, cần người:
 | 17/12 | Gặp riêng T1 và B2 về cách xác định khía cạnh | CN | Ghi chú | 13.5 |
 | 17–19/12 | Phân xử **150 câu pilot thành đáp án**: 100 câu sát hạch (khoảng 17 câu/điểm đến, gồm các ca bất đồng nhiều nhất trong `disagreements.csv`) và 50 câu đào tạo | CN, cả nhóm họp ca khó | `pilot/exports/KEY.json` | 13.3, 13.5 |
 | 20/12 | **Sát hạch từng người** so với đáp án: dùng luôn nhãn pilot đã có của 6 người (không gán thêm), `iaa.py pilot/exports/*.json` có thêm KEY.json, đọc các cặp KEY~người. Đạt khi κ target, category, polarity ≥ 0,70 và F1 span ≥ 0,70 | CN | Bảng đạt/chưa đạt | 13.5 |
-| 19–22/12 | Hướng dẫn v1.4: quy tắc ranh giới span; DESTINATION ↔ SERVICE; OVERALL ↔ SCENERY ↔ ATTRACTION; OPINION ↔ OTHER; neutral ↔ positive; context_used cho khía cạnh ẩn. Khóa **22/12** | CN, họp cả nhóm | v1.4 có lịch sử phiên bản | 13.2 (giai đoạn 5) |
+| 19–24/12 | Hướng dẫn v1.4: quy tắc ranh giới span; DESTINATION ↔ SERVICE; OVERALL ↔ SCENERY ↔ ATTRACTION; OPINION ↔ OTHER; neutral ↔ positive; context_used cho khía cạnh ẩn. Chốt nội dung 22/12, khóa **24/12** | CN, họp cả nhóm | v1.4 có lịch sử phiên bản | 13.2 (giai đoạn 5) |
 | 20/12 | Bộ lọc train: đo độ chính xác và độ phủ trên pilot (đáp án và nhãn đa số) | CN (tạm thay MH) | Số liệu cho §3.4 | 2.4.3 |
 | ~~20/12~~ | ~~Chọn 5 video POOL Phú Quốc~~ Xong 19/12, thay bằng S6b–S6d: nhận 8 video, 40/40, 29 kênh, kênh lớn nhất 10% | CN | Danh sách | 2.4.5 |
 | 22–23/12 | Đưa video lên GOLD; chạy `finalize`, `clean`, `report`, `log`; ghi hash mới. Chia split theo video (phân tầng destination × video_type). Rút test, dev, 2 tập chẩn đoán, 100 câu đo hiệu năng người. Chèn 5% câu có đáp án vào mỗi dự án. Tạo dự án Label Studio | CN | Split và hash ghi trong `meta/qc_log.md` | 13.4, 13.5, 16.2 |
@@ -192,8 +193,8 @@ Còn lại, cần người:
 ## 7. Việc đồng bộ tài liệu
 
 - [ ] Bản thảo: ~~"three seeds" → 5 seed~~ (đã sửa 16/12); ESM_4; §4 và phụ lục ghi 10%; §3.4 mô tả bộ lọc train, 2 tập chẩn đoán, video Phú Quốc.
-- [ ] Hướng dẫn v1.4, phần `selection_strategy`: `STRATIFIED` gồm cả chọn theo điểm bộ lọc (LLM hoặc từ khóa) (quyết định 21/12; trước khi khóa 22/12).
-- [x] Hướng dẫn v1.4: bảng mục 2.4.1 ghi gán kép 10%; quy tắc ranh giới span (có trong dự thảo 18/12, khóa 22/12).
+- [x] Hướng dẫn v1.4, phần `selection_strategy`: `STRATIFIED` gồm cả chọn theo điểm bộ lọc (LLM hoặc từ khóa) (quyết định 21/12; đã ghi 22/12).
+- [x] Hướng dẫn v1.4: bảng mục 2.4.1 ghi gán kép 10%; quy tắc ranh giới span (chốt 22/12).
 - [x] `KE_HOACH_DU_AN.md`, `KE_HOACH_DEN_10-12.md`, README: đã đánh dấu thay bằng file này (16/12). Excel ghi "cũ" trong README.
 - [x] Master timeline (`master-plan-vitravel/index.html`) cập nhật theo file này (18/12); bỏ bản sao trong repo này, bảng vai trò chuyển về đây.
 - [ ] `meta/nghiem_thu.md`: điền G1–G4 (đang trống).

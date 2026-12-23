@@ -1,8 +1,8 @@
 # ViTravel-ABSA · Sổ tay gán nhãn
 
-**v1.4 RC · 21/12/2026 · Bản đề nghị khóa cho đợt gán chính**
+**v1.4 · 22/12/2026 · Bản rút gọn của hướng dẫn gán nhãn v1.4**
 
-Dùng với Label Studio, cho bình luận tiếng Việt dưới video về Hạ Long, Sa Pa, Nha Trang, Đà Lạt, Cần Thơ và Phú Quốc. Bản này quy định cách gán cho Paper 1. Đọc trang đầu khi làm việc, tra các trang sau khi gặp ca khó. Nếu nhóm duyệt, các quy tắc dưới đây thay cho chỉ dẫn thao tác mâu thuẫn ở bản dài. Các ví dụ là tình huống minh họa, không phải đáp án sát hạch.
+Dùng với Label Studio, cho bình luận tiếng Việt dưới video về Hạ Long, Sa Pa, Nha Trang, Đà Lạt, Cần Thơ và Phú Quốc. Bản này quy định cách gán cho Paper 1. Đọc trang đầu khi làm việc, tra các trang sau khi gặp ca khó. Đây là bản rút gọn; chỗ nào khác với hướng dẫn v1.4 bản đầy đủ thì theo bản đầy đủ. Các ví dụ là tình huống minh họa, không phải đáp án sát hạch.
 
 ## 1 · Quyết định trong một lượt đọc
 
@@ -25,7 +25,7 @@ Dùng với Label Studio, cho bình luận tiếng Việt dưới video về H�
 
 **QUESTION và OTHER** để trống cả bốn mảng khía cạnh, ý kiến, bằng chứng và liên kết. Chỉ QUESTION mới điền question_aspects. Hỏi tiền đi tàu chỉ chọn PRICE. Hỏi cả giá lẫn cách đi chọn PRICE và TRANSPORT. Không rõ mã thì để trống, ghi lý do. Hỏi tu từ có nhận định như “Sao vé đắt vậy?” là OPINION. “Vé đắt không?” chưa khẳng định đắt.
 
-**Lưu ý cho lô thử** · Ca video kèm thông tin du lịch neutral vẫn giữ cả hai và ghi NEEDS_ADJUDICATION với mã VIDEO_FACT. Kiểm tra hai ca §8 trước khi nhập lô này vào GOLD.
+**Lưu ý** · Ca video kèm thông tin du lịch neutral vẫn giữ cả hai, comment_type là VIDEO_OPINION (hướng dẫn v1.4, mục 9.2). Xem hai ca 10 và 11 ở §8.
 
 ## 2 · Có đủ căn cứ tạo khía cạnh?
 
@@ -72,12 +72,12 @@ Dùng với Label Studio, cho bình luận tiếng Việt dưới video về H�
 | ACCOMMODATION | Đánh giá nơi ở, phòng, cabin ngủ | “Phòng thoáng”. Giá, vệ sinh, thiết bị và view có mã riêng. |
 | CLEANLINESS | Sạch bẩn của nơi ở | “Ga giường bẩn”. Vệ sinh quán ăn thuộc FOOD. |
 | FACILITIES | Thiết bị, tiện nghi nơi ở | “Wifi resort yếu”. Tiện nghi trên xe là TRANSPORT, ở điểm tham quan là ATTRACTION. |
-| FOOD | Món, đồ uống, ẩm thực, vệ sinh quán | “Bún ngon”, “Quán bẩn”. Thái độ chủ quán thuộc SERVICE. |
-| SERVICE | Cách phục vụ, hành vi của người bán, tài xế, hướng dẫn viên | “Nhân viên nhiệt tình”. Người dân nói chung thuộc LOCAL_CULTURE. |
+| FOOD | Món, đồ uống, ẩm thực, vệ sinh quán | “Bún ngon”, “Quán bẩn”. Thái độ chủ quán thuộc SERVICE_QUALITY. |
+| SERVICE_QUALITY | Cách phục vụ, hành vi của người bán, tài xế, hướng dẫn viên | “Nhân viên nhiệt tình”. Người dân nói chung thuộc LOCAL_CULTURE. |
 | PRICE | Chi phí, đắt rẻ, giá trị so với tiền | “Chuyến đi đáng tiền”. “Chuyến đi đáng nhớ” là OVERALL. |
 | ACTIVITY | Việc làm, trải nghiệm, tour | “Chèo SUP thích lắm”. Điểm đáng ghé là ATTRACTION. |
 | SAFETY | An ninh, lừa đảo, nguy cơ gây hại | “Đèo nguy hiểm”, “Có móc túi”. Chê nói thách xem §4. |
-| CROWDING | Đông, vắng, chen lấn, xếp hàng vì quá tải | “Chợ quá đông”. Chờ do nhân viên chậm thuộc SERVICE. |
+| CROWDING | Đông, vắng, chen lấn, xếp hàng vì quá tải | “Chợ quá đông”. Chờ do nhân viên chậm thuộc SERVICE_QUALITY. |
 | LOCAL_CULTURE | Bản sắc, lễ hội, người địa phương | “Dân ở đây hiếu khách”. |
 | VIDEO_QUALITY | Hình, tiếng, quay dựng, dẫn, độ chính xác, ích lợi nội dung | “Nhạc nền quá to”. “Cảnh trong clip đẹp” là SCENERY. |
 
@@ -94,7 +94,7 @@ Dùng với Label Studio, cho bình luận tiếng Việt dưới video về H�
 | Hải sản Phú Quốc tươi | Hải sản quán này tươi |
 | Vé vào khu vui chơi đắt, vé cáp treo tham quan đắt | Vé tour đắt, tiền phòng đắt, vé xe hãng X đắt |
 | Biển đẹp, núi đẹp | View từ resort đẹp |
-| Người dân thân thiện, LOCAL_CULTURE | Chủ quán thân thiện, SERVICE |
+| Người dân thân thiện, LOCAL_CULTURE | Chủ quán thân thiện, SERVICE_QUALITY |
 | Đường đèo xấu, tàu công cộng tiện | Nhà xe này trễ, tàu của hãng này chật |
 | Tự lặn biển rất vui | Tour lặn rất vui |
 
@@ -112,7 +112,7 @@ Nếu câu chỉ nói “giá phòng” hoặc “phòng” của nơi ở thì 
 | Hạ Long đẹp, năm sau mình sẽ quay lại. | 1 SCENERY. Dự định không tự tạo thêm OVERALL. |
 | Hạ Long đẹp và rất đáng quay lại. | 2 thuộc tính được khẳng định độc lập, SCENERY và OVERALL. |
 
-“Người bán nói thách” chê hành vi nên dùng SERVICE. “Đồ ăn giá chặt chém” chê giá nên dùng PRICE. Chỉ gán cả hai khi có hai căn cứ như “Giá đắt mà chủ quán còn quát khách”.
+“Người bán nói thách” chê hành vi nên dùng SERVICE_QUALITY. “Đồ ăn giá chặt chém” chê giá nên dùng PRICE. Chỉ gán cả hai khi có hai căn cứ như “Giá đắt mà chủ quán còn quát khách”.
 
 ## 5 · Khoanh đúng từng ký tự và nối đúng vùng
 
@@ -161,7 +161,7 @@ Nếu câu chỉ nói “giá phòng” hoặc “phòng” của nơi ở thì 
 | Hàm ý | “Phòng dột, phải lấy xô hứng” chê tình trạng phòng, giữ cả hệ quả trong E. “Vé 300k” không tự suy ra đắt. |
 | Chơi chữ | “Bãi chém” dưới tiêu đề xác định Bãi Cháy, O “Bãi chém”, ẩn PRICE negative, TITLE. Không đủ căn cứ thì bỏ. |
 
-**Mỉa mai** · Chỉ đánh YES khi có dấu hiệu đảo nghĩa, như lời khen đi cùng bằng chứng trái ngược. “Phục vụ nhanh ghê, chờ đến hai tiếng mới có món” → SERVICE, SERVICE, negative, O “nhanh ghê”, E cả hai vế. Không gán mixed theo nghĩa đen. Dấu cười, viết hoa, chê thẳng hoặc cường điệu riêng lẻ chưa đủ. Nếu chưa chắc, chọn NO, ghi SARCASM và chuyển phân xử.
+**Mỉa mai** · Chỉ đánh YES khi có dấu hiệu đảo nghĩa, như lời khen đi cùng bằng chứng trái ngược. “Phục vụ nhanh ghê, chờ đến hai tiếng mới có món” → SERVICE_QUALITY, SERVICE, negative, O “nhanh ghê”, E cả hai vế. Không gán mixed theo nghĩa đen. Dấu cười, viết hoa, chê thẳng hoặc cường điệu riêng lẻ chưa đủ. Nếu chưa chắc, chọn NO, ghi SARCASM và chuyển phân xử.
 
 ## 7 · Ngôn ngữ, dấu hiệu vùng miền và ca khó
 
@@ -202,7 +202,7 @@ Che cột đáp án khi tự làm. Các câu đều giả định thuộc phạm
 | 07. Resort đẹp, view hồ cũng đẹp. | ACCOMMODATION và SCENERY, đều SERVICE positive, hai O “đẹp” đúng từng vị trí. |
 | 08. Phòng thoáng mát nhưng hơi nhỏ. | Một ACCOMMODATION mixed, O “thoáng mát” positive và “hơi nhỏ” negative, chung E. |
 | 09. Phòng sạch, có wifi. | CLEANLINESS positive và FACILITIES neutral, target SERVICE. OPINION. |
-| 10. Clip hay, vé vào cổng 80k. | VIDEO_OPINION, VIDEO_QUALITY positive và PRICE neutral. Ghi VIDEO_FACT trong lô thử. |
+| 10. Clip hay, vé vào cổng 80k. | VIDEO_OPINION, VIDEO_QUALITY positive và PRICE neutral. |
 | 11. Video nói sai rồi, ở đây chưa từng có tuyết. | VIDEO_OPINION, VIDEO_QUALITY negative và WEATHER neutral với A “tuyết”. Giữ cả hai. |
 | 12. Bãi này nhiều rác, nước lại chảy xiết nguy hiểm. | ENVIRONMENT và SAFETY, cùng DESTINATION negative. |
 | 13. Thấy bảo món này ngon. | OTHER, chưa xác nhận. |
@@ -212,4 +212,4 @@ Che cột đáp án khi tự làm. Các câu đều giả định thuộc phạm
 | 17. Việt Nam đẹp, biển Nha Trang còn đầy rác. | Chỉ ENVIRONMENT negative cho “biển Nha Trang”. |
 | 18. Phòng sạch ♥, còn giá thì mắc quá! | CLEANLINESS positive, PRICE negative, SERVICE. SOUTH, mắc. Không thêm ý kiến từ emoji. |
 
-**Cho người điều phối** · Hai ca 10 và 11 cần quy tắc kiểm tra VIDEO_OPINION tương thích. Dùng bộ ví dụ kiểm thử đi kèm trước khi triển khai. Không dùng các câu đã xem đáp án để đo đồng thuận.
+**Cho người điều phối** · Không dùng các câu đã xem đáp án để đo đồng thuận.

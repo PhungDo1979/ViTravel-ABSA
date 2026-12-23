@@ -7,7 +7,7 @@
 | [**MASTER_PLAN.md**](MASTER_PLAN.md) | Kế hoạch duy nhất còn hiệu lực: quyết định, quy mô, lịch, vai trò, quy tắc làm việc, nguồn số liệu cho bài báo |
 | [Master timeline](https://github.com/tri21723/master-plan-vitravel) | Sơ đồ phụ thuộc, lịch tuần, mốc. Sửa cùng lúc với `MASTER_PLAN.md` |
 | [`docs/paper/Dan_y_paper1.md`](docs/paper/Dan_y_paper1.md) | Dàn ý Paper 1 |
-| Hướng dẫn gán nhãn v1.3 (`docs/huong_dan_gan_nhan/…version1.3…docx`); v1.4 dự thảo, khóa 22/12 (`docs/huong_dan_gan_nhan/…version1.4…docx` / `.md`) | Quy mô, lấy mẫu, quy trình gán, IAA, benchmark |
+| Hướng dẫn gán nhãn v1.4, khóa 24/12 (`docs/huong_dan_gan_nhan/…version1.4…docx` / `.md`); v1.3 chỉ dùng cho pilot | Quy mô, lấy mẫu, quy trình gán, IAA, benchmark |
 | [docs/GUIDE_CRAWLING.md](docs/GUIDE_CRAWLING.md) | Cách thu thập, sàng lọc, làm sạch dữ liệu |
 
 ## Sàng lọc LLM trên Colab

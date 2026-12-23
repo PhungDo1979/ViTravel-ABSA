@@ -187,6 +187,14 @@ def test_load_edge_cases():
         assert ("M:8", "C1", "validator_9.2") not in codes  # OTHER không có khía cạnh: hợp lệ
 
 
+def test_renamed_category():
+    """Mã SERVICE của v1.3 đổi thành SERVICE_QUALITY; target SERVICE và nhóm cấp cao đúng tên v1.4."""
+    assert iaa.choice_values("aspect_category", {"choices": ["SERVICE"]}) == ["SERVICE_QUALITY"]
+    assert iaa.choice_values("question_aspects", {"choices": ["PRICE", "SERVICE"]}) == ["PRICE", "SERVICE_QUALITY"]
+    assert iaa.choice_values("target", {"choices": ["SERVICE"]}) == ["SERVICE"]
+    assert not set(iaa.CATEGORY_GROUP.values()) & iaa.TARGETS and set(iaa.CATEGORY_GROUP) == iaa.CATEGORIES
+
+
 def test_end_to_end():
     with tempfile.TemporaryDirectory() as d:
         same = [task("C1", [ann(full_result())]), task("C2", [ann(tl(**{**BASE, "comment_type": "OTHER"}))])]

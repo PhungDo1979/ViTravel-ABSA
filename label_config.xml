@@ -29,7 +29,7 @@
       <Choice value="CLEANLINESS"/>
       <Choice value="FACILITIES"/>
       <Choice value="FOOD"/>
-      <Choice value="SERVICE"/>
+      <Choice value="SERVICE_QUALITY"/>
       <Choice value="PRICE"/>
       <Choice value="ACTIVITY"/>
       <Choice value="SAFETY"/>
@@ -100,7 +100,7 @@
       <Choice value="CLEANLINESS"/>
       <Choice value="FACILITIES"/>
       <Choice value="FOOD"/>
-      <Choice value="SERVICE"/>
+      <Choice value="SERVICE_QUALITY"/>
       <Choice value="PRICE"/>
       <Choice value="ACTIVITY"/>
       <Choice value="SAFETY"/>
