@@ -117,6 +117,8 @@ Câu hỏi thứ ba khó trả lời nhất. Bảng dưới đây liệt kê nh�
 | | Phản ứng cảm xúc không nêu đối tượng. “Cười xỉu.” “Wow.” |
 | | Giả định. “Nếu có thêm cây xanh thì đẹp hơn.” |
 
+Ý muốn quay lại đi kèm lời khen thì được tính là ý kiến. Nếu đứng một mình thì là dự định, không tạo khía cạnh.
+
 Nhiều bình luận có từ ngữ gần giống nhau nhưng kết quả khác nhau. Bảng sau đặt chúng cạnh nhau để so sánh.
 
 <!-- w 4.4 4.4 6.8 -->
@@ -154,6 +156,7 @@ Với điều kiện thứ ba, cần xem từ đánh giá thuộc nhóm nào.
 | “Mắc quá!” | Review một homestay cụ thể | PRICE, SERVICE, negative |
 | “Mắc quá!” | Vlog giới thiệu nhiều dịch vụ | Không tạo khía cạnh, vì không biết chê giá của dịch vụ nào |
 | “Trong lành ghê!” | Video về một điểm đến | ENVIRONMENT, DESTINATION, positive |
+| “Ở đây đẹp quá” | Video về một điểm đến | SCENERY, DESTINATION, positive |
 | “Nhìn ngon quá!” | Video review một món duy nhất | FOOD, positive, đối tượng chọn theo tiêu đề |
 | “Nhìn thích quá!” | Video có nhiều nội dung | Không tạo khía cạnh |
 | “Tuyệt vời!”, “Đỉnh!” | Bất kỳ | Không tạo khía cạnh |
@@ -480,7 +483,7 @@ Mỗi ý kiến cũng có cảm xúc riêng, nhận positive, negative hoặc un
 | “Đồn ngon lắm, ăn thấy cũng tạm.” | negative | Thất vọng so với kỳ vọng |
 | “Đồ ăn bình thường.” “Quán này cũng được.” | undetermined | Không đủ căn cứ để biết khen hay chê |
 
-Các cụm mức trung bình như “bình thường”, “tạm được”, “cũng được”, “ok”, “ổn” là lời đánh giá nên không gán neutral. Cách nói “quá đông”, “đông quá” là than phiền nên gán negative. Từ chỉ tình trạng xấu như “rêu mốc”, “xuống cấp” cũng là negative.
+Các cụm mức trung bình như “bình thường”, “tạm được”, “cũng được”, “ok”, “ổn” là lời đánh giá nên không gán neutral. Có ý chấp nhận, hài lòng thì gán positive. Thất vọng so với kỳ vọng thì gán negative. Không đủ căn cứ thì gán undetermined. Cách nói “quá đông”, “đông quá” là than phiền nên gán negative. Từ chỉ tình trạng xấu như “rêu mốc”, “xuống cấp” cũng là negative.
 
 ## 5.3. Loại bình luận
 
@@ -544,7 +547,7 @@ Bình luận trên có từ chỉ khía cạnh “bãi biển”, danh mục CRO
 | “Dịch vụ tuyệt vời thật, chờ nhận phòng hai tiếng.” | SERVICE_QUALITY, negative, YES | Lời khen trái với sự việc |
 | “Phòng sạch sẽ ghê, bụi bám đầy.” | CLEANLINESS, negative, YES | Lời khen trái với sự việc |
 | “Khách sạn tuyệt vời, nhân viên hỗ trợ rất nhanh.” | positive cho từng khía cạnh, NO | Khen thật |
-| “Đỉnh cao luôn!” | Không tạo khía cạnh, NO, NEEDS_ADJUDICATION | Có thể mỉa mai nhưng thiếu căn cứ |
+| “Đỉnh cao luôn!” | Không tạo khía cạnh, NO. Chỉ chọn NEEDS_ADJUDICATION khi có dấu hiệu cụ thể của mỉa mai | Có thể mỉa mai nhưng thiếu căn cứ |
 
 Từ cường điệu hoặc emoji 🙂 đứng một mình chưa đủ để kết luận mỉa mai.
 

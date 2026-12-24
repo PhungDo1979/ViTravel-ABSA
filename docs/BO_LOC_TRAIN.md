@@ -33,9 +33,9 @@ Gói đầu vào `clean/llm_screening/vitravel_input.json.gz` do [script chuẩn
 
 | Mô hình | Revision | Giấy phép | Trọng số BF16 | Tình trạng |
 |---|---|---|---:|---|
-| [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B) | `9216db57` | Apache-2.0 | 65,5 GB | Đã đo với prompt v2, là cấu hình dự phòng |
-| [gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it) | `842da379` | Apache-2.0 | 62,5 GB | Chưa đo |
-| [Qwen-SEA-LION-v5-27B](https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B) | `47cf8c8f` | MIT | 55,6 GB | Chưa đo |
+| [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B) | `9216db57` | Apache-2.0 | 65,5 GB | Đã đo |
+| [gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it) | `842da379` | Apache-2.0 | 62,5 GB | Đã đo, đã khóa với prompt v2 ngày 24/12 |
+| [Qwen-SEA-LION-v5-27B](https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B) | `47cf8c8f` | MIT | 55,6 GB | Đã đo |
 
 Cả ba là mô hình mở, chạy trên Colab. Lý do chọn mô hình mở là khóa được revision, lấy được xác suất của token trả lời để chia tầng, và không phải gửi bình luận ra ngoài. Claude chính xác hơn trên pilot (J 0,79) nhưng lượt đo 19/12 không lưu cấu hình, API không trả xác suất token và văn bản phải gửi ra dịch vụ ngoài. Vì vậy Claude chỉ nằm ở phương án dự phòng và cần CN duyệt riêng.
 
@@ -48,7 +48,7 @@ Mỗi mô hình chạy trên 284 câu pilot với hai prompt (v2 và v3) và hai
 3. Ở ngưỡng mục 5, cấu hình được chọn chỉ được bỏ sót nhiều nhất 2 câu dương Cần Thơ của pilot, trên 13 câu theo nhãn hiện tại. AUC cũng phải cao hơn bộ lọc nhẹ ở mục 11A khi tính trên cùng bộ nhãn. AUC của bộ lọc nhẹ hiện là 0,817 theo nhãn v1.3. Khi điền xong phiếu, tính lại mốc này bằng lệnh ở mục 6 rồi nhập vào ô B của notebook.
 4. Đến hết 28/12 chưa so xong thì áp quy tắc trên cho những cấu hình đã chấm xong. Qwen3-32B chạy đầu tiên nên luôn có mặt.
 
-**Kết quả theo nhãn v1.4, 24/12.** CN đã điền đủ phiếu. gemma-4-31B-it với prompt v2 dẫn đầu với AUC 0,954, precision 0,869, recall 0,861. Qwen3-32B v2 có AUC 0,913. Mốc của bộ lọc nhẹ để nhập vào `MIN_AUC` là 0,791. Bảng đủ và dự báo mới nằm ở mục S10 của [nhật ký QC](../meta/qc_log.md). Bảng dưới đây và dự báo ở mục 11 vẫn là số cũ theo nhãn v1.3.
+**Kết quả theo nhãn v1.4, 24/12.** CN đã điền đủ phiếu. Qwen-SEA-LION-v5-27B v2 có AUC 0,962 và precision 0,853, gemma-4-31B-it v2 có AUC 0,954 và precision 0,869, cùng recall 0,861. AUC chênh dưới 0,01 nên theo bước 2 chọn Gemma v2. Qwen3-32B v2 có AUC 0,913. Mốc của bộ lọc nhẹ để nhập vào `MIN_AUC` là 0,791. Bảng đủ và dự báo mới nằm ở mục S10 của [nhật ký QC](../meta/qc_log.md). Bảng dưới đây và dự báo ở mục 11 vẫn là số cũ theo nhãn v1.3.
 
 Chỉ số đã đo trên 284 câu pilot, 105 câu có khía cạnh và 179 câu không, theo nhãn đa số v1.3. J bằng recall cộng specificity trừ 1. Cần Thơ chỉ có 13 câu dương nên cột cuối rất nhiễu.
 
@@ -124,7 +124,7 @@ Cách đặt ngưỡng này bảo đảm tỷ lệ bỏ sót trung bình không 
 
 ## 6. Các bước chạy
 
-Phần còn phải dựng là script so điểm với nhãn FILTER và rút câu thật, dùng ở bước 5 và 6.
+Bước 5 và 6 dùng [draw_train.py](../scripts/draw_train.py), dựng ngày 24/12, mới chạy thử trên điểm và nhãn giả. Phần chưa có là chia người gán train và tạo nhiệm vụ Label Studio cho từng lô.
 
 **Chuẩn bị trên máy.**
 
@@ -144,8 +144,14 @@ python3 scripts/forecast_aspects.py clean/llm_screening/light_pilot.zip --thresh
 
 **Sau khi quét.** Tải `train_filter.zip` về `clean/llm_screening/`, không đưa lên Git. Gói gồm `lock.json`, `checks.json` và `train_scores.jsonl`. Mỗi dòng điểm có `comment_id`, `video_id`, `destination`, `reserved`, `p_text`, `mass_text`, `p_context`, `mass_context`, `score` và `truncated`, là cờ của câu dài quá 3.000 ký tự nên bị cắt.
 
-5. **Kiểm tra độc lập** theo mục 7.
-6. **Rút câu** theo mục 8.
+5. **Kiểm tra độc lập** theo mục 7. Lần chạy đầu tính κ và ghi các câu lệch vào `filter_lech.csv`. CN điền cột `label` rồi chạy lần hai. Điểm mô hình chỉ được mở ở lần hai.
+6. **Rút câu** theo mục 8. Lệnh `draw` không chạy nếu chưa kiểm tra hoặc kết quả không đạt, tự hạ ngưỡng nếu recall ở vùng giữa, và ghi `train_draw.csv` một lần.
+
+```sh
+python3 scripts/draw_train.py check cap1.json cap2.json cap3.json
+python3 scripts/draw_train.py check cap1.json cap2.json cap3.json --adjudicated clean/llm_screening/filter_lech.csv
+python3 scripts/draw_train.py draw
+```
 
 **Tốc độ.** Pilot v2 tính lại cả prompt cho từng câu và mất 0,37 giây mỗi lượt trên A100. Mã mới chỉ tính prompt chung một lần cho cả nhóm câu, vì prompt dài khoảng 720–750 token còn bình luận trung vị chỉ 40 ký tự. L4 yếu hơn A100 nên thời gian quét thật chưa biết. Thanh tiến độ của phần C cho biết sau vài khối đầu.
 
@@ -162,7 +168,7 @@ Khi khóa, nhật ký QC cần đủ các mục sau. Đoạn notebook in ra đã
 
 ## 7. Kiểm tra độc lập trên 580 câu FILTER
 
-Tập FILTER gồm 180 câu Cần Thơ và 80 câu ở mỗi nơi khác, rút ngẫu nhiên đơn giản và đã giữ riêng từ trước. Hai người, chọn trong năm người đã đạt sát hạch, gán mù toàn bộ 580 câu. Họ chỉ trả lời câu này có ít nhất một khía cạnh theo mục 5.4 hay không. Người gán đọc bình luận kèm tiêu đề và mô tả như khi gán thật, và đánh dấu thêm nếu câu chỉ nhận xét về video. Dữ liệu giao việc đã có ở `clean/llm_screening/tasks_filter_580.json`. Có 25 câu thuộc video không có mô tả nên ô mô tả sẽ trống. Giao diện Label Studio có thể dùng cấu hình sau. Tên trường đã khớp với tệp giao việc, nhưng chưa thử trên máy chủ dự án.
+Tập FILTER gồm 180 câu Cần Thơ và 80 câu ở mỗi nơi khác, rút ngẫu nhiên đơn giản và đã giữ riêng từ trước. Mỗi câu có hai người khác miền gán mù. CN quyết định ngày 24/12 chia cho cả sáu người thành ba cặp, gồm B1+N2 194 câu, B2+T1 193 câu và N1+T2 193 câu, mỗi cặp 60 câu Cần Thơ và 26–27 câu ở mỗi nơi khác. Họ chỉ trả lời câu này có ít nhất một khía cạnh theo Chương 2 của Hướng dẫn gán nhãn v1.4 hay không. Người gán đọc bình luận kèm tiêu đề và mô tả như khi gán thật, và đánh dấu thêm nếu câu chỉ nhận xét về video. Dữ liệu giao việc nằm ở ba tệp `tasks_filter_cap1_B1_N2.json`, `tasks_filter_cap2_B2_T1.json` và `tasks_filter_cap3_N1_T2.json` trong `clean/llm_screening/`, chia từ `tasks_filter_580.json` với seed 20261224. Có 25 câu thuộc video không có mô tả nên ô mô tả sẽ trống. Giao diện Label Studio có thể dùng cấu hình sau. Tên trường đã khớp với tệp giao việc, nhưng chưa thử trên máy chủ dự án.
 
 ```xml
 <View>
@@ -179,9 +185,9 @@ Tập FILTER gồm 180 câu Cần Thơ và 80 câu ở mỗi nơi khác, rút ng
 </View>
 ```
 
-Chưa đo thời gian cho kiểu trả lời này. Nếu lấy 50 giây, là thời gian trung bình của câu không có khía cạnh ở pilot với form đầy đủ, thì mỗi người cần khoảng 8 giờ.
+Chưa đo thời gian cho kiểu trả lời này. Nếu lấy 50 giây, là thời gian trung bình của câu không có khía cạnh ở pilot với form đầy đủ, thì mỗi người cần khoảng 2,7 giờ.
 
-Trình tự bắt buộc là gán xong, tính κ giữa hai người, CN phân xử các câu lệch, rồi mới so với điểm của mô hình. Cấu hình phải khóa trước khi mở nhãn. Người gán không được xem điểm, tầng hay kết quả của mô hình.
+Trình tự bắt buộc là gán xong, tính κ của từng cặp, CN phân xử các câu lệch, rồi mới so với điểm của mô hình. Cấu hình phải khóa trước khi mở nhãn. Người gán không được xem điểm, tầng hay kết quả của mô hình.
 
 Báo cáo gồm recall, precision, J, TP/FP/FN/TN từng nơi kèm khoảng Wilson 95%, và recall gộp có trọng số theo kích thước kho mỗi nơi, vì Cần Thơ được lấy mẫu dày hơn. Kết quả riêng Cần Thơ chỉ có khoảng 32–43 câu dương nên chỉ để tham khảo.
 
@@ -195,7 +201,7 @@ Quyết định dựa trên recall gộp, với ba vùng.
 
 Ba vùng này được chọn vì cỡ mẫu 580 câu còn khá nhiễu. Khi recall thật là 0,87, mức đo trên pilot, phép kiểm vẫn có khoảng 20–24% khả năng ra dưới 0,85. Ngược lại, khi recall thật từ 0,85 trở lên, khả năng đo ra dưới 0,75 gần như bằng 0. Vì thế kết quả dưới 0,75 là dấu hiệu bộ lọc thật sự kém, còn vùng giữa chỉ cần chỉnh nhẹ. Tính lại bằng `python3 scripts/forecast_aspects.py --filter-power`.
 
-Nếu κ giữa hai người dưới 0,60, CN họp làm rõ quy tắc và phân xử toàn bộ câu lệch, ghi κ vào báo cáo. Recall của bộ lọc khi đó được hiểu là so với nhãn đã phân xử.
+Nếu κ của cặp nào dưới 0,60, CN họp làm rõ quy tắc và phân xử toàn bộ câu lệch, ghi κ vào báo cáo. Recall của bộ lọc khi đó được hiểu là so với nhãn đã phân xử.
 
 ## 8. Rút 1.750 câu mỗi nơi
 
@@ -207,7 +213,7 @@ Mỗi nơi chia ứng viên thành ba tầng theo điểm. Tầng cao là câu c
 4. Nếu tầng cao không đủ thì lấy bù từ tầng giữa, và ngược lại.
 5. Mỗi video góp tối đa 150 câu, mỗi kênh tối đa 20% GOLD của nơi đó, tức 500 câu khi tổng là 2.500, tính cả câu test và dev.
 
-Thứ tự này có trong hàm `draw_sample` của [forecast_aspects.py](../scripts/forecast_aspects.py), dùng chung cho mô phỏng và cho lần rút thật, và có kiểm thử trong [test_llm_screening.py](../scripts/test_llm_screening.py). Script rút thật chỉ cần đọc điểm, gọi hàm này với seed cố định và ghi kết quả.
+Thứ tự này có trong hàm `draw_sample` của [forecast_aspects.py](../scripts/forecast_aspects.py), dùng chung cho mô phỏng và cho lần rút thật, và có kiểm thử trong [test_llm_screening.py](../scripts/test_llm_screening.py). [draw_train.py](../scripts/draw_train.py) đọc điểm, gọi hàm này với seed 20261231 và ghi kết quả.
 
 Mỗi câu được chọn lưu đủ các cột sau.
 
@@ -352,8 +358,8 @@ Riêng Cần Thơ, thêm toàn bộ 37 video POOL có từ 30 câu, trừ video 
 |---|---|---|
 | 24–25/12 | Điền phiếu đọc lại 284 câu pilot theo v1.4, chạy phần A của notebook | CN |
 | 25–28/12 | Chạy phần B, khóa cấu hình chậm nhất 28/12 | CN, MH hỗ trợ |
-| 25–30/12 | Gán mù 580 câu FILTER, song song với test | Hai người gán đã đạt sát hạch |
-| 28–30/12 | Chạy phần C quét kho, dựng script rút câu | CN, MH hỗ trợ |
+| 25–30/12 | Gán mù 580 câu FILTER, song song với test | Ba cặp B1+N2, B2+T1, N1+T2 |
+| 28–30/12 | Chạy phần C quét kho | CN, MH hỗ trợ |
 | 31/12 | Mở nhãn FILTER, quyết định, rút câu, tạo lô 1 | CN |
 | 01/01–04/02 | Gán năm lô tuần | Nhóm gán |
 | Khoảng 08/01 | So lô 1 với dự kiến, quyết định phương án B | CN |

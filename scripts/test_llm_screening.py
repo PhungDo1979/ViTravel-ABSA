@@ -178,5 +178,80 @@ class DrawSampleTest(unittest.TestCase):
         self.assertEqual(c.sum(), 150)                                                       # short when quotas run out, never above them
 
 
+class LinearAttentionTest(unittest.TestCase):
+    """SEA-LION layers: the GPU kernel reads one recurrent state per row, so a shared state of batch 1 is read out of bounds."""
+
+    def test_shared_prefix_state_has_one_row_per_comment(self):
+        try:
+            import torch
+            import transformers.models.qwen3_5.modeling_qwen3_5 as M
+        except ImportError:
+            self.skipTest("needs torch and transformers")
+        torch.manual_seed(0)
+        model = M.Qwen3_5ForCausalLM(M.Qwen3_5TextConfig(
+            vocab_size=300, hidden_size=64, intermediate_size=128, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, head_dim=16,
+            linear_num_key_heads=2, linear_num_value_heads=4, linear_key_head_dim=16, linear_value_head_dim=16,
+            layer_types=["linear_attention"] * 3 + ["full_attention"],
+            rope_parameters=dict(rope_type="default", rope_theta=1e4, partial_rotary_factor=.25, mrope_section=[1, 1, 0], mrope_interleaved=True))).eval()
+        rows, original = [], M.torch_chunk_gated_delta_rule
+
+        def strict(query, *a, initial_state=None, **kw):
+            rows.append((len(query), None if initial_state is None else len(initial_state)))
+            return original(query, *a, initial_state=initial_state, **kw)
+
+        prefix, suffixes = torch.randint(0, 300, (50,)).tolist(), [torch.randint(0, 300, (n,)).tolist() for n in (3, 7, 20, 70)]
+        scorer = L.Scorer(model, type("T", (), {"encode": lambda s, x, **kw: [int(x)]})(), {})
+        with torch.inference_mode(), patch.object(M, "torch_chunk_gated_delta_rule", strict):
+            scorer.cache = L.build_prefix_cache(model, prefix)
+            rows.clear()
+            batched = scorer.score_batch(suffixes) + scorer.score_batch(suffixes[:2])         # the second call must see an unchanged cache
+            self.assertEqual(set(rows), {(4, 4), (2, 2)})
+            for s, got in zip(suffixes + suffixes[:2], batched):
+                single = scorer.read_logits(model(input_ids=torch.tensor([prefix + s]), use_cache=False, logits_to_keep=1).logits[:, -1])[0]
+                self.assertAlmostEqual(got[0], single[0], 5)
+                self.assertAlmostEqual(got[1], single[1], 5)
+
+
+class DrawTrainTest(unittest.TestCase):
+    """FILTER check and batch assignment in scripts/draw_train.py."""
+
+    def test_metrics(self):
+        import numpy as np
+        import draw_train as D
+        a, b = np.array([1, 1, 0, 0], bool), np.array([1, 0, 0, 0], bool)
+        self.assertAlmostEqual(D.kappa(a, b), .5)
+        self.assertAlmostEqual(D.wilson(8, 10)[0], .4902, 3)
+        self.assertAlmostEqual(D.wilson(8, 10)[1], .9433, 3)
+        # A: 1 of 2 found, weight 100/10; B: 4 of 4 found, weight 10/10
+        self.assertAlmostEqual(D.pooled_recall(dict(A=[1, 0, 1, 8], B=[4, 0, 0, 6]), dict(A=100, B=10)), 14 / 24)
+        self.assertEqual([D.decide(x) for x in (.85, .849, .75, .749)], ["pass", "lower", "lower", "fail"])
+
+    def test_batches_are_even(self):
+        import numpy as np
+        import draw_train as D
+        t = np.repeat([0, 1, 2], [1400, 171, 175])
+        part = D.spread(t, np.random.default_rng(0), 5)
+        for g in (t == 0, t == 1, t == 2, t >= 0):
+            n = np.bincount(part[g], minlength=5)
+            self.assertLessEqual(n.max() - n.min(), 1)
+
+    def test_annotators_must_be_complete(self):
+        import draw_train as D
+        with tempfile.TemporaryDirectory() as d:
+            def export(name, marks):
+                path = Path(d) / name
+                path.write_text(json.dumps([dict(data=dict(comment_id=i), annotations=[dict(completed_by=1, result=[
+                    dict(from_name="co_khia_canh", value=dict(choices=[x]))])]) for i, x in marks.items()]), encoding="utf-8")
+                return path
+            a, b = export("a.json", {"C1": D.YES, "C2": D.NO}), export("b.json", {"C1": D.NO, "C2": D.NO})
+            first, second, pairs = D.read_annotators([a, b], ["C1", "C2"])
+            self.assertEqual([first.tolist(), second.tolist(), len(set(pairs))], [[True, False], [False, False], 1])
+            c, d2 = export("e.json", {"C3": D.YES}), export("f.json", {"C3": D.YES})                    # a second pair on other comments
+            self.assertEqual(len(set(D.read_annotators([a, b, c, d2], ["C1", "C2", "C3"])[2])), 2)
+            for bad in ([a], [a, b, c], [a, export("c.json", {"C1": D.YES})], [a, export("d.json", {"C1": D.YES, "C2": "?"})]):
+                with self.assertRaises(SystemExit):
+                    D.read_annotators(bad, ["C1", "C2"])
+
+
 if __name__ == "__main__":
     unittest.main()

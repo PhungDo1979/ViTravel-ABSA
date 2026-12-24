@@ -197,20 +197,41 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
     | `meta/videos.jsonl` | 1.495 (227 GOLD) | `bc48696bfbae6c2290725477700a5feb39985d7fc4e8c1d9065cb46aa19d7118` |
     | `meta/split/videos_split.csv` | 227 video | `ddeb1c6cf167fedc3f559dd1d9a76996afdaefab671f72e6f9470f3a855f2956` |
 
-### S10 Phiếu đọc lại 284 câu pilot theo v1.4 và so hai mô hình lọc, 24/12/2026
+### S10 Phiếu đọc lại 284 câu pilot theo v1.4 và so ba mô hình lọc, 24/12/2026
 
 - CN điền đủ 284 câu, 108 câu có khía cạnh và 176 câu không. So với nhãn đa số v1.3 có 31 câu đổi nhãn, gồm 17 câu từ không thành có và 14 câu từ có thành không. Một người đọc, chưa có người thứ hai kiểm tra.
-- Hai gói chấm trên L4, NF4, transformers 5.27.1. `binary_mass` của mọi lượt đều gần 1. Chưa có gói Qwen-SEA-LION-v5-27B.
+- Ba gói chấm trên L4, NF4, transformers 5.27.1. `binary_mass` của mọi lượt từ 0,99 trở lên. Lần chạy đầu của Qwen-SEA-LION-v5-27B dừng ở bước tự kiểm tra vì logit không hữu hạn. Nguyên nhân là mã dùng chung một trạng thái linear attention cho cả lô. Sau khi sửa, điểm chấm theo lô lệch tối đa 0,125 logit so với chấm từng câu. Bản sửa không đổi cách chấm hai mô hình kia.
 - Số đo của trung bình hai cách đọc, bỏ sót tối đa 15%, riêng Cần Thơ 10%:
 
     | Cấu hình | AUC (khoảng 95% bootstrap) | Precision | Recall | Bỏ sót Cần Thơ |
     |---|---|---:|---:|---:|
+    | sea-lion-v5-27b, prompt v2 | 0,962 (0,940–0,980) | 0,853 | 0,861 | 2/12 |
     | gemma-4-31b, prompt v2 | 0,954 (0,926–0,976) | 0,869 | 0,861 | 2/12 |
     | gemma-4-31b, prompt v3 | 0,939 (0,907–0,966) | 0,790 | 0,870 | 2/12 |
+    | sea-lion-v5-27b, prompt v3 | 0,932 | 0,736 | 0,880 | 1/12 |
     | qwen3-32b, prompt v2 | 0,913 (0,879–0,943) | 0,699 | 0,861 | 1/12 |
     | qwen3-32b, prompt v3 | 0,829 (0,775–0,875) | 0,537 | 0,870 | 2/12 |
     | Bộ lọc nhẹ trên CPU | 0,791 | | | |
 
-- Theo quy tắc mục 3 của `docs/BO_LOC_TRAIN.md`, cấu hình đang dẫn đầu là gemma-4-31b với prompt v2. Số câu bỏ sót ở Cần Thơ đúng bằng mức tối đa cho phép. Ngưỡng và số đo tính trên cùng 284 câu nên chưa phải kiểm tra độc lập. **Chưa khóa cấu hình.**
-- Dự báo khía cạnh GOLD với cấu hình này, trung vị của 100 lần mô phỏng, trong ngoặc là phân vị 5 đến 95: Cần Thơ 1.622 (1.237–2.022), Phú Quốc 1.869 (1.522–2.221), Nha Trang 2.109 (1.780–2.497), Sa Pa 2.202 (1.923–2.523), Đà Lạt 2.206 (1.743–2.639), Hạ Long 2.378 (2.001–2.679).
+- Theo quy tắc mục 3 của `docs/BO_LOC_TRAIN.md`, cấu hình được chọn là gemma-4-31b với prompt v2. SEA-LION v2 có AUC cao hơn 0,008, dưới mức 0,01, nên xét precision và Gemma cao hơn (14 so với 16 câu dương giả). Hiệu AUC Gemma trừ SEA-LION có khoảng 95% bootstrap ghép cặp từ −0,026 đến 0,009, nên dữ liệu chưa phân biệt được hai mô hình. Hai mô hình quyết định khác nhau ở 22 trong 284 câu. Số câu bỏ sót ở Cần Thơ đúng bằng mức tối đa cho phép. Ngưỡng và số đo tính trên cùng 284 câu nên chưa phải kiểm tra độc lập.
+- **Đã khóa cấu hình ngày 24/12**, trước khi mở nhãn FILTER. gemma-4-31B-it revision `842da3794eaa0b77d5f08bae87a17459d91ff475`, NF4, prompt v2 (sha256 `c351ab4f5fa69b60b3027d8e11babcc91c8fe21c9dfcfac1084060ba84973743`). Ngưỡng trên thang logit là −7,21875 ở Cần Thơ và −0,25 ở năm nơi khác. Gói đầu vào sha256 `c03f9d9da346f7e0644105e567ffb788df424b55b2cd8d3df3414069d94a0be7`, phiếu nhãn sha256 `4fa9619d6dec69aace1fef3a36402dd7c45e6bbf17537dfa32e29f662cbd074f`. Môi trường L4, torch 2.14.1+cu130, transformers 5.27.1, accelerate 1.12.0, bitsandbytes 0.49.2. Tính lại tại máy từ ba gói điểm và phiếu ra đúng cấu hình và ngưỡng này.
+- Dự báo khía cạnh GOLD với cấu hình này, trung vị của 100 lần mô phỏng, trong ngoặc là phân vị 5 đến 95: Cần Thơ 1.622 (1.237–2.022), Phú Quốc 1.869 (1.522–2.221), Nha Trang 2.109 (1.780–2.497), Sa Pa 2.202 (1.923–2.523), Đà Lạt 2.206 (1.743–2.639), Hạ Long 2.378 (2.001–2.679). Với SEA-LION v2, trung vị là 1.660, 1.847, 2.105, 2.148, 2.137 và 2.349, không khác đáng kể.
 - Chạy lại: `python3 scripts/forecast_aspects.py clean/llm_screening/pilot/gemma-4-31b.zip --labels clean/llm_screening/Doc_lai_pilot_v1.4.xlsx --column v2_mean`
+
+### S11 Quét kho train bằng bộ lọc đã khóa, 24/12/2026
+
+- Đủ 58.375/58.375 câu, không thiếu hay lặp ID, metadata khớp gói đầu vào, không có điểm lỗi, `binary_mass` đều từ 0,9 trở lên, 8 câu bị cắt ở 3.000 ký tự. `train_scores.jsonl` sha256 `2f9e829da08ee3d0de262cfe546665d9c278c0c09179a9c4bd961ef503e0c33e`. **Chưa mở nhãn FILTER.**
+- Đà Lạt có 24,2% câu vượt ngưỡng so với dự kiến 40,0%, lệch 15,8 điểm, quá mức 10 điểm. Đã tìm nguyên nhân trước khi mở nhãn FILTER. Con số dự kiến đo ngày 19/12 trên kho mà mỗi video góp tối đa 150 câu, còn notebook tính trên cả kho. Video V1318 có 2.954 câu, chỉ 12% vượt ngưỡng, nên kéo cả nơi xuống. Trên mẫu 19/12, Claude cũng chỉ thấy 2/10 câu của video này có khía cạnh.
+- Tỷ lệ vượt ngưỡng khi tính cùng cách, mỗi video tối đa 150 câu:
+
+    | Nơi | Dự kiến | Cả kho | Tối đa 150 câu mỗi video | Lệch khi tính cùng cách |
+    |---|---:|---:|---:|---:|
+    | Cần Thơ | 26,7% | 30,5% | 35,4% | +8,7 |
+    | Sa Pa | 36,1% | 40,9% | 40,2% | +4,1 |
+    | Nha Trang | 37,7% | 34,5% | 37,2% | −0,5 |
+    | Đà Lạt | 40,0% | 24,2% | 35,8% | −4,2 |
+    | Hạ Long | 42,3% | 36,6% | 43,2% | +0,9 |
+    | Phú Quốc | 43,1% | 37,3% | 41,4% | −1,7 |
+
+- Không nơi nào lệch quá 10 điểm khi tính cùng cách, nên giữ cấu hình đã khóa và chuyển sang bước FILTER.
+- Rút thử theo mục 8 của `docs/BO_LOC_TRAIN.md`, trung vị 20 lần, không ghi file: Cần Thơ 1.638, Sa Pa 1.750, Nha Trang 1.634, Đà Lạt 1.620, Hạ Long 1.750, Phú Quốc 1.388 câu trên mục tiêu 1.750. Tầng giữa gần như trống ở năm nơi vì ngưỡng −0,25 sát mốc 0.

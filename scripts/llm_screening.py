@@ -224,6 +224,9 @@ def build_prefix_cache(model, ids):
         def update_conv_state(self, x, i, state_idx=0, **kw):                             # linear-attention layers (SEA-LION)
             return torch.cat([self.layers[i].conv_states[state_idx].expand(len(x), -1, -1), x], -1)
 
+        def get_recurrent_state(self, i, state_idx=0):                                    # GPU kernels index one state per row, no broadcasting
+            return self.layers[i].recurrent_states[state_idx].repeat(self.rows, 1, 1, 1)
+
         def update_recurrent_state(self, x, *a, **kw):
             return x
 
@@ -259,7 +262,7 @@ class Scorer:
         pair = x[:, self.answer_ids]
         p, mass = pair.softmax(-1)[:, 1], (pair.logsumexp(-1) - x.logsumexp(-1)).exp()
         if not (p.isfinite().all() and mass.isfinite().all()):
-            raise ValueError("Non-finite logits, check the GPU")
+            raise ValueError(f"Non-finite logits in a batch of {len(x)}")
         return [list(t) for t in zip(p.tolist(), mass.tolist())]
 
     def score_batch(self, suffixes):
@@ -271,6 +274,7 @@ class Scorer:
             x[i, :len(s)] = torch.tensor(s)
         positions, column = torch.unique(last, return_inverse=True)
         device = self.model.device
+        self.cache.rows = len(suffixes)
         try:
             out = self.model(input_ids=x.to(device), cache=self.cache, use_cache=True, logits_to_keep=positions.to(device)).logits
             return self.read_logits(out[torch.arange(len(suffixes), device=device), column.to(device)])
