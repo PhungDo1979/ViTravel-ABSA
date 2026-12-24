@@ -21,7 +21,7 @@ Theo `MASTER_PLAN.md` mục 4. Chạy lại `iaa.py` sau khi nhóm sửa lỗi; 
 | Lỗi schema pilot | 0 ERROR | `pilot/iaa/issues.csv` sau khi sửa (19/12: 0 ERROR; tối 18/12: 1; sáng 18/12: 10; 16/12: 168) | Đạt (19/12) | B2 sửa C008620 trên Label Studio cho khớp `B2.json`, 19/12 | |
 | Đáp án 150 câu đã duyệt | 150/150, câu tranh chấp đã quyết | `pilot/exports/KEY.json`, `pilot/key/key_plan.csv` | | | |
 | Sát hạch từng người (13.5) | κ target, category, polarity và F1 span ≥ 0,70 so với đáp án | `pilot/sat_hach/report.md` mục Sát hạch | | | |
-| Hướng dẫn v1.4 | đã khóa, có lịch sử phiên bản | `docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.docx` (chốt nội dung 22/12, lịch sử phiên bản ở mục 15.5) | | Khóa 24/12 | |
+| Hướng dẫn v1.4 | đã khóa, có lịch sử phiên bản | `docs/huong_dan_gan_nhan/Huong_dan_gan_nhan_v1.4.docx` và `Tai_lieu_ky_thuat_v1.4.docx` (lịch sử phiên bản ở Phụ lục B của tài liệu kỹ thuật) | | Khóa 24/12 | |
 | Tập test, dev, chẩn đoán | đã rút, có hash, không trùng video | `meta/split/README.md` (commit `d4632c4`) | | | |
 | Người đo hiệu năng, NT | có tên, không thuộc 6 người gán | `MASTER_PLAN.md` mục Vai trò | | | |
 

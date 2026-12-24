@@ -8,10 +8,10 @@
 
 | Hạn | Phụ trách | Đầu ra cần có |
 |---|---|---|
-| 23–24/12 | CN + nhóm gán | Phát [v1.4](docs/huong_dan_gan_nhan/ABSA_Du_Lich_Annotation_Guidelines_version1.4_DoThiMinhPhung.md) và [sổ tay](docs/huong_dan_gan_nhan/v1.4_RC/So_tay.pdf), ôn phát hiện và khoanh khía cạnh với T1, B2. B2 đồng bộ [C008620](pilot/iaa/sua_loi.md) trên Label Studio trước khi xuất lại. Khóa v1.4 và áp [giao diện mới](label_config.xml) vào dự án test. |
+| 23–24/12 | CN + nhóm gán | Nội dung v1.4 đã thống nhất 24/12, thêm bảng điểm khác v1.3 và sửa mục 10.9 cho khớp 5.6.12. Cùng ngày tách bản gộp thành [Hướng dẫn gán nhãn](docs/huong_dan_gan_nhan/Huong_dan_gan_nhan_v1.4.docx) cho người gán và [Tài liệu kỹ thuật](docs/huong_dan_gan_nhan/Tai_lieu_ky_thuat_v1.4.docx) cho CN và người viết bài, số mục cũ tra ở Phụ lục A của tài liệu kỹ thuật. CN duyệt rồi chỉ phát Hướng dẫn gán nhãn, không phát sổ tay 21/12 vì có quy tắc trái v1.4. CN quyết định 24/12: chê đường sá, xe cộ nguy hiểm (kể cả “chạy ẩu”) là SAFETY, chê đường xấu, xa, khó đi là TRANSPORT (mục 4.7). Nhóm ôn phát hiện và khoanh khía cạnh với T1, B2. B2 đồng bộ [C008620](pilot/iaa/sua_loi.md) trên Label Studio trước khi xuất lại. Khóa v1.4 và áp [giao diện mới](label_config.xml) vào dự án test. |
 | 24/12 | CN + T1 | **T1 chưa đủ điều kiện gán test.** Ôn và thi lại trên 100 câu khác có đáp án (§13.5). Nếu chưa đạt trước 25/12, sửa [lịch](meta/split/test_assignment.csv) gồm 462 lượt gán/tuần và rà 463 lượt phân xử tuần đầu của T1. [Script](scripts/assign_test.py) cố định sáu người. |
 | 24/12 | CN + NT | Chốt người nghiệm thu (NT) và người đo hiệu năng (HP). Rà nhãn hiếm, KEY, lịch, ghi kết luận G1–G4 và cổng pilot vào [biên bản](meta/nghiem_thu.md). Chỉ giao test cho người đạt sát hạch. |
-| Trước 01/01 | CN, MH hỗ trợ | Song song với test, kiểm tra bộ lọc trên 580 câu độc lập (mục 5). Ghi kết quả vào nhật ký QC, tính lại dự báo Cần Thơ và Phú Quốc. |
+| Trước 01/01 | CN, MH hỗ trợ | Theo [quy trình lọc đã chốt 24/12](docs/BO_LOC_TRAIN.md), điền phiếu đọc lại 284 câu pilot theo v1.4, chạy [notebook duy nhất](notebooks/ViTravel_Train_Filter.ipynb) trên Colab L4 để so ba mô hình, khóa cấu hình chậm nhất 28/12 và quét kho đến 30/12, kiểm tra trên 580 câu độc lập song song với test, rồi rút lô train đầu tiên. Ghi kết quả vào nhật ký QC và chạy lại dự báo sáu nơi. |
 
 ## 2. Phạm vi và quy mô
 
@@ -43,30 +43,30 @@ Ngoài 15.000 câu có **834** câu chẩn đoán ngữ cảnh và **119** câu 
 |---|---|
 | 25/12/2026–14/01/2027 | Gán kép 3.953 câu test và chẩn đoán. Theo dõi riêng 207 lượt chèn KEY trong lịch hiện tại. Tính IAA trước phân xử, khóa **nhãn test** ngày 14/01. |
 | 01/01–04/02 | Gán train/dev theo tuần. Gán tay từ đầu một mẫu train để đo lệch do gợi ý. Tuần 5–6, HP đã qua sát hạch gán độc lập 600 câu, so với test đã phân xử. |
-| Khoảng 22/01 | CN đếm khía cạnh đã phân xử theo từng nơi. Nếu dự kiến dưới 2.000, tăng số câu train theo §2.4.2. Bổ sung video POOL cần quyết định riêng và kiểm tra trùng lại. |
+| Khoảng 08/01 | CN so tỷ lệ có khía cạnh của lô train 1 với dự kiến và quyết định có thêm câu hay thêm video POOL không, theo [mục 11B](docs/BO_LOC_TRAIN.md). |
+| Khoảng 22/01 | CN đếm khía cạnh đã phân xử theo từng nơi. Nếu dự kiến vẫn dưới 2.000, tăng số câu train theo §2.4.2 hoặc ghi số thật. |
 | 04/02 | CN khóa GOLD kèm hash sau kiểm tra 100% bản ghi, xử lý lỗi và ghi rõ mọi thiếu hụt lấy mẫu. |
 | 05–25/02 | MH chạy benchmark, lưu cấu hình, dự đoán, chi phí và phân tích khoảng 200 lỗi. CN viết §3–5 song song với gán, §6 khi có kết quả. |
 | 04–25/03 | Bản thảo v1.0 ngày 04/03, thầy góp ý 05–18/03, hoàn thiện gói phát hành và nộp 25/03. |
 
-## 5. Bộ lọc train · chưa chốt mô hình hoặc ngưỡng
+## 5. Bộ lọc train · đã chốt 24/12, CN duyệt
 
-Mẫu 900 câu ngày 19/12 cho tỷ lệ có khía cạnh ước tính 24–45% tùy nơi. Đã bỏ chỉ tiêu 64–83% trong train.
+**Mô tả đầy đủ nằm ở [docs/BO_LOC_TRAIN.md](docs/BO_LOC_TRAIN.md)**, gồm mô hình, prompt, ngưỡng, cách kiểm tra, cách rút câu, cổng quyết định và phương án dự phòng khi bộ lọc không đạt, khi thiếu khía cạnh hoặc thiếu GPU. Mục này chỉ giữ tóm tắt. Từ 24/12 bộ lọc chỉ còn một phiên bản, gồm một [mã nguồn](scripts/llm_screening.py) và một [notebook](notebooks/ViTravel_Train_Filter.ipynb) sinh từ mã đó, chạy trên L4. Script đối chiếu FILTER và rút câu thật chưa dựng.
 
-**Kho thực dùng** theo [script chuẩn bị](scripts/prepare_llm_screening.py) và gói riêng `clean/llm_screening/vitravel_input.json.gz` là **58.375 câu từ 161 video**. Đã cách ly V1133, V203 do nguy cơ trùng với test, loại thêm C069248, pilot, mẫu đo cũ và ID đánh giá. Giữ riêng 960 câu (FILTER 580, IAA 120, CALIBRATE 60, DIAGNOSTIC 200), còn **57.415 ứng viên** trước trần video. Dự báo S9 ở recall 0,85 là 1.910 khía cạnh Cần Thơ và 2.360 Phú Quốc **trước cách ly**, cần tính lại.
+Mẫu 900 câu ngày 19/12 cho tỷ lệ có khía cạnh ước tính 24–45% tùy nơi, nên đã bỏ chỉ tiêu 64–83% trong train. Kho thực dùng là **58.375 câu từ 161 video**, giữ riêng 960 câu, còn **57.415 ứng viên**.
 
-**Đo nội bộ** trên 284 câu pilot (105 có khía cạnh, 179 không, bỏ 15 hòa). Cần Thơ chỉ có 13 câu dương. J = recall + specificity − 1.
+1. So Qwen3-32B đã đo với gemma-4-31B-it và Qwen-SEA-LION-v5-27B trên 284 câu pilot, theo nhãn có hay không do CN đọc lại theo v1.4. Cả ba nạp NF4 trong cùng một môi trường. Đến 28/12 chưa xong thì chọn trong các cấu hình đã chấm.
+2. Điểm là trung bình logit của lượt chỉ đọc bình luận và lượt có tiêu đề, mô tả. Ngưỡng cho phép bỏ sót 15%, riêng Cần Thơ 10%.
+3. Khóa cấu hình vào nhật ký QC rồi quét kho, tối đa 400 câu mỗi video trước, phần còn lại sau.
+4. Hai người gán mù 580 câu FILTER. Recall gộp từ 0,85 thì đạt, từ 0,75 đến 0,85 thì hạ ngưỡng, dưới 0,75 thì chuyển phương án dự phòng.
+5. Mỗi nơi rút 1.400 câu điểm cao, 175 câu ở giữa và 175 câu dưới ngưỡng, tối đa 150 câu một video và 20% GOLD một kênh. Chia năm lô tuần, người gán không thấy điểm hay tầng.
+6. Sau lô 1, khoảng 08/01, so tỷ lệ có khía cạnh từng tầng với dự kiến rồi quyết định thêm câu hay thêm video.
 
-| Phương án | Precision | Recall | J | Recall Cần Thơ |
-|---|---:|---:|---:|---:|
-| Từ khóa ≥ 2 điểm ([bảng 3.8](BaoCaoTienDo/BaoCaoTienDo_ViTravel-ABSA_23-12-2026.docx)) | 0,63 | 0,78 | 0,51 | — |
-| [Qwen3-32B v1](pilot.zip) · 0,50 | 0,711 | 0,610 | 0,464 | 5/13 |
-| [Qwen3-32B v2](pilot_v2.zip) · `binary_text` 0,05 | 0,702 | 0,810 | 0,608 | 11/13 |
-| Cùng v2 · `binary_text` 0,01 | 0,637 | 0,886 | 0,590 | 12/13 |
-| [Claude](meta/qc_log.md) · đo 19/12 | 0,90 | 0,85 | 0,79 | — |
+**24/12 · Kiểm tra lỗi Colab phần B.** Phiếu đọc lại cục bộ có đủ 284 ID pilot, cả 284 ô `label` còn trống. Đã cập nhật thông báo để phân biệt ô trống, giá trị sai và ID thiếu, cùng cách chạy tiếp từ các gói pilot đã lưu. [Mã kiểm tra phiếu](scripts/llm_screening.py) · [Hướng dẫn chạy, mục 6](docs/BO_LOC_TRAIN.md#6-các-bước-chạy).
 
-1. Chọn cấu hình trên pilot, lưu model, revision, prompt và ngưỡng. [V2](notebooks/ViTravel_Pilot_v2.ipynb) chỉ phát hiện có khía cạnh. [Stage 2](notebooks/ViTravel_Stage2_Pilot.ipynb) kiểm tra số lượng, mã và cực tính trên 145 câu giao KEY. Đã có đầu vào, chưa thấy kết quả Stage 2, FILTER hay FULL trong repo. Gói cũ và Stage 2 còn dùng mã `SERVICE`, cần quy đổi category khi đối chiếu v1.4.
-2. Gán mù `clean/llm_screening/tasks_filter_580.json` (180 Cần Thơ, 80 mỗi nơi khác). Khóa cấu hình trước khi mở nhãn. Báo precision, recall, J, TP/FP/FN/TN theo nơi. Mục tiêu recall ≥ 0,85, Cần Thơ khoảng 0,90. Nếu chỉnh theo FILTER, cần mẫu mới để xác nhận.
-3. Khi chọn được bộ lọc, kiểm tra chế độ [FULL](docs/LLM_SCREENING_COLAB.md) dùng đúng cấu hình đã đo. Notebook FULL hiện có không tự áp prompt v2. Lưu điểm, tầng, seed, xác suất chọn. Ưu tiên mã hiếm, câu chê, nhiều khía cạnh và phương ngữ. Dự kiến dành khoảng 15% cho nhóm dự đoán không có khía cạnh. Kiểm soát tỷ lệ câu chỉ nói về video.
+**Dự báo khía cạnh GOLD** tính lại ngày 24/12 bằng [script](scripts/forecast_aspects.py), với điểm Qwen3-32B trên pilot. Trung vị là Cần Thơ 1.480, Phú Quốc 1.880, Nha Trang 1.940, Sa Pa 1.980, Đà Lạt 2.030, Hạ Long 2.180, khoảng 90% rộng chừng ±350. Đây là ước lượng mô phỏng và thay dự báo S9 (Cần Thơ 1.910, Phú Quốc 2.360), vốn chưa trừ câu bị cách ly và câu chọn nhầm. Nếu thiếu, thêm 500 câu ở Sa Pa, thêm video POOL và 500 câu ở Phú Quốc, Nha Trang và Đà Lạt, dự kiến đưa bốn nơi này lên khoảng 2.100–2.490. Riêng Cần Thơ, kể cả thêm 37 video POOL cũng chỉ khoảng 1.840–2.000, nên phải thu thập video mới hoặc ghi đúng số thiếu.
+
+**Stage 2.** [Notebook](notebooks/ViTravel_Stage2_Pilot.ipynb) kiểm tra số lượng, mã và cực tính trên 145 câu giao KEY, dùng cho phần LLM gán trước. Đã có đầu vào, chưa có kết quả Stage 2, FILTER hay FULL trong repo. Gói cũ và Stage 2 còn dùng mã `SERVICE`, cần quy đổi category khi đối chiếu v1.4.
 
 ## 6. Gán nhãn và kiểm tra GOLD
 

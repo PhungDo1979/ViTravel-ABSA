@@ -26,7 +26,7 @@
 
 **Định dạng dữ liệu:** JSONL: tệp nhãn chính 9 trường, kèm videos.jsonl và comments_meta.jsonl
 
-**Số người gán nhãn:** 2–3 người
+**Số người gán nhãn:** 6 người, mỗi miền hai người
 
 **TP. HỒ CHÍ MINH, THÁNG 12 NĂM 2026**
 
@@ -39,17 +39,17 @@ Phiên bản 1.4 bổ sung quy tắc và ví dụ cho các trường hợp mà n
 | **STT** | **Nội dung thay đổi** | **Vị trí** | **Căn cứ trong v1.3** |
 |---|---|---|---|
 | 1 | Bốn câu hỏi kiểm tra trước khi tạo khía cạnh; bảng phạm vi đối tượng; bảng phân biệt đánh giá và không đánh giá; cách xử lý khi còn phân vân | Mục 5.4; 13.1 | Nguyên tắc 1, 2, 10; mục 4.4, 5.3, 5.4, 6.4, 10.2, 10.6, 10.10, Ví dụ 10 |
-| 2 | Làm rõ điều kiện khía cạnh ẩn: lời khen chung, từ đánh giá chỉ ra danh mục, từ chỉ việc đi hoặc trải nghiệm | Mục 5.3; 10.2 | Mục 5.3, 10.2, 4.4, Ví dụ 8 |
-| 3 | Ranh giới span: aspect_text, opinion span, evidence span; khoảng trắng, dấu câu, placeholder | Mục 5.2; 7.1; 7.2; 7.3 | Mục 5.2, 7.1 (đoạn ngắn nhất), 7.2 |
+| 2 | Làm rõ điều kiện khía cạnh ẩn: lời khen chung, từ đánh giá chỉ ra danh mục, từ chỉ việc đi hoặc trải nghiệm | Mục 5.3; 10.2; 15.3 | Mục 5.3, 10.2, 4.4, Ví dụ 8 |
+| 3 | Ranh giới span: aspect_text, opinion span, evidence span; khoảng trắng, dấu câu, placeholder | Mục 5.2; 7.1; 7.2; 7.3; 8.1 | Mục 5.2, 7.1 (đoạn ngắn nhất), 7.2 |
 | 4 | Ví dụ target cho các danh mục có hai target | Mục 4.3; 4.4 | Mục 4.1, 4.2, 4.3 |
-| 5 | Cặp danh mục dễ nhầm: SCENERY và ACCOMMODATION, tiện nghi ngoài cơ sở lưu trú, SAFETY và ENVIRONMENT, PRICE và SERVICE_QUALITY khi bị nói thách; thứ tự chọn danh mục | Mục 5.6.1, 5.6.2, 5.6.5, 5.6.9–5.6.13 | Mục 4.3, 5.5.2, 5.7, 8.5, 10.9 |
+| 5 | Cặp danh mục dễ nhầm: SCENERY và ACCOMMODATION, tiện nghi ngoài cơ sở lưu trú, SAFETY và ENVIRONMENT, PRICE và SERVICE_QUALITY khi bị nói thách; thứ tự chọn danh mục | Mục 5.6.1, 5.6.2, 5.6.5, 5.6.9–5.6.13; 10.9 | Mục 4.3, 5.5.2, 5.7, 8.5, 10.9 |
 | 6 | Ví dụ cho các cụm đánh giá mức trung bình; từ mô tả không tự mang cực tính; so sánh trước và nay | Mục 6.9; 6.10; 6.11 | Mục 6.3, 6.4, 6.6, 6.7, 6.9, 7.2, 11.3 |
 | 7 | comment_type: hệ quả của thứ tự ưu tiên, câu cảm thán dạng hỏi, câu hỏi kèm lời khen; sarcasm cần đủ hai vế | Mục 9.2; 9.3 | Mục 6.8, 9.2, 9.3, 10.4.2, 15.3 |
 | 8 | Trường hợp đặc biệt mới: người xuất hiện trong video, video sai thông tin, bình luận dài nhiều chủ đề, chơi chữ; thêm dòng cho các bảng 10.2, 10.5, 10.9; phản ứng cảm xúc bằng chữ; danh tiếng; vùng và cả nước | Mục 10.2, 10.3, 10.5, 10.6, 10.9, 10.10, 10.12–10.15 | Mục 4.1, 5.5.2, 10.3, 10.4, 10.6, 10.10 |
 | 9 | Cách đánh dấu bình luận cần loại khi gán nhãn | Mục 10.7 | Mục 10.7; 13.1 bước 2 và 12 |
 | 10 | context_used chỉ dùng TITLE, DESCRIPTION trong mục tiêu 1; placeholder [USER], [PHONE]; dialect_terms chép đúng văn bản | Mục 10.8; 10.11; 15.3 | Mục 10.8, 10.11, 15.3, Phần XVIII |
 | 11 | Thao tác trên công cụ gán nhãn: vùng, thuộc tính, relation | Mục 11.4 | Mục 11.1–11.3, 13.6 |
-| 12 | Gán nhãn kép train và dev 10%; cặp gán nhãn test khác miền, đổi cặp hằng tuần; F1 span sát hạch tính theo khớp chồng lấn; cách chấm sát hạch đợt đầu | Mục 2.4.1; 2.4.4; 13.2; 13.5 | Quyết định của nhóm ngày 09/12 và 16/12/2026; mục 13.2 (10–15%) |
+| 12 | Gán nhãn kép train và dev 10%; cặp gán nhãn test khác miền, đổi cặp hằng tuần; F1 span sát hạch tính theo khớp chồng lấn; cách chấm sát hạch đợt đầu; ghi đúng số người gán nhãn là 6, mỗi miền hai người | Mục 2.4.1; 2.4.4; 13.2; 13.5 | Quyết định của nhóm ngày 09/12 và 16/12/2026; mục 13.2 (10–15%) |
 | 13 | Bổ sung checklist | Mục 17.1 | — |
 | 14 | Đổi tên mã SERVICE thành SERVICE_QUALITY; đổi tên nhóm DESTINATION thành NATURE_ENVIRONMENT, SERVICE thành SERVICE_QUALITY, VIDEO thành VIDEO_QUALITY. Tên target giữ nguyên | Mục 5.5.1; 5.5.2; 5.7 | Mục 4.1, 5.5.1 |
 | 15 | Bình luận có ý kiến về video kèm thông tin du lịch neutral là VIDEO_OPINION, thống nhất với thứ tự ưu tiên ở mục 9.2 | Mục 9.1; 15.3 | Mục 9.2 |
@@ -65,6 +65,25 @@ Ba đề xuất trong bản nháp họp ngày 16/12 không được đưa vào v
 | C2 | Bình luận chỉ dùng từ trỏ nơi chốn, không kèm danh từ (“Ở đây đẹp quá”) | Khía cạnh ẩn, đối tượng lấy từ tiêu đề; context_used TITLE | Mục 5.3: đối tượng không được nêu bằng chữ; mục 10.8 chỉ có ví dụ kèm danh từ (“Ở đây biển đẹp thật”) |
 | C3 | Lời khen chung kèm lời cảm ơn chia sẻ (“Hay quá, cảm ơn bạn chia sẻ”) | Không gán: các mảng rỗng, OTHER. Chỉ gán VIDEO_QUALITY khi bình luận nêu video, clip, kênh hoặc cách làm video | Nguyên tắc 2 và mục 10.2. |
 | C4 | Thêm vào bảng 10.9: hoang sơ, yên bình, mộc mạc, trong lành → thường positive | Áp dụng như các dòng “Thường positive” khác của bảng | Bảng 10.9 là danh sách mở; đã duyệt theo nguyên tắc 8 |
+
+**Những điểm người gán nhãn cần làm khác so với phiên bản 1.3.** Bảng này tóm tắt để tra nhanh; quy tắc đầy đủ nằm ở mục được dẫn.
+
+| **Tình huống** | **Phiên bản 1.3** | **Phiên bản 1.4** | **Mục** |
+|---|---|---|---|
+| Quyết định bình luận có khía cạnh hay không | Một nguyên tắc chung: có căn cứ cho thấy đối tượng đang được đánh giá | Trả lời lần lượt bốn câu hỏi; tra bảng phạm vi và bảng đánh giá. Vẫn còn hai cách hiểu thì không tạo khía cạnh, chọn NEEDS_ADJUDICATION | 5.4 |
+| “Ở đây đẹp quá”, “Chỗ này thích ghê” | Chưa quy định | Khía cạnh ẩn, đối tượng lấy từ tiêu đề, context_used TITLE | 5.3 |
+| “Hay quá, cảm ơn bạn chia sẻ” | Chưa quy định | Không gán, OTHER | 10.2 |
+| “Mê Đà Lạt luôn” và “Nhớ Sa Pa ghê” | Chưa có ví dụ | Câu đầu là OVERALL, positive; câu sau không gán | 5.4 |
+| “Món nổi tiếng”, “Nghe nói đắt” | Không gán khi chỉ thuật lại lời người khác; chưa nói đến danh tiếng | Danh tiếng cũng xử lý như thuật lại: không gán, trừ khi người viết xác nhận | 10.6 |
+| “Chị xinh quá”, “Anh dẫn duyên” | Cách dẫn thuộc VIDEO; chưa nói đến ngoại hình | Ngoại hình, tính cách, đời tư: không gán. Cách dẫn, nội dung: VIDEO_QUALITY | 10.12 |
+| Địa điểm lân cận thuộc tỉnh khác | Chưa quy định | Gán khi tiêu đề hoặc mô tả đặt địa điểm đó trong chuyến đi tới điểm đến | 10.10 |
+| Khoanh aspect_text và opinion span | Lấy đoạn ngắn nhất đủ nghĩa | Vẫn ngắn nhất, có bảng Lấy và Không lấy. Bỏ “này”, “đó”, tiểu từ cuối câu, dấu câu, emoji; giữ từ phủ định và từ chỉ mức độ | 5.2; 7.1 |
+| “Rộng”, “xa”, “đông”, “lạnh” | Chưa có quy tắc riêng | Nêu sự việc là neutral; có dấu hiệu khen chê thì theo dấu hiệu | 6.10 |
+| “Hồi trước nước trong, giờ toàn rác” | Chưa quy định | Cảm xúc theo ý kiến về hiện nay, không gán mixed | 6.11 |
+| Người bán “chặt chém” | PRICE, có thể thêm mã về phục vụ | Chê giá: PRICE. Chê người bán: SERVICE_QUALITY. Gán cả hai khi bình luận chê cả hai | 5.6.12; 10.9 |
+| Khen video kèm thông tin du lịch neutral | Định nghĩa ở mục 9.1 đòi mọi khía cạnh có target VIDEO, chưa khớp mục 9.2 | VIDEO_OPINION | 9.1; 9.2 |
+| Bình luận spam, lạc đề còn sót | Có danh sách loại, chưa có cách đánh dấu khi gán | Để mảng rỗng, OTHER, NEEDS_ADJUDICATION, ghi chú “LOAI: <mã>” | 10.7 |
+| Mã về chất lượng phục vụ | SERVICE | SERVICE_QUALITY. SERVICE chỉ còn là target | 5.5.1 |
 
 ## Phiên bản 1.3 (so với 1.2)
 
@@ -427,7 +446,7 @@ Giả sử mỗi bình luận cần 1–2 phút (khía cạnh, target, cực tí
 | Gán nhãn kép 10% tập train và dev | khoảng 1.200 | 20–40 giờ |
 | Phân xử bất đồng | tùy tỷ lệ bất đồng | ước tính thêm 10–15% tổng thời gian |
 
-Tổng khoảng 350–740 giờ, chia cho 2–3 người gán nhãn. Có thể giảm công sức tập train bằng LLM gán nhãn trước rồi người sửa (label_source = LLM_CORRECTED, mục 13.4), nhưng tập test luôn do người gán nhãn từ đầu.
+Tổng khoảng 350–740 giờ, chia cho 6 người gán nhãn. Có thể giảm công sức tập train bằng LLM gán nhãn trước rồi người sửa (label_source = LLM_CORRECTED, mục 13.4), nhưng tập test luôn do người gán nhãn từ đầu.
 
 Không cố định số bình luận bằng nhau cho từng điểm đến nếu điều đó buộc phải thu thập nhiều bình luận ít liên quan. Chênh lệch số lượng giữa các điểm đến được báo cáo trong thống kê bộ dữ liệu. Video của tập gold và kho chưa gán nhãn được tách theo video_id để tránh rò rỉ.
 
@@ -1368,7 +1387,7 @@ Dữ liệu ba miền chứa nhiều từ địa phương và cách viết tắt
 |---|---|---|
 | mắc, mắc dữ | đắt, rất đắt | PRICE, negative |
 | rẻ rề, rẻ bèo | rất rẻ | PRICE, thường positive |
-| chặt chém, chém, hét giá | bán giá cao bất hợp lý | PRICE negative; nếu nhắm vào người bán thì có thể thêm SERVICE_QUALITY negative |
+| chặt chém, chém, hét giá | bán giá cao bất hợp lý | PRICE negative khi chê giá hoặc nơi chốn; SERVICE_QUALITY negative khi chê người bán; gán cả hai khi bình luận chê cả hai (mục 5.6.12) |
 | dữ thần, dữ dằn, quá trời, hết nấc, xỉu | rất (nhấn mạnh) | Giữ trong opinion span, không đổi cực tính |
 | hông, hổng, hong, k, ko, hk, kh | không | Lưu ý phủ định: “hông ngon” là negative |
 | răng, rứa, mô, tê, chi | sao, thế, đâu, kia, gì (miền Trung) | Thường xuất hiện trong câu hỏi; xác định comment_type |
@@ -2253,7 +2272,7 @@ Tệp nhãn bổ sung (comments_meta.jsonl):
 
 **Khi phân vân (v1.4).** Tra theo thứ tự: Phần X (trường hợp đặc biệt) → Phần IV–IX → nguyên tắc ở mục 1.6; quy tắc cụ thể hơn được ưu tiên. Bước 3 thực hiện bằng bốn câu hỏi ở mục 5.4. Khi chọn NEEDS_ADJUDICATION phải ghi chú theo một trong các mẫu: “Mục <số>: <cách hiểu 1> / <cách hiểu 2>”; “LOAI: <mã>” (mục 10.7); “TAXONOMY: <mô tả>” (mục 5.5.2). Bình luận không giải mã được thì để các mảng rỗng; không bắt buộc đánh dấu phân xử.
 
-## 13.2. Tổ chức 2–3 người gán nhãn
+## 13.2. Tổ chức gán nhãn
 
 **Giai đoạn 1 — Đào tạo:** Tất cả người gán nhãn đọc cùng phiên bản hướng dẫn và thực hành trên một tập ví dụ chung gồm bình luận của cả sáu điểm đến.
 
@@ -2299,7 +2318,7 @@ Một phần lô của mỗi vòng (gợi ý 10%) được gán nhãn kép để
 
 ## 13.5. Người gán nhãn: lựa chọn, đào tạo và sát hạch
 
-- **Lựa chọn:** 2–3 người gán nhãn chính, là người bản ngữ tiếng Việt; **có người đến từ cả ba miền** để hiểu đúng phương ngữ và cách nói địa phương. Ưu tiên người có kiến thức ngôn ngữ học hoặc xử lý ngôn ngữ tự nhiên, và có trải nghiệm du lịch tại ít nhất một điểm đến của đề tài. Người phân xử là thành viên nhóm nghiên cứu nắm vững hướng dẫn.
+- **Lựa chọn:** 6 người gán nhãn chính, mỗi miền hai người, là người bản ngữ tiếng Việt; **có người đến từ cả ba miền** để hiểu đúng phương ngữ và cách nói địa phương. Ưu tiên người có kiến thức ngôn ngữ học hoặc xử lý ngôn ngữ tự nhiên, và có trải nghiệm du lịch tại ít nhất một điểm đến của đề tài. Người phân xử là thành viên nhóm nghiên cứu nắm vững hướng dẫn.
 - **Đào tạo:** đọc toàn bộ hướng dẫn; thực hành trên tập 50 bình luận đã có đáp án (gồm đủ các trường hợp đặc biệt của Phần X), nhận phản hồi từng lỗi.
 - **Sát hạch:** gán nhãn độc lập một tập sát hạch 100 bình luận có đáp án; đạt khi Kappa với đáp án cho target, category và polarity từ 0,70 trở lên và F1 span từ 0,70 trở lên. Chưa đạt thì đào tạo lại và sát hạch bằng tập khác.
 
