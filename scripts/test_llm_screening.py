@@ -1,139 +1,181 @@
-"""Offline tests. `python3 scripts/test_llm_screening.py` never calls a model API."""
+"""Offline train-filter tests, no GPU or network needed: python3 scripts/test_llm_screening.py"""
 import csv
 import io
 import json
+import math
+import re
 import sys
 import tempfile
 import unittest
 import zipfile
-from contextlib import redirect_stdout, redirect_stderr
+from contextlib import redirect_stdout
 from pathlib import Path
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
-from llm_screening import (binary_metrics, CODES, compare_pilots, decode, gpu_plan,
-                           load_qwen, read_bundle, run_chunks, screen, summarize)
-from validate_absa import CATEGORIES
+import build_screening_notebook as nb
+import llm_screening as L
 
 ROOT = Path(__file__).resolve().parents[1]
+BUNDLE = ROOT / "clean/llm_screening/vitravel_input.json.gz"
+ENV = dict(gpu="test", torch="0", transformers="0", accelerate="0", bitsandbytes="0")
 
 
-def row(i):
-    return dict(id=f"C{i:06}", text="PRIVATE SAMPLE", video="V1", destination="DALAT",
-                dialect=[], reserved="IAA" if i == 2 else "")
+def fake_p(cid, shift=0.):
+    return 1 / (1 + math.exp(-(int(L.digest(cid.encode())[:8], 16) / 2**32 * 12 - 6 + shift)))
 
 
-class FakeEngine:
-    def __init__(self):
-        self.calls = 0
+class FakeScorer:
+    """Stands in for a real model. Scores depend only on the ID; counts scored reads."""
+    def __init__(self, shift=0.):
+        self.n, self.shift = 0, shift
 
-    def batch(self, rows, threshold):
-        self.calls += len(rows)
-        return [decode(r, .8, .95, [("M", "-"), ("M", "+")], False, False, False)
-                if int(r["id"][1:]) % 2 == 0 else
-                decode(r, .1, .99, [], False, False, False) for r in rows]
+    def score(self, rows, arm):
+        self.n += len(rows)
+        return {r["id"]: [fake_p(r["id"], self.shift), 1.] for r in rows}
+
+    def self_check(self, rows):
+        return 0.
 
 
-class ScreeningTest(unittest.TestCase):
-    def test_auto_profiles(self):
-        self.assertEqual(gpu_plan(78, True), ("Qwen/Qwen3-32B", "bf16", 16))
-        self.assertEqual(gpu_plan(38, True), ("Qwen/Qwen3-32B", "nf4-double", 16))
-        self.assertEqual(gpu_plan(78, False)[1], "nf4-double")
-        self.assertEqual(gpu_plan(22, True)[0], "Qwen/Qwen3-14B")
-        self.assertEqual(gpu_plan(14, False), ("Qwen/Qwen3-8B", "nf4-double", 8))
-        self.assertEqual(gpu_plan(78, True, "Qwen/Qwen3-8B", 4), ("Qwen/Qwen3-8B", "nf4-double", 4))
+def fake_pilot(path, points, dest=None):
+    """points = [(label, logit)]"""
+    rows = [dict(comment_id=f"C{i:06}", destination=(dest or {}).get(i, "DALAT"), reference=y,
+                 scores={f"v3{c}": dict(p_has=1 / (1 + math.exp(-x)), binary_mass=1.) for c in ("_text", "_context")}) for i, (y, x) in enumerate(points)]
+    L.write_zip(path, {"predictions.jsonl": L.to_jsonl(rows), "run.json": "{}"})
+    return path
 
-    def test_loader_precision(self):
-        torch, hf = MagicMock(), MagicMock()
-        torch.cuda.is_bf16_supported.return_value = True
-        with patch.dict(sys.modules, {"torch": torch, "transformers": hf}), patch("llm_screening.QwenScreen"):
-            loader = hf.AutoModelForCausalLM.from_pretrained
-            load_qwen({}, "Qwen/Qwen3-32B", "bf16")
-            self.assertNotIn("quantization_config", loader.call_args.kwargs)
-            self.assertIs(loader.call_args.kwargs["dtype"], torch.bfloat16)
-            load_qwen({}, "Qwen/Qwen3-32B", "nf4-double")
-            self.assertTrue(hf.BitsAndBytesConfig.call_args.kwargs["load_in_4bit"])
-            self.assertIn("quantization_config", loader.call_args.kwargs)
 
-    def test_compare_same_protocol(self):
-        base = dict(input_sha256="input", prompt_sha256="prompt", threshold=.5,
-                    model="Qwen/Qwen3-32B", quantization="nf4-double")
-        metrics = dict(majority={"J": .6}, by_destination={"CANTHO": {"recall": .9}}, key_count_mae=.4)
-        with tempfile.TemporaryDirectory() as tmp:
-            for i, changes in enumerate([{}, {"model": "Qwen/Qwen3-8B"}, {"input_sha256": "other"},
-                                         {"prompt_sha256": "other"}, {"threshold": .3}]):
-                folder = Path(tmp) / str(i)
-                folder.mkdir()
-                with zipfile.ZipFile(folder / "pilot.zip", "w") as z:
-                    z.writestr("run.json", json.dumps({"config": dict(base, **changes)}))
-                    z.writestr("pilot_metrics.json", json.dumps(metrics))
-            self.assertEqual([r["run_id"] for r in compare_pilots(tmp, base)], ["0", "1"])
+def quiet(f, *a, **k):
+    with redirect_stdout(io.StringIO()) as o:
+        return f(*a, **k), o.getvalue()
 
-    def test_schema_and_metrics(self):
-        self.assertEqual(set(CODES.values()), CATEGORIES)
-        pred = FakeEngine().batch([row(i) for i in range(4)], .5)
-        y = {r["comment_id"]: int(i < 2) for i, r in enumerate(pred)}
-        stats = binary_metrics(pred, y)
-        self.assertEqual([stats[k] for k in ["tp", "fp", "tn", "fn", "J"]], [1, 1, 1, 1, 0])
-        matrix, totals = summarize(pred, ["DALAT", "HALONG"])
-        self.assertEqual(len(matrix), 36)
-        price = next(x for x in matrix if x["category"] == "PRICE")
-        self.assertEqual([price[k] for k in ("all_comments", "available_comments",
-                                              "available_aspects", "negative")], [2, 1, 2, 1])
-        self.assertEqual(totals[1]["travel_aspects"], 2)
-        self.assertEqual(totals[-1]["comments"], 0)
 
-    def test_checkpoint_resume(self):
-        items = [row(i) for i in range(7)]
-        engine = FakeEngine()
-        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules, {"tqdm.auto": MagicMock()}):
-            folder = Path(tmp)
-            x = run_chunks(items, engine, folder, .5, 2, 4)
-            y = run_chunks(items[::-1], engine, folder, .5, 1, 4)
-            self.assertEqual(x, y)
-            self.assertEqual(engine.calls, 7)
-            (folder / "000004.json").write_text("broken")
-            self.assertEqual(run_chunks(items, engine, folder, .5, 3, 4), x)
-            self.assertEqual(engine.calls, 10)
+class FilterTest(unittest.TestCase):
+    def test_single_version(self):
+        """The notebook, the prompt in the doc and the code must match."""
+        self.assertEqual(nb.OUT.read_text(encoding="utf-8"), nb.build_notebook(), "Re-run scripts/build_screening_notebook.py")
+        doc = (ROOT / "docs/BO_LOC_TRAIN.md").read_text(encoding="utf-8")
+        self.assertEqual(re.search(r"```text\n(Bình luận c.*?)\n```", doc, re.S)[1], L.PROMPTS["v3"])
+        for repo, rev in L.MODELS.values():
+            self.assertIn(repo, doc)
+            self.assertIn(rev[:8], doc)
+        for c in json.loads(nb.OUT.read_text(encoding="utf-8"))["cells"]:
+            if c["cell_type"] == "code":
+                self.assertFalse(c["outputs"])
+                compile("".join(c["source"]).replace("%pip", "#pip"), "cell", "exec")
 
-    def test_notebook(self):
-        notebook = json.loads((ROOT / "notebooks/ViTravel_LLM_Screening.ipynb").read_text())
-        for cell in notebook["cells"]:
-            if cell["cell_type"] == "code":
-                self.assertFalse(cell["outputs"])
-                compile("".join(cell["source"]).replace("%pip", "#pip"), "cell", "exec")
+    def test_measured_numbers(self):
+        candidates, base = L.select_config([ROOT / "pilot_v2.zip"])
+        self.assertAlmostEqual(base["auc"], .8906, 4)
+        t = {k: 1 / (1 + math.exp(-v)) for k, v in base["thresholds"].items()}
+        self.assertAlmostEqual(t["OTHER"], .0230, 4)
+        self.assertAlmostEqual(t["CANTHO"], .0110, 4)
 
-    @unittest.skipUnless((ROOT / "clean/llm_screening/vitravel_input.json.gz").exists(),
-                         "Chưa tạo gói dữ liệu riêng")
-    def test_full_private_snapshot(self):
-        data, fingerprint = read_bundle(ROOT / "clean/llm_screening/vitravel_input.json.gz")
-        n = len(data["train"])
-        self.assertEqual(len(data["pilot"]), 284)
-        train_ids = {r["id"] for r in data["train"]}
-        for name in ["test", "dev", "diag_context", "diag_dialect", "human_perf"]:
+    def test_selection_rule(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            base = [(1, 5 + i / 100) for i in range(100)] + [(0, -5 - i / 100) for i in range(100)]
+            tied = fake_pilot(d / "tied.zip", base)
+            # an AUC gap below 0.01 is decided by precision, whatever the order
+            worse = fake_pilot(d / "worse.zip", base[:100] + [(0, 5.155)] * 5 + base[105:])
+            for g in ([tied, worse], [worse, tied]):
+                candidates, winner = L.select_config(g)
+                self.assertLess(abs(candidates[0]["auc"] - candidates[1]["auc"]), .01)
+                self.assertEqual(winner["model"], "tied")
+            # missing 3 Can Tho positives fails, missing 2 passes
+            for count, ok in ((2, True), (3, False)):
+                g = fake_pilot(d / "ct.zip", base, {i: "CANTHO" for i in range(count)})
+                self.assertEqual(L.select_config([g])[1] is not None, ok)
+            self.assertIsNone(L.select_config([tied], min_auc=1.)[1])
+
+    def test_read_labels(self):
+        from openpyxl import Workbook
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "p.xlsx"
+            wb = Workbook()
+            for r in (["notes"], ["STT", "label", "comment_id"], [1, None, "A"], [2, None, "B"], [3, None, "C"]):
+                wb.active.append(r)
+            wb.save(path)
+            with self.assertRaisesRegex(ValueError, "3/3 .*3 ô label trống, 0 ô sai giá trị, 0 ID thiếu"):
+                L.read_labels(path, ["A", "B", "C"])
+            wb.active["B3"] = "1"
+            wb.active["B4"] = 0
+            wb.active.append([4, 2, "D"])
+            wb.save(path)
+            self.assertEqual(L.read_labels(path, ["B", "A"]).tolist(), [False, True])
+            with self.assertRaisesRegex(ValueError, "3/5 .*1 ô label trống, 1 ô sai giá trị, 1 ID thiếu"):
+                L.read_labels(path, ["A", "B", "C", "D", "E"])
+
+    @unittest.skipUnless(BUNDLE.exists(), "Private bundle not built")
+    def test_full_pipeline(self):
+        """Pilot, lock, scan, interruption and resume on the real bundle with a fake scorer."""
+        data, sha = L.read_bundle(BUNDLE)
+        train = {r["id"] for r in data["train"]}
+        for name in ("test", "dev", "diag_context", "diag_dialect", "human_perf"):
             with (ROOT / f"meta/split/{name}.csv").open(encoding="utf-8-sig") as f:
-                self.assertFalse({x["comment_id"] for x in csv.DictReader(f)} & train_ids)
-        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules, {"tqdm.auto": MagicMock()}), \
-                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-            config = dict(input_sha256=fingerprint, threshold=.5)
-            fake = FakeEngine()
-            pilot = screen(data, fake, config, tmp, 8, "PILOT")
-            self.assertEqual(fake.calls, 284)
-            with zipfile.ZipFile(pilot) as z:
-                self.assertNotIn("train.jsonl", z.namelist())
-            archive = screen(data, fake, config, tmp, 16, "FULL")
-            self.assertEqual(fake.calls, 284 + n)
-            with zipfile.ZipFile(archive) as z:
-                self.assertIsNone(z.testzip())
-                summary = list(csv.DictReader(io.StringIO(z.read("summary.csv").decode("utf-8-sig"))))
-                self.assertEqual(sum(int(s["comments"]) for s in summary if s["scope"] == "available"),
-                                 n - data["meta"]["reserved"])
-                self.assertEqual(len(z.read("coverage.csv").splitlines()), 109)
-                with z.open("train.jsonl") as f:
-                    for line in f:
-                        x = json.loads(line)
-                        train_ids.remove(x["comment_id"])
-                        self.assertFalse(set(x) & {"text", "title", "description", "reference"})
-                self.assertFalse(train_ids)
+                self.assertFalse({x["comment_id"] for x in csv.DictReader(f)} & train)
+        phase1, phase2 = L.split_phases(data["train"])
+        self.assertEqual((len(phase1), len(phase1) + len(phase2)), (27438, len(train)))
+        self.assertEqual(sum(bool(r["reserved"]) for r in phase1), 960)
+        with tempfile.TemporaryDirectory() as d, patch.dict(sys.modules, {"tqdm": MagicMock(), "tqdm.auto": MagicMock()}), \
+                patch.object(L, "get_environment", lambda: ENV):
+            d, scorer = Path(d), FakeScorer()
+            quiet(L.run_pilot, "qwen3-32b", data, sha, d, load=lambda *a: scorer)
+            with self.assertRaisesRegex(ValueError, "No configuration passes"):      # fake scores are random, so they must be rejected
+                quiet(L.lock_config, d)
+            k = dict(model="qwen3-32b", prompt="v3", thresholds=dict(CANTHO=-4., OTHER=-3.), metrics=dict(recall=.87, fpr=.25))
+            quiet(L.verify_pilot, scorer, data, k, d)
+            with self.assertRaisesRegex(ValueError, "does not reproduce"):
+                quiet(L.verify_pilot, FakeScorer(1.5), data, k, d)
+            scorer.n = 0
+            z, _ = quiet(L.scan_train, scorer, data, k, d, False)
+            self.assertEqual(scorer.n, 2 * 27438)
+            sorted((d / "chunks").rglob("*.json"))[3].write_text("broken")
+            scorer.n = 0
+            z, _ = quiet(L.scan_train, scorer, data, k, d)
+            self.assertEqual(scorer.n, 2 * len(phase2) + 256)                             # only phase 2 and the broken chunk
+            with zipfile.ZipFile(z) as g:
+                b = g.read("train_scores.jsonl")
+                rows = [json.loads(x) for x in b.splitlines()]
+                self.assertEqual(json.loads(g.read("checks.json"))["train_scores_sha256"], L.digest(b))
+            self.assertEqual(sorted(r["comment_id"] for r in rows), sorted(train))
+            self.assertFalse(set(rows[0]) & {"text", "title", "description", "reference"})
+            self.assertAlmostEqual(rows[0]["score"], L.logit(fake_p(rows[0]["comment_id"])), 6)
+
+    def test_lock_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            base = [(1, 5 + i / 100) for i in range(100)] + [(0, -5 - i / 100) for i in range(100)]
+            fake_pilot(d / "pilot/qwen3-32b.zip", base)
+            with zipfile.ZipFile(d / "pilot/qwen3-32b.zip") as z:
+                pred = z.read("predictions.jsonl")
+            chay = dict(model="qwen3-32b", repo="r", revision="v", weights="nf4", dtype="bf16", bundle_sha256="g", environment=ENV, prompt_sha256=dict(v3="x"))
+            L.write_zip(d / "pilot/qwen3-32b.zip", {"predictions.jsonl": pred, "run.json": json.dumps(chay)})
+            a, _ = quiet(L.lock_config, d)
+            fake_pilot(d / "pilot/gemma-4-31b.zip", [(y, 2 * x) for y, x in base])
+            b, o = quiet(L.lock_config, d)
+            self.assertEqual(a, b)
+            self.assertIn("Already locked", o)
+
+
+class DrawSampleTest(unittest.TestCase):
+    """Train sampling in scripts/forecast_aspects.py, shared by the simulation and the real draw."""
+
+    def test_quotas_and_tier_fill(self):
+        import numpy as np
+        from forecast_aspects import draw_sample
+        video, channel = np.repeat(np.arange(4), [400, 50, 30, 20]), np.array([0, 0, 1, 2])
+        k = np.arange(500) % 10
+        for tier in (np.where(k < 1, 2, np.where(k < 3, 1, 0)), np.where(k < 1, 2, 1)):      # three full tiers, then no high tier
+            c = draw_sample(tier, video, channel, np.full(4, 150), np.array([180, 40, 60]), 200, np.random.default_rng(0))
+            n = np.bincount(video[c], minlength=4)
+            self.assertEqual(c.sum(), 200)
+            self.assertEqual((c & (tier == 2)).sum(), 20)
+            self.assertLessEqual(n[0], 150)
+            self.assertLessEqual(n[0] + n[1], 180)
+        self.assertEqual((c & (tier == 1)).sum(), 180)                                       # the middle tier fills the high tier's share
+        c = draw_sample(np.zeros(500, int), video, channel, np.full(4, 150), np.array([100, 40, 60]), 200, np.random.default_rng(0))
+        self.assertEqual(c.sum(), 150)                                                       # short when quotas run out, never above them
 
 
 if __name__ == "__main__":
