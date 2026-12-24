@@ -48,6 +48,8 @@ Mỗi mô hình chạy trên 284 câu pilot với hai prompt (v2 và v3) và hai
 3. Ở ngưỡng mục 5, cấu hình được chọn chỉ được bỏ sót nhiều nhất 2 câu dương Cần Thơ của pilot, trên 13 câu theo nhãn hiện tại. AUC cũng phải cao hơn bộ lọc nhẹ ở mục 11A khi tính trên cùng bộ nhãn. AUC của bộ lọc nhẹ hiện là 0,817 theo nhãn v1.3. Khi điền xong phiếu, tính lại mốc này bằng lệnh ở mục 6 rồi nhập vào ô B của notebook.
 4. Đến hết 28/12 chưa so xong thì áp quy tắc trên cho những cấu hình đã chấm xong. Qwen3-32B chạy đầu tiên nên luôn có mặt.
 
+**Kết quả theo nhãn v1.4, 24/12.** CN đã điền đủ phiếu. gemma-4-31B-it với prompt v2 dẫn đầu với AUC 0,954, precision 0,869, recall 0,861. Qwen3-32B v2 có AUC 0,913. Mốc của bộ lọc nhẹ để nhập vào `MIN_AUC` là 0,791. Bảng đủ và dự báo mới nằm ở mục S10 của [nhật ký QC](../meta/qc_log.md). Bảng dưới đây và dự báo ở mục 11 vẫn là số cũ theo nhãn v1.3.
+
 Chỉ số đã đo trên 284 câu pilot, 105 câu có khía cạnh và 179 câu không, theo nhãn đa số v1.3. J bằng recall cộng specificity trừ 1. Cần Thơ chỉ có 13 câu dương nên cột cuối rất nhiễu.
 
 | Phương án | AUC | Precision | Recall | J | Recall Cần Thơ |

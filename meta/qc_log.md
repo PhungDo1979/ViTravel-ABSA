@@ -196,3 +196,21 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
     |---|---:|---|
     | `meta/videos.jsonl` | 1.495 (227 GOLD) | `bc48696bfbae6c2290725477700a5feb39985d7fc4e8c1d9065cb46aa19d7118` |
     | `meta/split/videos_split.csv` | 227 video | `ddeb1c6cf167fedc3f559dd1d9a76996afdaefab671f72e6f9470f3a855f2956` |
+
+### S10 Phiếu đọc lại 284 câu pilot theo v1.4 và so hai mô hình lọc, 24/12/2026
+
+- CN điền đủ 284 câu, 108 câu có khía cạnh và 176 câu không. So với nhãn đa số v1.3 có 31 câu đổi nhãn, gồm 17 câu từ không thành có và 14 câu từ có thành không. Một người đọc, chưa có người thứ hai kiểm tra.
+- Hai gói chấm trên L4, NF4, transformers 5.27.1. `binary_mass` của mọi lượt đều gần 1. Chưa có gói Qwen-SEA-LION-v5-27B.
+- Số đo của trung bình hai cách đọc, bỏ sót tối đa 15%, riêng Cần Thơ 10%:
+
+    | Cấu hình | AUC (khoảng 95% bootstrap) | Precision | Recall | Bỏ sót Cần Thơ |
+    |---|---|---:|---:|---:|
+    | gemma-4-31b, prompt v2 | 0,954 (0,926–0,976) | 0,869 | 0,861 | 2/12 |
+    | gemma-4-31b, prompt v3 | 0,939 (0,907–0,966) | 0,790 | 0,870 | 2/12 |
+    | qwen3-32b, prompt v2 | 0,913 (0,879–0,943) | 0,699 | 0,861 | 1/12 |
+    | qwen3-32b, prompt v3 | 0,829 (0,775–0,875) | 0,537 | 0,870 | 2/12 |
+    | Bộ lọc nhẹ trên CPU | 0,791 | | | |
+
+- Theo quy tắc mục 3 của `docs/BO_LOC_TRAIN.md`, cấu hình đang dẫn đầu là gemma-4-31b với prompt v2. Số câu bỏ sót ở Cần Thơ đúng bằng mức tối đa cho phép. Ngưỡng và số đo tính trên cùng 284 câu nên chưa phải kiểm tra độc lập. **Chưa khóa cấu hình.**
+- Dự báo khía cạnh GOLD với cấu hình này, trung vị của 100 lần mô phỏng, trong ngoặc là phân vị 5 đến 95: Cần Thơ 1.622 (1.237–2.022), Phú Quốc 1.869 (1.522–2.221), Nha Trang 2.109 (1.780–2.497), Sa Pa 2.202 (1.923–2.523), Đà Lạt 2.206 (1.743–2.639), Hạ Long 2.378 (2.001–2.679).
+- Chạy lại: `python3 scripts/forecast_aspects.py clean/llm_screening/pilot/gemma-4-31b.zip --labels clean/llm_screening/Doc_lai_pilot_v1.4.xlsx --column v2_mean`
