@@ -181,9 +181,12 @@ Khoanh cụm từ ngắn nhất gọi đúng tên điều được đánh giá. 
 | Tên hoạt động khi danh mục là ACTIVITY, như “tắm biển”, “đi cáp treo” | Động từ đứng trước khi danh mục không phải ACTIVITY. Với “đi Đà Lạt” chỉ lấy “Đà Lạt”. |
 | Từ chỉ video hoặc người làm video khi danh mục là VIDEO_QUALITY, như “clip”, “cách quay”, “bạn”, “anh” | Từ chỉ sở hữu “của mình”, từ chỉ lượng “những”, “các”, “nhiều”, và con số. Với “vé 170k” chỉ lấy “vé”. |
 
-Hai khía cạnh khác danh mục có thể dùng chung một từ chỉ khía cạnh. Câu “Bãi tắm đẹp và sạch” có hai khía cạnh SCENERY và ENVIRONMENT, cả hai đều khoanh “Bãi tắm”.
+**Hai khía cạnh dùng chung một từ.** Một từ có thể được khoanh cho nhiều khía cạnh nếu các khía cạnh đó khác danh mục. Câu “Bãi tắm đẹp và sạch” có hai khía cạnh là SCENERY (đẹp) và ENVIRONMENT (sạch). Cả hai đều khoanh “Bãi tắm”.
 
-Nếu cụm từ xuất hiện nhiều lần, khoanh lần nằm trong bằng chứng của khía cạnh đó. Khi cụm từ lặp lại ngay trong cùng một bằng chứng, công cụ mặc định lấy lần đầu tiên. Nếu lần đầu không phải lần cần chọn, mở rộng thêm từ liền kề cho đến khi phân biệt được.
+**Một từ xuất hiện nhiều lần trong bình luận.** Làm theo hai bước sau.
+
+1. Khoanh từ nằm trong bằng chứng của khía cạnh đang gán. Với “Phòng sạch. Phòng hơi nhỏ.” khi gán ý “hơi nhỏ” thì khoanh từ “Phòng” ở câu thứ hai.
+2. Nếu từ đó lặp lại ngay trong một bằng chứng, công cụ sẽ hiểu là lần xuất hiện đầu tiên. Khi cần chọn lần sau, khoanh thêm vài từ liền kề để phân biệt. Với “So với quán đầu chợ thì quán cuối chợ ngon hơn”, nơi được khen là quán thứ hai, nên khoanh “quán cuối chợ” thay vì chỉ khoanh “quán”. Đây là ngoại lệ duy nhất được lấy thêm cụm chỉ nơi chốn so với Bảng 7.
 
 ## 3.2. Ý kiến
 
@@ -208,28 +211,58 @@ Một số điểm cần lưu ý.
 
 ## 3.3. Bằng chứng
 
-Khoanh một mệnh đề chứa cả từ chỉ khía cạnh và ý kiến. Không lấy cả câu nếu câu có nhiều mệnh đề. Với khía cạnh neutral, bằng chứng là mệnh đề nêu thông tin. Với khía cạnh ẩn, bằng chứng là mệnh đề chứa ý kiến. Nhiều khía cạnh trong cùng một mệnh đề dùng chung một bằng chứng.
+Bằng chứng là phần bình luận cho thấy vì sao bạn gán khía cạnh đó. Mỗi khía cạnh phải có ít nhất một bằng chứng. Bằng chứng luôn lấy từ bình luận, không lấy từ tiêu đề hay mô tả video.
 
-Bằng chứng cần dài hơn một mệnh đề trong các trường hợp sau.
+**Cách khoanh thông thường.** Khoanh một mệnh đề có cả từ chỉ khía cạnh và ý kiến. Nếu câu có nhiều mệnh đề, chỉ khoanh mệnh đề liên quan, không khoanh cả câu.
 
-- Bình luận mỉa mai, cần cả lời khen bề ngoài và sự việc trái ngược.
-- Bình luận hàm ý, cần phần kể sự việc dẫn đến đánh giá.
-- Bình luận trích lời người khác, cần cả lời được trích và ý của người viết.
-- Bình luận so sánh trước đây với hiện nay, cần cả hai phần.
-- Bình luận có nêu lý do hoặc nơi được so sánh, cần cả phần đó.
-- Từ chỉ khía cạnh và ý kiến nằm xa nhau hoặc ở hai mệnh đề khác nhau.
+<!-- w 4.6 4.9 6.1 -->
+| Trường hợp | Bình luận | Bằng chứng |
+|---|---|---|
+| Câu có nhiều mệnh đề | “Phòng sạch nhưng đồ ăn dở” | “Phòng sạch” cho khía cạnh về phòng, “đồ ăn dở” cho khía cạnh về món ăn |
+| Nhiều khía cạnh trong một mệnh đề | “Bãi tắm đẹp và sạch” | Cả hai khía cạnh dùng chung “Bãi tắm đẹp và sạch” |
+| Khía cạnh neutral | “Vé cáp treo giờ là 800 nghìn.” | Mệnh đề nêu thông tin, ở đây là cả câu |
+| Khía cạnh ẩn | “Đi một lần là mê luôn.” | Mệnh đề chứa ý kiến, ở đây là cả câu |
 
-Bằng chứng luôn nằm trong bình luận, không lấy từ tiêu đề hay mô tả video. Mỗi khía cạnh phải có ít nhất một bằng chứng.
+**Khi nào cần khoanh dài hơn.** Trong sáu trường hợp sau, một mệnh đề có thể chưa đủ để hiểu đúng ý người viết, nên cần khoanh đủ các phần được nêu.
+
+<!-- w 4.6 4.4 6.6 -->
+| Trường hợp | Cần khoanh đủ | Ví dụ khoanh cả câu |
+|---|---|---|
+| Mỉa mai | Lời khen bề ngoài và sự việc trái ngược | “Dịch vụ tuyệt vời thật, chờ nhận phòng hai tiếng.” |
+| Hàm ý | Phần kể sự việc dẫn đến đánh giá | “Gọi món từ 6 giờ, 8 giờ vẫn chưa có đồ ăn.” |
+| Trích lời người khác | Lời được trích và ý của người viết | “Ai cũng bảo quán này ngon, mình ăn thấy dở.” |
+| So sánh trước đây với hiện nay | Cả hai thời điểm | “Hồi trước biển sạch, giờ đầy rác.” |
+| Có nêu lý do hoặc nơi được so sánh | Cả lý do hoặc nơi đó | “Biển ở đây sạch hơn biển Vũng Tàu.” |
+| Từ chỉ khía cạnh và ý kiến nằm xa nhau hoặc ở hai mệnh đề | Đoạn chứa cả hai | “Quán này mình ghé hôm lễ, nói chung là ngon.” |
 
 # Chương 4. Danh mục khía cạnh
 
-Mỗi khía cạnh nhận đúng một trong 18 mã. Mục 4.1 trình bày cách chọn, các mục sau trình bày từng mã theo cùng thứ tự gồm định nghĩa, ví dụ và phần phân biệt với mã dễ nhầm.
+Mỗi khía cạnh nhận đúng một trong 18 mã. Mục 4.1 trình bày cách chọn, các mục sau trình bày từng mã theo cùng thứ tự gồm định nghĩa, ví dụ và phần phân biệt với mã dễ nhầm. Bảng dưới đây cho cái nhìn chung về 18 mã, xếp theo 13 nhóm.
+
+<!-- w 6.2 4.8 4.6 -->
+| Nhóm | Mã cần chọn | Bình luận nói về |
+|---|---|---|
+| Đánh giá tổng thể (OVERALL) | OVERALL | Cả điểm đến hoặc cả chuyến đi |
+| Thiên nhiên, môi trường (NATURE_ENVIRONMENT) | SCENERY, WEATHER, ENVIRONMENT | Cảnh đẹp, thời tiết, vệ sinh và không khí nơi công cộng |
+| Điểm tham quan (ATTRACTION) | ATTRACTION | Nơi cụ thể có đáng ghé không, quy mô và tiện nghi của nơi đó |
+| Giao thông (TRANSPORTATION) | TRANSPORT, LOCATION | Đường, xe và tàu, vị trí và khoảng cách |
+| Lưu trú (ACCOMMODATION) | ACCOMMODATION, CLEANLINESS, FACILITIES | Chất lượng chung, độ sạch, tiện nghi của nơi lưu trú |
+| Ẩm thực (FOOD) | FOOD | Món ăn, thức uống, quán ăn |
+| Chất lượng phục vụ (SERVICE_QUALITY) | SERVICE_QUALITY | Thái độ và cách phục vụ |
+| Giá cả (PRICE) | PRICE | Giá cả, đắt hay rẻ |
+| Hoạt động (ACTIVITIES) | ACTIVITY | Hoạt động, trải nghiệm đã tham gia |
+| An toàn (SAFETY) | SAFETY | Nguy hiểm, lừa đảo, tai nạn |
+| Mức độ đông đúc (CROWD) | CROWDING | Đông, vắng, xếp hàng |
+| Văn hóa địa phương (LOCAL_CULTURE) | LOCAL_CULTURE | Phong tục, lễ hội, người dân địa phương nói chung |
+| Chất lượng video (VIDEO_QUALITY) | VIDEO_QUALITY | Video và người làm video |
+
+Người gán chỉ chọn mã ở cột giữa, nhóm được suy ra tự động. Khi đang gán, có thể tra nhanh 18 mã ở Phụ lục A.
 
 ## 4.1. Cách chọn danh mục
 
 Xem từ đánh giá trước, xem đối tượng sau.
 
-1. **Từ đánh giá cho biết thuộc tính** thì chọn theo thuộc tính. “Ngon” là FOOD, “đắt” và “rẻ” là PRICE, “đông” là CROWDING, “sạch” và “bẩn” chọn theo nơi chốn.
+1. **Từ đánh giá cho biết thuộc tính** thì chọn theo thuộc tính. “Ngon” là FOOD, “đắt” và “rẻ” là PRICE, “đông” là CROWDING, “sạch” và “bẩn” chọn theo nơi chốn ở Bảng 10.
 2. **Từ đánh giá chung** như “tuyệt”, “thích”, “đáng đi”, “ổn” thì chọn theo loại đối tượng. Cả điểm đến là OVERALL, điểm tham quan có tên là ATTRACTION, nơi lưu trú là ACCOMMODATION, món ăn là FOOD, hoạt động là ACTIVITY, xe, tàu và đường là TRANSPORT.
 3. **Từ “đẹp”** chọn theo điều được khen. Cảnh là SCENERY, nơi lưu trú là ACCOMMODATION, xe và tàu là TRANSPORT, món ăn là FOOD, video là VIDEO_QUALITY. Khen người trong video đẹp thì không gán.
 4. **Vẫn còn hai mã phù hợp** thì chọn mã cụ thể hơn thay cho OVERALL, và chọn NEEDS_ADJUDICATION.
@@ -283,7 +316,8 @@ Trường hợp không mã nào phù hợp, không tự đặt mã mới và kh�
 |---|---|---|
 | Bãi biển, đường phố, sông, khu tham quan | ENVIRONMENT, DESTINATION | “Nước biển đục, nhiều rác.” |
 | Cơ sở lưu trú | CLEANLINESS, SERVICE | “Phòng tắm khách sạn có mùi.” |
-| Quán ăn, món ăn | FOOD, SERVICE | “Quán bẩn quá.” |
+| Xe, tàu | TRANSPORT, SERVICE | “Tàu của hãng này sạch sẽ.” |
+| Quán ăn, món ăn của quán | FOOD, SERVICE | “Quán bẩn quá.” |
 
 Điều gây nguy hiểm cho người như nước xiết, đỉa, sứa thuộc SAFETY. Câu “Sông nhiều rác, lại có đỉa” có hai khía cạnh ENVIRONMENT và SAFETY.
 
@@ -304,7 +338,7 @@ Trường hợp không mã nào phù hợp, không tự đặt mã mới và kh�
 
 ## 4.7. TRANSPORT (đi lại)
 
-**Định nghĩa.** Phương tiện và trải nghiệm di chuyển, đường sá, chỗ đỗ xe. Tiện nghi trên xe, tàu và bến cũng thuộc mã này.
+**Định nghĩa.** Phương tiện và trải nghiệm di chuyển, đường sá, chỗ đỗ xe. Tiện nghi trên xe, tàu và bến, độ sạch của xe và tàu cũng thuộc mã này.
 
 **Ví dụ.** “Đường đèo nhiều ổ gà.” “Grab ở Nha Trang tiện.” “Đường xa thật.”
 
@@ -415,6 +449,8 @@ Trường hợp không mã nào phù hợp, không tự đặt mã mới và kh�
 
 # Chương 5. Đối tượng, cảm xúc và thông tin bổ sung
 
+Chương 4 giúp chọn danh mục. Chương này hướng dẫn phần còn lại, gồm đối tượng và cảm xúc của từng khía cạnh (mục 5.1 và 5.2), rồi các nhãn chung cho cả bình luận (mục 5.3 và 5.4).
+
 ## 5.1. Đối tượng
 
 Đối tượng cho biết lời nhận xét hướng tới đâu. Mỗi khía cạnh có đúng một đối tượng. Chọn theo điều được nhận xét, không chọn theo tên điểm đến có trong câu. Khi bình luận viết “quán này” hay “homestay này”, tiêu đề video cho biết đó là cơ sở nào.
@@ -434,10 +470,12 @@ Với các danh mục có thể nhận cả hai đối tượng, xem bảng sau.
 | PRICE | “Ở đây cái gì cũng đắt.” “Vé cáp treo hơi mắc.” | “Homestay này giá mềm.” “Giá phòng khá cao.” |
 | TRANSPORT | “Đường đèo nhiều ổ gà.” | “Tàu của hãng này sạch sẽ.” |
 | ACTIVITY | “Tắm biển ở đây thích lắm.” | “Tour lặn ngắm san hô vui lắm.” |
-| LOCATION | Vị trí, khả năng tiếp cận của một nơi | Vị trí của khách sạn, cơ sở |
+| LOCATION | “Bản Cát Cát gần trung tâm Sa Pa.” | “Khách sạn ngay sát phố cổ.” |
+| SAFETY | “Đường đèo lên Sa Pa khá nguy hiểm.” | “Nhà xe chạy ẩu.” |
+| CROWDING | “Phố cổ cuối tuần đông nghẹt.” | “Quán này đông nghẹt.” |
 | SCENERY | “Phong cảnh Đà Lạt thơ mộng.” | “Homestay này view đẹp.” |
 
-Giá vé điểm tham quan như cáp treo hoặc khu vui chơi là DESTINATION. Khu vui chơi có bán vé vẫn là DESTINATION khi được đánh giá như một điểm tham quan. Các mã ACCOMMODATION, CLEANLINESS và FACILITIES đi với SERVICE.
+Giá vé điểm tham quan như cáp treo hoặc khu vui chơi là DESTINATION. Khu vui chơi có bán vé vẫn là DESTINATION khi được đánh giá như một điểm tham quan. Các mã không có trong Bảng 14 thường chỉ đi với một đối tượng. OVERALL, WEATHER, ENVIRONMENT, ATTRACTION và LOCAL_CULTURE đi với DESTINATION. ACCOMMODATION, CLEANLINESS, FACILITIES và SERVICE_QUALITY đi với SERVICE. VIDEO_QUALITY luôn đi với VIDEO.
 
 Nếu vẫn không phân định được giữa DESTINATION và SERVICE, chọn DESTINATION và chọn NEEDS_ADJUDICATION.
 
@@ -521,7 +559,7 @@ QUESTION và OTHER luôn không có khía cạnh. Với QUESTION, ghi danh mục
 
 Từ viết tắt trên mạng như “k”, “đc” và từ lóng chung như “đỉnh”, “xịn”, “chill” không phải từ địa phương. Từ địa phương chưa có trong bảng vẫn được ghi lại. Nhãn này chỉ mô tả ngôn ngữ của bình luận, không dùng để suy ra quê quán của người viết và không chọn theo miền của điểm đến.
 
-# Chương 6. Các trường hợp đặc biệt
+# Chương 6. Các trường hợp khó
 
 ## 6.1. Câu hỏi
 
@@ -551,7 +589,7 @@ Bình luận trên có từ chỉ khía cạnh “bãi biển”, danh mục CRO
 
 Từ cường điệu hoặc emoji 🙂 đứng một mình chưa đủ để kết luận mỉa mai.
 
-## 6.3. Hàm ý
+## 6.3. Khen chê gián tiếp
 
 Người viết có thể khen chê qua việc kể sự việc mà không dùng từ đánh giá. Gán bình thường khi biết rõ khía cạnh và thái độ. Khoanh đúng chữ trong bình luận, không viết lại ý suy ra.
 
@@ -569,7 +607,7 @@ Người viết có thể khen chê qua việc kể sự việc mà không dùng
 | “Đi một lần là đủ rồi.” | Không tạo khía cạnh nếu không rõ đối tượng | Chưa rõ nói về điều gì |
 | “Mới 9 giờ tối mà hàng quán đã đóng gần hết.” | Gán tạm, chọn NEEDS_ADJUDICATION | Phân vân giữa SERVICE_QUALITY và LOCAL_CULTURE |
 
-## 6.4. Lời của người khác
+## 6.4. Kể lại lời người khác
 
 Chỉ gán ý kiến của chính người bình luận. Lời thuật lại và danh tiếng không phải ý kiến của người viết, trừ khi người viết xác nhận. Nếu người viết phản bác, gán theo ý của người viết. Nếu không rõ lời đó là của ai, chọn NEEDS_ADJUDICATION.
 
@@ -590,7 +628,7 @@ Chỉ gán ý kiến của chính người bình luận. Lời thuật lại và
 - **Chỉ nêu nơi ngoài phạm vi.** Câu dạng “Nơi khác không sánh được” không nêu điểm đến của đề tài nên không gán.
 - **So sánh trước đây với hiện nay.** Cảm xúc theo ý kiến về hiện nay, không gán mixed. Câu “Hồi trước nước trong, giờ toàn rác” là ENVIRONMENT, negative với ý kiến “toàn rác” và bằng chứng gồm cả hai phần. Nếu bình luận chỉ nói về quá khứ thì gán như bình thường.
 
-## 6.6. Người và nội dung trong video
+## 6.6. Bình luận về người trong video
 
 <!-- w 7 8.6 -->
 *Bảng 22. Bình luận về người và nội dung trong video*
@@ -602,9 +640,9 @@ Chỉ gán ý kiến của chính người bình luận. Lời thuật lại và
 | “MC nói sai rồi, phố này chưa từng có tuyết.” | VIDEO_QUALITY, negative với từ chỉ khía cạnh “MC”, và WEATHER, neutral với từ chỉ khía cạnh “tuyết”. Loại bình luận là VIDEO_OPINION |
 | “Clip nói vé 30k mà giờ 170k rồi.” | PRICE, DESTINATION, neutral. Người viết chỉ cập nhật thông tin, không chê video |
 
-## 6.7. Cách viết không chuẩn
+## 6.7. Viết tắt, không dấu, tiếng lóng
 
-Bình luận viết tắt, sai chính tả hoặc không dấu vẫn được gán nếu hiểu được. Khoanh nguyên văn. Với “bien dep qua”, từ chỉ khía cạnh là “bien”. Nếu gặp từ chưa rõ nghĩa và không có trong bảng dưới đây, ghi từ đó vào ghi chú để bổ sung cho phiên bản sau. Bình luận không đọc được nghĩa thì không tạo khía cạnh và chọn OTHER.
+Bình luận viết tắt, sai chính tả hoặc không dấu vẫn được gán nếu hiểu được. Khoanh nguyên văn. Với “bien dep qua”, từ chỉ khía cạnh là “bien”. Nếu gặp từ chưa rõ nghĩa và không có trong bảng dưới đây, ghi từ đó vào ghi chú để bổ sung cho phiên bản sau. Bình luận có chữ nhưng không hiểu được nghĩa thì không tạo khía cạnh và chọn OTHER. Nếu chỉ là chuỗi ký tự vô nghĩa thì xử lý theo mục 6.8.
 
 <!-- w 5.6 4.4 5.6 -->
 *Bảng 23. Từ thường gặp và ảnh hưởng đến nhãn*
@@ -641,35 +679,37 @@ Người gán nhãn không tự xóa bình luận. Để trống phần khía c�
 
 Không loại bình luận chỉ vì ngắn, tiêu cực, thô tục hoặc sai chính tả. Lời chê gay gắt nhưng nói về du lịch vẫn được gán bình thường. Lời chào như “Hello mọi người!” là OTHER, câu hỏi về video như “Video quay bằng máy gì vậy?” là QUESTION và để trống question_aspects.
 
-## 6.9. Các trường hợp khác
+## 6.9. Emoji, bình luận dài, bình luận trả lời
 
 - **Bình luận chỉ có emoji** không tạo khía cạnh và chọn OTHER, kể cả khi tiêu đề gợi ý đối tượng. Khi emoji đi kèm chữ, căn cứ vào phần chữ.
 - **Bình luận dài nhiều chủ đề** được gán từng mệnh đề có đánh giá hoặc thông tin. Bỏ qua phần chính trị, chuyện riêng, lời chào và lời chúc. Không suy ra đánh giá từ giọng điệu chung.
 - **Bình luận trả lời người khác** được xem như bình luận độc lập. Nếu không hiểu được khi tách riêng, như “Dạ không ạ” hay “Chuẩn rồi”, chọn OTHER.
 - **Không suy ra cảm xúc từ tiêu đề.** Tiêu đề “Phú Quốc đắt đỏ?” không làm bình luận “Mình thấy cũng được” trở thành nhận xét về giá.
 
-# Chương 7. Thao tác trên Label Studio
+# Chương 7. Gán nhãn trên Label Studio
 
-## 7.1. Khoanh và nối
+## 7.1. Các bước thao tác
 
-Công cụ có bốn loại vùng. ASPECT dùng cho từ chỉ khía cạnh, IMPLICIT_ASPECT cho khía cạnh ẩn, OPINION cho ý kiến và EVIDENCE cho bằng chứng.
+Trên công cụ, mỗi đoạn chữ được khoanh bằng một trong bốn nhãn. ASPECT là từ chỉ khía cạnh, OPINION là ý kiến và EVIDENCE là bằng chứng. IMPLICIT_ASPECT dùng cho khía cạnh ẩn, khi bình luận không có từ chỉ khía cạnh. Với mỗi bình luận, làm lần lượt sáu bước sau.
 
-1. Khoanh ASPECT, rồi chọn aspect_category, target và sentiment cho vùng vừa khoanh.
-2. Khoanh OPINION, rồi chọn cảm xúc của ý kiến ở mục links.sentiment.
-3. Khoanh EVIDENCE.
-4. Tạo quan hệ nối OPINION với ASPECT của nó, và nối OPINION với EVIDENCE chứa nó.
-5. Chọn các nhãn cấp bình luận gồm comment_type, sarcasm và dialect_markers. Điền dialect_terms, question_aspects và context_used khi cần.
-6. Chọn DONE, hoặc NEEDS_ADJUDICATION kèm ghi chú.
+1. Khoanh từ chỉ khía cạnh bằng nhãn ASPECT. Chọn danh mục (aspect_category), đối tượng (target) và cảm xúc (sentiment) cho đoạn vừa khoanh.
+2. Khoanh ý kiến bằng nhãn OPINION. Chọn cảm xúc của ý kiến ở ô links.sentiment.
+3. Khoanh bằng chứng bằng nhãn EVIDENCE.
+4. Tạo quan hệ để nối OPINION với ASPECT mà nó nhận xét, rồi nối OPINION với EVIDENCE chứa nó.
+5. Khi đã gán hết các khía cạnh, chọn nhãn chung cho cả bình luận gồm comment_type, sarcasm và dialect_markers. Điền thêm dialect_terms, question_aspects và context_used khi cần (mục 5.3 và 5.4).
+6. Chọn DONE nếu đã gán xong. Nếu cần người phân xử xem lại, chọn NEEDS_ADJUDICATION và ghi chú theo mục 7.2.
 
-Có ba trường hợp thao tác khác với các bước trên.
+Ví dụ với bình luận “Biển sạch.”, khoanh “Biển” là ASPECT, “sạch” là OPINION và “Biển sạch” là EVIDENCE. Chọn ENVIRONMENT, DESTINATION, positive cho “Biển” và chọn positive cho “sạch”. Sau đó nối “sạch” với “Biển”, rồi nối “sạch” với “Biển sạch”.
 
-- **Khía cạnh ẩn.** Khoanh IMPLICIT_ASPECT trùng đúng vùng OPINION. Nếu có nhiều ý kiến, đặt trùng ý kiến đầu tiên rồi nối các ý kiến còn lại vào đó.
-- **Khía cạnh neutral.** Không có OPINION, nối thẳng ASPECT với EVIDENCE. Khía cạnh undetermined không tách được ý kiến cũng làm như vậy.
-- **Một ý kiến dùng cho nhiều khía cạnh.** Nối ý kiến với từng khía cạnh nhưng chỉ với một bằng chứng chung, vì công cụ sẽ ghép mọi khía cạnh với mọi bằng chứng nối vào cùng một ý kiến.
+Ba trường hợp sau làm hơi khác.
 
-## 7.2. Ghi chú khi cần phân xử
+- **Khía cạnh ẩn.** Khoanh ý kiến hai lần, một lần là OPINION và một lần là IMPLICIT_ASPECT. Với “Mắc quá!”, cả hai lần đều khoanh “Mắc quá”. Sau đó vẫn phải nối OPINION với IMPLICIT_ASPECT và với EVIDENCE như bước 4. Nếu có nhiều ý kiến, chỉ khoanh IMPLICIT_ASPECT trùng với ý kiến đầu tiên, rồi nối tất cả ý kiến với nó.
+- **Khía cạnh neutral.** Không có ý kiến để khoanh, nên nối thẳng ASPECT với EVIDENCE. Khía cạnh undetermined mà không khoanh được ý kiến thì cũng làm như vậy.
+- **Một ý kiến dùng cho nhiều khía cạnh.** Với “Phòng và đồ ăn đều tuyệt”, nối “tuyệt” với cả “Phòng” và “đồ ăn”, nhưng chỉ khoanh một bằng chứng chung là cả câu. Nếu nối “tuyệt” với nhiều bằng chứng, tất cả bằng chứng đó sẽ được tính cho cả hai khía cạnh.
 
-Mỗi lần chọn NEEDS_ADJUDICATION phải ghi chú theo một trong ba mẫu.
+## 7.2. Cách ghi chú khi cần phân xử
+
+Khi chọn NEEDS_ADJUDICATION, viết ghi chú theo một trong ba mẫu ở Bảng 25 để người phân xử biết cần xem lại điều gì.
 
 <!-- w 6.6 9 -->
 *Bảng 25. Mẫu ghi chú*
@@ -677,31 +717,34 @@ Mỗi lần chọn NEEDS_ADJUDICATION phải ghi chú theo một trong ba mẫu.
 | Mẫu | Khi nào dùng |
 |---|---|
 | Mục số: cách hiểu 1 / cách hiểu 2 | Phân vân giữa hai cách gán. Ví dụ “Mục 5.1: DESTINATION / SERVICE” |
-| LOAI: mã | Bình luận cần loại bỏ (mục 6.8) |
-| TAXONOMY: mô tả | Không có danh mục phù hợp (mục 4.1) |
+| LOAI: mã | Bình luận cần loại bỏ (mục 6.8). Ví dụ “LOAI: QUANG_CAO” |
+| TAXONOMY: mô tả | Không có danh mục phù hợp (mục 4.1). Ví dụ “TAXONOMY: tiện nghi của quán ăn” |
 
 ## 7.3. Kiểm tra trước khi nộp
 
+Trước khi nộp mỗi bình luận, kiểm tra các điểm sau.
+
 - Mỗi khía cạnh có đủ danh mục, đối tượng, cảm xúc và ít nhất một bằng chứng.
-- Mỗi ý kiến được nối với khía cạnh và bằng chứng của nó. Mọi bằng chứng đều được nối.
+- Mỗi ý kiến đã được nối với khía cạnh và bằng chứng của nó. Không còn bằng chứng nào chưa nối.
 - Từ chỉ khía cạnh nằm trọn trong bằng chứng của khía cạnh đó.
-- Cảm xúc của khía cạnh khớp với cảm xúc của các ý kiến.
-- Hai đầu mỗi đoạn không có khoảng trắng, dấu câu hay emoji. Từ phủ định đã được khoanh.
-- Khía cạnh ẩn đã ghi TITLE hoặc DESCRIPTION, không phải neutral và không phải VIDEO_QUALITY.
-- Loại bình luận khớp với bảng ở mục 5.3.
-- Trường hợp NEEDS_ADJUDICATION đã có ghi chú.
+- Cảm xúc của khía cạnh khớp với cảm xúc của các ý kiến (mục 5.2).
+- Hai đầu mỗi đoạn đã khoanh không có khoảng trắng, dấu câu hay emoji. Nếu ý kiến có từ phủ định thì đã khoanh cả từ đó.
+- Khía cạnh ẩn đã ghi TITLE hoặc DESCRIPTION ở ô context_used. Khía cạnh ẩn không mang cảm xúc neutral và không thuộc VIDEO_QUALITY.
+- Loại bình luận được chọn đúng theo Bảng 17.
+- Bình luận chọn NEEDS_ADJUDICATION đã có ghi chú.
 
-## 7.4. Quy định khi làm việc
+## 7.4. Quy định khi gán nhãn
 
-- Mỗi phiên làm việc không quá 2 giờ. Không để mở bình luận khi nghỉ, vì công cụ ghi lại thời gian gán nhãn.
-- Không tự dùng công cụ AI để gán nhãn, và không tìm hiểu bình luận được chọn theo cách nào. Nhãn của tập kiểm thử phải do người gán hoàn toàn.
-- Mỗi lô có khoảng 5% bình luận đã biết đáp án để theo dõi chất lượng chung.
-- Khi hai người gán khác nhau, người phân xử đọc lại bình luận, đối chiếu hướng dẫn và ghi lại quyết định.
+- Mỗi phiên làm việc không quá 2 giờ. Khi nghỉ, không để mở bình luận đang gán, vì công cụ vẫn tính thời gian.
+- Không tự dùng công cụ AI để gán nhãn. Nhãn của tập kiểm thử phải do người gán hoàn toàn.
+- Không hỏi hay tìm hiểu vì sao một bình luận được chọn, để không bị ảnh hưởng khi gán.
+- Mỗi lô có khoảng 5% bình luận đã có sẵn đáp án, dùng để theo dõi chất lượng gán nhãn.
+- Khi hai người gán khác nhau, người phân xử đọc lại bình luận, đối chiếu với hướng dẫn, chọn nhãn cuối cùng rồi ghi lại quyết định.
 
-# Phụ lục A. Bảng tra nhanh
+# Phụ lục A. Bảng tổng hợp các danh mục khía cạnh
 
 <!-- w 4 6.4 5.2 -->
-*Bảng 26. Tra nhanh 18 danh mục*
+*Bảng 26. Tóm tắt 18 danh mục khía cạnh*
 
 | Danh mục | Dùng cho | Đối tượng thường gặp |
 |---|---|---|
@@ -709,19 +752,19 @@ Mỗi lần chọn NEEDS_ADJUDICATION phải ghi chú theo một trong ba mẫu.
 | SCENERY | Cảnh đẹp, tầm nhìn | DESTINATION, SERVICE nếu là cảnh nhìn từ một cơ sở |
 | WEATHER | Thời tiết, khí hậu | DESTINATION |
 | ENVIRONMENT | Rác, nước, không khí, tiếng ồn nơi công cộng | DESTINATION |
-| ATTRACTION | Điểm tham quan đáng ghé hay không | DESTINATION |
-| TRANSPORT | Đường, xe, tàu, chỗ đỗ xe | DESTINATION hoặc SERVICE |
+| ATTRACTION | Điểm tham quan có đáng ghé không, quy mô và tiện nghi của nơi đó | DESTINATION |
+| TRANSPORT | Đường, xe, tàu, chỗ đỗ xe, kể cả độ sạch và tiện nghi của xe, tàu | DESTINATION hoặc SERVICE |
 | LOCATION | Vị trí, khoảng cách | DESTINATION hoặc SERVICE |
 | ACCOMMODATION | Chất lượng chung của nơi lưu trú | SERVICE |
 | CLEANLINESS | Vệ sinh nơi lưu trú | SERVICE |
 | FACILITIES | Tiện nghi nơi lưu trú | SERVICE |
 | FOOD | Món ăn, thức uống, vệ sinh quán | DESTINATION hoặc SERVICE |
-| SERVICE_QUALITY | Thái độ, cách phục vụ | SERVICE |
+| SERVICE_QUALITY | Thái độ, cách phục vụ của nhân viên, tài xế, người bán hàng | SERVICE |
 | PRICE | Giá cả, đắt rẻ | DESTINATION hoặc SERVICE |
-| ACTIVITY | Việc làm, trải nghiệm | DESTINATION hoặc SERVICE |
-| SAFETY | An ninh, nguy hiểm, kể cả đường sá, xe cộ nguy hiểm | DESTINATION, SERVICE nếu là một nhà xe, cơ sở cụ thể |
-| CROWDING | Đông, vắng, xếp hàng | DESTINATION |
-| LOCAL_CULTURE | Phong tục, lễ hội, người dân | DESTINATION |
+| ACTIVITY | Hoạt động, trải nghiệm đã tham gia | DESTINATION hoặc SERVICE |
+| SAFETY | An ninh, lừa đảo, trộm cắp, tai nạn và mọi điều nguy hiểm, kể cả đường sá, xe cộ | DESTINATION, SERVICE nếu là một nhà xe, cơ sở cụ thể |
+| CROWDING | Đông, vắng, xếp hàng | DESTINATION, SERVICE nếu là một cơ sở cụ thể |
+| LOCAL_CULTURE | Phong tục, lễ hội, người dân địa phương nói chung | DESTINATION |
 | VIDEO_QUALITY | Video và người làm video | VIDEO |
 
 # Phụ lục B. Ví dụ hoàn chỉnh
