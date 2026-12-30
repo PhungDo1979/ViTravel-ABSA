@@ -227,6 +227,8 @@ def draw(a):
             if f in ("test", "dev"):
                 used[r["destination"], channel[r["video_id"]]] += 1
             evaluation.add(r["comment_id"])
+    in_train = {r["video_id"] for r in csv.DictReader(open("meta/split/videos_split.csv", encoding="utf-8")) if r["split"] == "train"}
+    rows = [r for r in rows if r["video_id"] in in_train]       # videos moved to dev or excluded after scoring (S16)
     if evaluation & {r["comment_id"] for r in rows}:
         sys.exit("Gói điểm có câu test, dev hoặc chẩn đoán")
     taken, per_video = {r["comment_id"] for r in before}, collections.Counter(r["video_id"] for r in before)

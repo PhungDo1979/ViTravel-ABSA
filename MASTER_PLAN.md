@@ -41,7 +41,7 @@ Ngoài 15.000 câu có **834** câu chẩn đoán ngữ cảnh và **119** câu 
 
 | Mốc | Việc và điều kiện hoàn thành |
 |---|---|
-| 25/12/2026–14/01/2027 | Gán kép 3.953 câu test và chẩn đoán. Theo dõi riêng 207 lượt chèn KEY trong lịch hiện tại. Tính IAA trước phân xử, khóa **nhãn test** ngày 14/01. |
+| 01/01–21/01/2027 | Gán kép 3.953 câu test và chẩn đoán, dời từ 25/12–14/01 vì đến 30/12 test chưa được giao. Theo dõi riêng 207 câu KEY chèn trong lịch. Tính IAA trước phân xử, khóa **nhãn test** ngày 21/01. |
 | 01/01–04/02 | Gán train/dev theo tuần. Gán tay từ đầu một mẫu train để đo lệch do gợi ý. Tuần 5–6, HP đã qua sát hạch gán độc lập 600 câu, so với test đã phân xử. |
 | Khoảng 08/01 | CN so tỷ lệ có khía cạnh của lô train 1 với dự kiến và quyết định có thêm câu hay thêm video POOL không, theo [mục 11B](docs/BO_LOC_TRAIN.md). |
 | Khoảng 22/01 | CN đếm khía cạnh đã phân xử theo từng nơi. Nếu dự kiến vẫn dưới 2.000, tăng số câu train theo §2.4.2 hoặc ghi số thật. |
@@ -68,7 +68,11 @@ Mẫu 900 câu ngày 19/12 cho tỷ lệ có khía cạnh ước tính 24–45% 
 
 **30/12 · Nhãn FILTER đã đủ.** Sáu người gán xong 580 câu, κ trước phân xử là 0,870 (B1+N2), 0,794 (B2+T1) và 0,607 (N1+T2), lệch 53 câu. CN đã phân xử xong. **Recall gộp 0,870, bộ lọc đạt** (khoảng 95% 0,818–0,918), precision 0,60. Đà Lạt chỉ 0,44 trên 16 câu dương, vì bộ lọc hay bỏ sót lời khen ngắn như “Đà Lạt đẹp quá”. [Nhật ký S12, S13](meta/qc_log.md).
 
-**30/12 · Đã rút câu train và chia lô 1.** 9.804 câu trên mục tiêu 10.500, năm lô khoảng 1.960 câu. [Lô 1](meta/split/train_batch_1.csv) có 1.963 câu, gán kép 196, mỗi người khoảng 360 lượt, gán tay hoàn toàn. Chưa import lên Label Studio. **Dự báo mới khoảng 9.620 khía cạnh (8.780–10.470), dưới mục tiêu 12.000**, chỉ Sa Pa có khả năng đạt 2.000. Thêm câu gần như không giúp ở bốn nơi, muốn bù phải thêm video, quyết định khoảng 08/01. Tuần 01–14/01 mỗi người có khoảng 875 lượt mỗi tuần gồm test, train và dev, nếu không kịp thì dời dev. [Nhật ký S14](meta/qc_log.md).
+**30/12 · Đã rút câu train và chia lô 1.** 9.545 câu trên mục tiêu 10.500, năm lô khoảng 1.910 câu. [Lô 1](meta/split/train_batch_1.csv) có 1.911 câu, gán kép 191, mỗi người khoảng 350 lượt, gán tay hoàn toàn. Chưa import lên Label Studio. **Dự báo mới khoảng 9.410 khía cạnh (8.570–10.230), dưới mục tiêu 12.000**, chỉ Sa Pa có khả năng đạt 2.000. Thêm câu gần như không giúp ở bốn nơi, muốn bù phải thêm video, quyết định khoảng 08/01. Tuần 01–21/01 mỗi người có khoảng 810 lượt mỗi tuần gồm test và train, dev dời sang sau 21/01. Mốc 04/02 và các mốc sau giữ nguyên. [Nhật ký S14, S15](meta/qc_log.md).
+
+**30/12 · Thay video nhiễu trước khi gán.** Đã thay bốn video test, một video dev, bỏ hai video train, che thêm thông tin riêng và tạo lại các tệp gán. Số câu test và dev không đổi, 2.400/3.000 câu test giữ nguyên. Train Cần Thơ chỉ còn 1.393/1.750 câu. Các số ở đoạn trên đã tính theo bản mới. Test không thay nữa. [Nhật ký S16](meta/qc_log.md).
+
+**30/12 · Chuẩn bị bù khía cạnh.** Đã đọc thử 64 video dự phòng, 20 câu mỗi video, và chọn sẵn 29 video cho Hạ Long, Nha Trang, Đà Lạt, Phú Quốc. Nếu thêm cả 29, ước lượng tổng lên khoảng 11.130 khía cạnh, tốn khoảng 10 giờ mỗi người. Cần Thơ không còn video dự phòng tốt nên ghi số thật. Chưa thêm video nào, quyết định khoảng 08/01 theo số thật của lô 1. [Nhật ký S17](meta/qc_log.md).
 
 **Dự báo khía cạnh GOLD cũ, đã được S14 thay ngày 30/12,** tính ngày 24/12 bằng [script](scripts/forecast_aspects.py), với điểm gemma-4-31B-it và nhãn v1.4 của CN trên pilot ([S10](meta/qc_log.md)). Trung vị là Cần Thơ 1.620, Phú Quốc 1.870, Nha Trang 2.110, Sa Pa 2.200, Đà Lạt 2.210, Hạ Long 2.380, khoảng 90% rộng chừng ±400. Đây là ước lượng mô phỏng và thay dự báo S9 (Cần Thơ 1.910, Phú Quốc 2.360), vốn chưa trừ câu bị cách ly và câu chọn nhầm. Các mức bù dưới đây tính theo Qwen3-32B, chưa tính lại theo Gemma. Nếu thiếu, thêm 500 câu ở Sa Pa, thêm video POOL và 500 câu ở Phú Quốc, Nha Trang và Đà Lạt, dự kiến đưa bốn nơi này lên khoảng 2.100–2.490. Riêng Cần Thơ, kể cả thêm 37 video POOL cũng chỉ khoảng 1.840–2.000, nên phải thu thập video mới hoặc ghi đúng số thiếu.
 

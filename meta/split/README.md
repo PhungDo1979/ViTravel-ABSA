@@ -55,3 +55,19 @@ Chưa đạt: không
 ## Sửa 19/12/2026 (S9): đổi 9 video train
 
 Xóa tay 9 dòng train (Phú Quốc V1236, V1147, V1243, V1143; Cần Thơ V329, V301, V276, V193, V204; các video này về POOL), rồi `split_gold.py --add-new` thêm 9 video vào train: V1132, V1133, V1150, V1203, V157, V161, V182, V341, V348. Lý do và số đo ở `meta/qc_log.md` (S9). Test, dev, các tập chẩn đoán và mẫu hiệu năng người không đổi. Hash mới: `meta/videos.jsonl` `bc48696bfbae6c2290725477700a5feb39985d7fc4e8c1d9065cb46aa19d7118`, `meta/split/videos_split.csv` `ddeb1c6cf167fedc3f559dd1d9a76996afdaefab671f72e6f9470f3a855f2956`. Sức chứa train sau trần 150: Phú Quốc 2.887, Cần Thơ 3.191.
+
+## Sửa 30/12/2026 (S16): thay video nhiễu trước khi gán nhãn
+
+`scripts/swap_videos.py`, seed 20261230. Test bỏ V205, V214, V844, V094; dev bỏ V163; train bỏ V208, V666. Lý do, video bù và số câu ở `meta/qc_log.md` (S16). Số câu mỗi nơi trong test, dev và mẫu hiệu năng người không đổi, các bảng ở đầu tệp về video và `video_type` là của lần chia đầu. Test theo video_type nay là ACCOMMODATION_REVIEW 156, CULTURE 35, DESTINATION_REVIEW 499, FOOD_REVIEW 178, TRAVEL_GUIDE 1259, VLOG 873. Hash mới:
+
+| Tệp | sha256 |
+|---|---|
+| `meta/videos.jsonl` | `d2405c5605b0f9f55db0b53d48241d1fc7eaa092b1211ae9e0e78a93e4aaca9c` |
+| `clean/comments_clean.jsonl` | `225018f441a2df59e34ab2e5909b8e451d8936262c6f3b590db282016cbc2196` |
+| `meta/split/videos_split.csv` | `336fbb698bfec4df624c1ca0b1943b7e68ff59cf0176ed26a90e8c5986b8de8a` |
+| `meta/split/test.csv` | `e4cee655605ed8e31c6726e0e50879d78b4775198579730777366c76ec31c02e` |
+| `meta/split/dev.csv` | `937b2686c1d4ca8ce646152844daa88ab264e32a1dc649f17abecf68fc3a6f40` |
+| `meta/split/human_perf.csv` | `09536249f9be6a8e0883033bbbd710ca7280120c81933992bd04ca9b058b66c0` |
+| `meta/split/test_assignment.csv` | `8bacdedde79d668df5734735c5059c33b1b6a789c5c707ea7c48a65a55678b98` |
+| `meta/split/train_batch_1.csv` | `69be05f5ead3d4f30123cbbbf2d55e37a4e14e97ddae14777cf0479e901f420f` |
+| `clean/llm_screening/train_draw.csv` | `5f36f977ec73ab175beef3dae59f784baaebbceb169eb31691682f5dd5da1eb8` |

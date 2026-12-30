@@ -36,6 +36,13 @@ def test_rules():
     assert vc.mask_pii("Gọi (+84) 91 234 5678") == "Gọi [PHONE]"
     assert vc.mask_pii("Giá 1.500.000.000 đồng") == "Giá 1.500.000.000 đồng"
     assert vc.mask_pii("@lan-nguyen99 đúng rồi") == "[USER] đúng rồi"
+    assert vc.mask_pii("nhé 09.12/ 345 /678") == "nhé [PHONE]"
+    assert vc.mask_pii("Dạ 0 chín một hai 345 sáu bảy tám ạ") == "Dạ [PHONE] ạ"
+    assert vc.mask_pii("stk 12.34.5678 ACB") == "stk [ACCOUNT] ACB"
+    assert vc.mask_pii("facebook: Ten Vi Du / xem https://fb.com/a") == "facebook: [USER] / xem [LINK]"
+    for keep in ("ngày 03/05/2024 - 15 người", "giá 700.000 đến 900.000", "từ 08 giờ 30 đến 10 giờ", "đặt qua agoda.com"):
+        assert vc.mask_pii(keep) == keep
+    assert vc.mask_description("Đi chơi\nTài khoản : A 0123\nHết") == "Đi chơi\n[ACCOUNT]\nHết"
     assert vc.parse_duration("PT1H2M3S") == 3723 and vc.parse_duration("PT45S") == 45
 
 

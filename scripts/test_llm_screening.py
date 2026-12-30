@@ -111,9 +111,12 @@ class FilterTest(unittest.TestCase):
         """Pilot, lock, scan, interruption and resume on the real bundle with a fake scorer."""
         data, sha = L.read_bundle(BUNDLE)
         train = {r["id"] for r in data["train"]}
+        with (ROOT / "meta/split/videos_split.csv").open(encoding="utf-8-sig") as f:
+            in_train = {x["video_id"] for x in csv.DictReader(f) if x["split"] == "train"}
+        still_train = {r["id"] for r in data["train"] if r["video"] in in_train}    # V230 and V234 moved to dev after the scan (S16)
         for name in ("test", "dev", "diag_context", "diag_dialect", "human_perf"):
             with (ROOT / f"meta/split/{name}.csv").open(encoding="utf-8-sig") as f:
-                self.assertFalse({x["comment_id"] for x in csv.DictReader(f)} & train)
+                self.assertFalse({x["comment_id"] for x in csv.DictReader(f)} & still_train)
         phase1, phase2 = L.split_phases(data["train"])
         self.assertEqual((len(phase1), len(phase1) + len(phase2)), (27438, len(train)))
         self.assertEqual(sum(bool(r["reserved"]) for r in phase1), 960)

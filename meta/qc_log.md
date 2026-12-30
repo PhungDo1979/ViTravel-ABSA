@@ -290,3 +290,70 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 - Cột cuối tính cho 37 video ở mục 11B của `docs/BO_LOC_TRAIN.md`, sau trần 150 câu và 20% kênh. Tỷ lệ có khía cạnh của các video này lấy từ bộ lọc nhẹ hoặc Claude, chưa có người đọc, nên là mức lạc quan.
 - **Lô 1**: 1.963 câu, gán kép 196 câu bởi hai người khác miền, mỗi người 359–361 lượt, gán tay hoàn toàn. Phân công ở `meta/split/train_batch_1.csv`, nhiệm vụ Label Studio ở `clean/train/`. Không chèn KEY vì 150 câu KEY đã chia hết cho ba tuần test. Chưa import lên máy chủ.
 - Chạy lại dự báo: `python3 scripts/draw_train.py forecast <hai tệp xlsx> --adjudicated clean/llm_screening/filter_phan_xu.xlsx`
+
+## S15 · 30/12/2026: dời lịch test sang 01–21/01, tạo nhiệm vụ test tuần 1
+
+- Đến 30/12 test chưa được giao cho ai, dù kế hoạch ghi bắt đầu 25/12. CN duyệt dời ba tuần test sang 01–07/01, 08–14/01, 15–21/01, khóa nhãn test 21/01. Mốc khóa GOLD 04/02 và nộp bài 25/03 giữ nguyên.
+- Sửa ngày trong `scripts/assign_test.py` và tạo lại `meta/split/test_assignment.csv`. Đã so với bản cũ: chỉ cột `dates` đổi, câu, cặp và người phân xử giữ nguyên.
+- `python3 scripts/assign_test.py tasks 1` tạo sáu tệp `clean/test/tasks_test_W1_<mã>.json`, 462–463 câu mỗi người, gồm cả câu KEY. Mọi câu ghi cùng `selection_strategy=RANDOM` để người gán không nhận ra câu KEY và câu chẩn đoán; loại câu tra ở cột `set` của bảng phân công.
+- Hai người trong cặp có cùng tập câu nhưng khác thứ tự. 100 câu đầu của hai người là cùng một tập, nên đo đồng thuận được sau 100 câu.
+- Đã kiểm: train lô 1 và toàn bộ test không trùng câu, không trùng video. Chưa import lên Label Studio.
+
+## S16 · 30/12/2026: thay video nhiễu trong test, dev, train trước khi gán nhãn
+
+Khi quét lại dữ liệu trước ngày gán, một số video có phần lớn bình luận không nói về chuyến đi, địa điểm hay dịch vụ, hoặc lộ thông tin của trẻ em. CN duyệt thay một lần rồi khóa. Lúc thay chưa có nhãn test, dev hay train nào, và lý do loại chỉ dựa vào nội dung, không dựa vào điểm của mô hình.
+
+| Tập | Nơi | Bỏ | Lấy câu bù từ | Số câu |
+|---|---|---|---|---:|
+| test | Cần Thơ | V205, V214 | V164 (78), V158 (47), V156 (44), V178 (40), V183 (36), V160 (30), V232 (25) | 300 |
+| test | Nha Trang | V844 | V845 (85), V797 (65) | 150 |
+| test | Hạ Long | V094 | V006 (80), V027 (70) | 150 |
+| dev | Cần Thơ | V163 | V234 (76), V230 (56) | 132 |
+| train | Cần Thơ, Sa Pa | V208, V666 | rút lại train | |
+
+- Câu bù rút ngẫu nhiên trong video, `scripts/swap_videos.py`, seed 20261230. Nhóm video bù đã đổi một lần sau khi đọc câu rút thử: bỏ V311 vì phần lớn là tranh cãi về cao tốc và chính trị, bỏ V500 vì phần lớn là học sinh hẹn ngày đi và nêu tên trường. Đây là lựa chọn theo nội dung, cần nêu trong bài báo.
+- 2.400 câu test, 1.368 câu dev và 528 câu đo hiệu năng người giữ nguyên. Hai tập chẩn đoán không đổi. 72 câu đo hiệu năng người được thay theo test.
+- V230 và V234 vốn thuộc train, nay sang dev, nên không còn câu nào trong train. Bảy video bị bỏ ghi `excluded` trong `videos_split.csv` và vẫn ở bậc GOLD vì có câu pilot. Năm câu KEY từ ba video trong số đó giữ nguyên.
+- 11 video từ POOL lên GOLD. POOL Cần Thơ còn 12.175 câu, vẫn trên mức 10.000.
+- **Che thông tin riêng.** `mask_pii` che thêm số điện thoại viết lách, số tài khoản, liên kết và trang cá nhân. 623 bình luận trong kho được che thêm, và một câu test được che tay vì nêu tên người kèm cáo buộc. Mô tả video dùng `mask_description`. Câu pilot không che lại vì nhãn tính theo vị trí ký tự.
+- **Rút lại train** với cùng seed 20261231, bộ lọc và ngưỡng: **9.545 câu**, 8.312 câu trùng danh sách S14. Bốn nơi không đổi câu nào, Sa Pa đổi 825 câu, Cần Thơ có 408 câu mới. Cần Thơ còn 1.393 câu (trước 1.652) vì mất V208, V230, V234 và đã hết câu vượt ngưỡng trong trần 150.
+- **Dự báo lại** từ nhãn FILTER, thay S14: khoảng 9.410 khía cạnh (8.570–10.230). Cần Thơ 1.350, Phú Quốc 1.220, Đà Lạt 1.380, Nha Trang 1.550, Hạ Long 1.790, Sa Pa 2.130. Chỉ Sa Pa có khả năng đạt 2.000.
+- **Lô 1** nay có 1.911 câu, gán kép 191, mỗi người 350–351 lượt. Phân công test và tệp tuần 1 đã tạo lại, vẫn 462–463 câu mỗi người. Các tệp gán tạo trước lần thay này không dùng nữa.
+- Đã kiểm bằng `clean/qc/kiem_tra_sau_thay.py`: không trùng câu, video giữa train, dev và test; trần 150 câu mỗi video; kênh không quá 20%; hai người trong cặp test cùng tập câu và cùng 100 câu đầu; không còn email hay số điện thoại dạng thường trong tệp gán.
+- **Giới hạn.** Mọi câu đều được quét bằng mẫu, nhưng mới đọc kỹ khoảng 760 câu train của bản S14 và toàn bộ câu thay ở test, dev. Vẫn còn câu lạc đề lẻ, người gán đánh dấu không có khía cạnh.
+- Bản trước khi thay lưu ở `clean/qc/truoc_thay_30-12/`. Từ đây test không thay nữa. Hash mới ở [README của tập chia](split/README.md).
+
+## S17 · 30/12/2026: đọc 64 video dự phòng để bù khía cạnh
+
+Chuẩn bị cho quyết định khoảng 08/01. Chưa thêm video nào vào GOLD, train, dev và test không đổi.
+
+- **Cách chọn video để đọc.** Danh sách cũ ở mục 11B của `docs/BO_LOC_TRAIN.md` xếp theo tỷ lệ câu có khía cạnh nhân tối đa 150 câu, nên bỏ sót video có nhiều bình luận, nơi bộ lọc có nhiều câu để chọn. Lần này xếp lại theo sản lượng sau khi lọc, tính từ recall 0,86 và tỷ lệ lọc nhầm 82/439 đo trên FILTER (S13). Đã chạy lại `light_filter.py --rank-pool` vì test và dev đổi ở S16. Cả 64 video không trùng nhóm với test và dev.
+- **Cách đọc.** Mỗi video 20 bình luận ngẫu nhiên, seed `S17` cộng mã video, đếm số câu có khía cạnh theo mục 5.4 của v1.4. Claude đọc 1.280 câu, **chưa có người đọc lại**. Mẫu và điểm từng video ở `clean/qc/du_phong_*.txt` và `clean/qc/du_phong_S17.csv`.
+
+| Nơi | Hạng A, thêm trước | Hạng B, dự bị |
+|---|---|---|
+| Hạ Long | V147 (7/20), V089 (9/20), V515 (10/20), V519 (8/20) | V518 (4/20), V504 (15/20), V364 (13/20), V025 (7/20), V384 (15/20), V029 (7/20) |
+| Nha Trang | V832 (5/20), V818 (10/20), V806 (6/20), V790 (8/20), V808 (8/20), V771 (6/20), V1439 (7/20) | V780 (7/20), V816 (5/20) |
+| Đà Lạt | V1059 (5/20), V1414 (12/20), V1512 (7/20), V1370 (8/20), V1333 (14/20), V1007 (9/20), V1368 (5/20) | V1056 (6/20), V1086 (5/20), V1038 (8/20) |
+| Phú Quốc | V1197 (7/20), V1159 (9/20), V1289 (9/20), V1129 (6/20), V1260 (5/20), V1136 (6/20), V1215 (9/20), V1195 (6/20) | V1160 (4/20), V1138 (6/20), V1146 (7/20) |
+
+- **Hạng C, 24 video**, không dùng. Phần lớn là kênh thử thách, trò chơi, trẻ em hoặc người nổi tiếng, có hàng nghìn bình luận nhưng chủ yếu nói về người làm video (V1208, V1162, V835, V958, V933, V052, V375, V012, V1217).
+- V504, V364, V384, V1414, V1333 có nhiều câu khen theo mẫu của các kênh giao lưu với nhau. Điểm cao nhưng câu ít đa dạng, và bộ lọc hay bỏ sót dạng câu này (S13). Hạ Long không cần đến nên để ở hạng B. Đà Lạt thiếu nhiều nên vẫn để V1414, V1333 ở hạng A.
+- Cần Thơ không có video dự phòng đáng kể. Video tốt nhất còn lại là V216 và V288, mỗi video ước khoảng 13–14 câu có khía cạnh.
+
+**Ước lượng nếu thêm hạng A ở Hạ Long, Nha Trang, Đà Lạt và cả A lẫn B ở Phú Quốc, 29 video.** Tính bằng `python3 clean/qc/cham_du_phong.py`: tỷ lệ mỗi video được kéo về 0,33 với trọng số 4 câu, 1,40 khía cạnh mỗi câu có khía cạnh, tối đa 2.250 câu train một nơi.
+
+| Nơi | Dự báo S16 | Câu thêm | Khía cạnh thêm | Sau khi thêm |
+|---|---:|---:|---:|---:|
+| Hạ Long | 1.790 | 233 | 250 | 2.040 |
+| Nha Trang | 1.550 | 484 | 480 | 2.020 |
+| Đà Lạt | 1.380 | 520 | 540 | 1.920 |
+| Phú Quốc | 1.220 | 462 | 450 | 1.670 |
+| Sa Pa | 2.130 | 0 | 0 | 2.130 |
+| Cần Thơ | 1.350 | 0 | 0 | 1.350 |
+| Sáu nơi | 9.410 | khoảng 1.700 | khoảng 1.720 | khoảng 11.130 |
+
+- Đây là ước lượng điểm và có thể lạc quan, vì mỗi video chỉ đọc 20 câu và video được chọn theo chính mẫu đó. Recall bộ lọc ở Đà Lạt chỉ 0,44 trên FILTER, nên số thật ở đây dễ thấp hơn. Khoảng 15–27% câu có khía cạnh thêm vào chỉ nói về chất lượng video.
+- Chi phí khoảng 1.870 lượt gán gồm gán kép 10%, tức khoảng 310 lượt và 10 giờ mỗi người, theo mức 18 giờ công cho 500 câu.
+- Sau khi thêm, POOL thấp nhất là Nha Trang 13.068 câu. Kênh lớn nhất ước 13,6%, `draw_train.py` vẫn chặn ở 20%.
+- **Khi quyết định thêm:** người gán hoặc CN đọc xác nhận theo mục 5.4, đưa video lên GOLD, `split_gold.py --add-new`, chấm bằng đúng Gemma v2 đã khóa trên Colab, rồi `draw_train.py draw --extra`. Nơi nào lô 1 cho thấy không thiếu thì không thêm.

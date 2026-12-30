@@ -229,18 +229,18 @@ Mỗi câu được chọn lưu đủ các cột sau.
 
 Các câu được chia ngẫu nhiên thành năm lô tuần từ 01/01 đến 04/02, mỗi lô khoảng 350 câu một nơi và có đủ ba tầng theo cùng tỷ lệ.
 
-**Tỷ lệ dự kiến của từng tầng**, dùng để đối chiếu lô 1. Bảng này thay ngày 30/12, tính từ danh sách đã rút thật và tỷ lệ đo trên FILTER bằng `python3 scripts/draw_train.py forecast`. Mỗi nơi chỉ có 16–54 câu FILTER ở tầng cao nên từng số còn sai lệch lớn. Bảng cũ theo Qwen3-32B xem trong lịch sử Git.
+**Tỷ lệ dự kiến của từng tầng**, dùng để đối chiếu lô 1. Bảng này thay ngày 30/12, tính từ danh sách rút lại sau khi thay video (S16) và tỷ lệ đo trên FILTER bằng `python3 scripts/draw_train.py forecast`. Mỗi nơi chỉ có 16–54 câu FILTER ở tầng cao nên từng số còn sai lệch lớn. Bảng cũ theo Qwen3-32B xem trong lịch sử Git.
 
 | Nơi | Câu cao / giữa / thấp | Tỷ lệ có khía cạnh cao / giữa / thấp | Chung |
 |---|---|---|---:|
-| Cần Thơ | 1.366 / 111 / 175 | 68% / 26% / 1% | 58% |
+| Cần Thơ | 1.120 / 98 / 175 | 70% / 26% / 1% | 58% |
 | Phú Quốc | 1.212 / 4 / 175 | 59% / 23% / 8% | 52% |
 | Nha Trang | 1.463 / 5 / 175 | 60% / 24% / 4% | 54% |
-| Sa Pa | 1.566 / 9 / 175 | 79% / 23% / 0% | 71% |
+| Sa Pa | 1.567 / 8 / 175 | 79% / 23% / 0% | 71% |
 | Đà Lạt | 1.438 / 5 / 175 | 57% / 23% / 14% | 52% |
 | Hạ Long | 1.568 / 7 / 175 | 71% / 23% / 5% | 65% |
 
-Bốn nơi không đủ 1.750 câu vì hết câu vượt ngưỡng trong trần 150 câu mỗi video. Trước khi rút, script bỏ 69 ứng viên từ 30 ký tự trùng văn bản với tập đánh giá hoặc với câu train khác.
+Bốn nơi không đủ 1.750 câu vì hết câu vượt ngưỡng trong trần 150 câu mỗi video. Trước khi rút, script bỏ 65 ứng viên từ 30 ký tự trùng văn bản với tập đánh giá hoặc với câu train khác.
 
 **Lô 1 gán tay hoàn toàn**, vì bước LLM gán trước chưa có kết quả kiểm tra. Từ lô 2 mới dùng gợi ý, nếu bước đó đạt. Chia người bằng `python3 scripts/assign_train.py 1`. Rút bổ sung về sau dùng `draw_train.py draw --extra`, ghi ra tệp riêng và vẫn tính trần video, kênh đã dùng.
 
@@ -305,7 +305,7 @@ Tổng trung vị sáu nơi với Qwen3-32B v2 là khoảng 11.500, thấp hơn 
 
 ### B. Không đủ khía cạnh
 
-**Cập nhật 30/12, thay các dự báo bên dưới.** Dự báo theo số đo FILTER là khoảng 9.620 khía cạnh cho sáu nơi (khoảng 90% 8.780–10.470), xem S14 của [nhật ký QC](../meta/qc_log.md). Phương án B2, thêm 500 câu, chỉ có tác dụng ở Sa Pa và một phần ở Hạ Long, vì bốn nơi kia đã hết câu điểm cao trong trần video. Muốn bù phải thêm video (B3).
+**Cập nhật 30/12, thay các dự báo bên dưới.** Dự báo theo số đo FILTER là khoảng 9.410 khía cạnh cho sáu nơi (khoảng 90% 8.570–10.230), xem S16 của [nhật ký QC](../meta/qc_log.md). Phương án B2, thêm 500 câu, chỉ có tác dụng ở Sa Pa và một phần ở Hạ Long, vì bốn nơi kia đã hết câu điểm cao trong trần video. Muốn bù phải thêm video (B3).
 
 Quyết định vào khoảng 08/01 khi có số thật của lô 1, không đợi đến 22/01. Quyết định sớm hai tuần thì việc thêm 500 câu ở năm nơi chỉ thêm khoảng 115 lượt gán mỗi người mỗi tuần, thay vì khoảng 230, tính cho sáu người. Phần thiếu tính theo mục 2.4.2 của hướng dẫn, là số câu cần thêm bằng số khía cạnh thiếu chia cho tích của tỷ lệ câu có khía cạnh và số khía cạnh mỗi câu, lấy từ lô 1.
 
@@ -325,6 +325,10 @@ Quyết định vào khoảng 08/01 khi có số thật của lô 1, không đ�
 | Hạ Long | 2.182 | 2.340 | 2.251 | 2.620 | 0,98 | Chỉ thêm nếu lô 1 kém dự kiến |
 
 Danh sách đề xuất dưới đây đã qua dò trùng với dev và test. Với Cần Thơ, tỷ lệ câu có khía cạnh lấy từ 20 câu mỗi video do Claude chấm ở S7. Ở các nơi khác, tỷ lệ lấy từ bộ lọc nhẹ, hiệu chỉnh theo 51 video Claude đã chấm 20–40 câu. Tương quan giữa hai cách chỉ là 0,51 nên danh sách chủ yếu để xếp thứ tự đọc. Với Phú Quốc, chỉ lấy các video mà đợt S6 đánh giá là đạt hoặc sát ngưỡng 10/20 câu nói về Phú Quốc. Danh sách đầy đủ kèm kênh, số câu và video trùng tạo bằng `python3 scripts/light_filter.py --rank-pool`.
+
+**Danh sách này đã được S17 (30/12) thay.** Dùng 29 video ở [S17 của nhật ký QC](../meta/qc_log.md), dự kiến thêm khoảng 1.720 khía cạnh. Bảng dưới chỉ giữ để tra lại.
+
+**Từ S16 (30/12)**, V232, V178 và V183 đã vào test nên không thêm vào train được nữa. V311 cũng không nên dùng vì bình luận phần lớn lạc đề. Số POOL của Cần Thơ trong bảng tính trước S16.
 
 | Nơi | Video đề xuất | POOL còn lại |
 |---|---|---:|

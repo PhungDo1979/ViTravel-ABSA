@@ -499,7 +499,7 @@ SALES_REDIRECT_RE = re.compile(
     r"\bnhắn\s+(?:tin\s+)?(?:ad\b|zalo\s+(?:ad|sđt|sdt|số điện thoại)\b)"
     r"[^!?\n]*\b(?:hỗ trợ|tư vấn)\b", re.I)
 # ponytail: chỉ bắt @handle không dấu cách; tên hiển thị kiểu cũ "@Nguyễn Văn A" chỉ che được từ đầu
-MENTION_RE = re.compile(r"(?<![\w.])@[\w.\-]+")
+MENTION_RE = re.compile(r"(?<![\w.])(?:@[\w.\-]+)+")
 PII_RE = re.compile(
     r"tên (?:mình|em|tôi|tui|tao|anh|chị) là|(?:mình|em|tôi|tui) tên (?:là )?|số nhà|địa chỉ|"
     r"\b(?:hẻm|ngõ|ngách|kiệt|tổ|ấp|thôn) \d|\bsố \d+\w? (?:đường|phố)|\b(?:phường|quận|p\.|q\.) ?\d", re.I)
@@ -520,9 +520,39 @@ def norm(text):
     return re.sub(r"\s+", " ", text.lower()).strip()
 
 
+# Rà 30/12: số viết lách ("09.12/ 345 /678", "không chín..."), số tài khoản, trang cá nhân và liên kết lọt luật cũ.
+_DIGIT_WORDS = "không|một|mốt|hai|ba|bốn|năm|lăm|sáu|bảy|bẩy|tám|chín"
+SPACED_PHONE_RE = re.compile(r"(?<![\d.,/])0(?:[\s.\-/_]{0,3}\d){9}(?![\d/])")
+WORD_PHONE_RE = re.compile(rf"\b(?:(?:{_DIGIT_WORDS}|\d)[\s.,\-/]*){{10,}}(?!\w)", re.I)
+DATE_RE = re.compile(r"\d{1,2}\s?[/.\-]\s?\d{1,2}\s?[/.\-]\s?(?:19|20)\d\d")
+BANK_RE = re.compile(r"(\b(?:stk|số tk|số tài khoản|tài khoản|tk|\w*bank|acb|momo)\b[^\d\n]{0,40})\d(?:[ .\-]?\d){5,}", re.I)
+LINK_RE = re.compile(r"https?://\S+|www\.\S+|\b(?:facebook|fb|instagram|tiktok|zalo|youtube)\.(?:com|me)/\S+|\byoutu\.be/\S+", re.I)
+SOCIAL_RE = re.compile(r"(\b(?:instagram|insta|ig|zalo|facebook|fb|telegram)\s*[:=]\s*)(?!\[|https?:)[\w.\-]{3,}(?: (?-i:[A-ZĐ])[\w.\-]*){0,4}", re.I)
+
+
+def _mobile(m):
+    digits = re.sub(r"\D", "", m[0])
+    return m[0] if DATE_RE.search(m[0]) or digits[1] not in "35789" else "[PHONE]"
+
+
+def _word_phone(m):
+    words = re.findall(rf"{_DIGIT_WORDS}|\d", m[0].lower())
+    if len(words) not in (10, 11) or words[0] not in ("không", "0") or not re.search(r"[^\W\d]", m[0]):
+        return m[0]
+    return "[PHONE]" + m[0][len(m[0].rstrip()):]
+
+
 def mask_pii(text):
-    """Che số điện thoại, email, @tên người dùng. Script tải lại khi phát hành phải dùng đúng hàm này."""
-    return MENTION_RE.sub("[USER]", PHONE_RE.sub("[PHONE]", EMAIL_RE.sub("[EMAIL]", text)))
+    """Che liên kết, email, số điện thoại, số tài khoản, @tên và trang cá nhân. Script tải lại khi phát hành phải dùng đúng hàm này."""
+    text = EMAIL_RE.sub("[EMAIL]", LINK_RE.sub("[LINK]", text))
+    text = PHONE_RE.sub("[PHONE]", BANK_RE.sub(r"\1[ACCOUNT]", text))
+    text = WORD_PHONE_RE.sub(_word_phone, SPACED_PHONE_RE.sub(_mobile, text))
+    return MENTION_RE.sub("[USER]", SOCIAL_RE.sub(r"\1[USER]", text))
+
+
+def mask_description(text):
+    """Như mask_pii, thêm: dòng về tài khoản ngân hàng trong mô tả video bị che vì thường kèm họ tên."""
+    return re.sub(r"(?im)^.*(?:\bstk\b|số tài khoản|chủ tk|chủ tài khoản|tài khoản\s*:|\w*bank\b|\bdonate\b|\bmomo\b).*$", "[ACCOUNT]", mask_pii(text))
 
 
 def other_language(text):

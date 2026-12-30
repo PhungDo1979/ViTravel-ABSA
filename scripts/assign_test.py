@@ -1,23 +1,29 @@
 #!/usr/bin/env python3
 """Chia test + 2 tập chẩn đoán cho cặp gán khác miền, xoay vòng 3 tuần (quyết định 16/12; hướng dẫn 13.2, 13.5).
 
-    python3 scripts/assign_test.py        # ghi meta/split/test_assignment.csv
+    python3 scripts/assign_test.py          # ghi meta/split/test_assignment.csv
+    python3 scripts/assign_test.py tasks 1  # tuần 1: clean/test/tasks_test_W1_<mã>.json, mỗi người một tệp
 
 - Mỗi tuần 3 cặp, mỗi cặp gồm hai miền khác nhau; qua 3 tuần có 9 cặp khác nhau, mỗi người gặp 3 người.
 - Người thứ ba phân xử thuộc miền không có trong cặp.
 - Mỗi lô chèn 5% câu có đáp án (KEY). Mỗi tuần dùng một phần riêng của 150 câu KEY nên không ai gặp lại câu cũ.
-Chỉ ghi mã, không có văn bản.
+Bảng phân công chỉ ghi mã, không có văn bản. Dời lịch 30/12: ba tuần test là 01–21/01, cách chia câu và cặp giữ nguyên.
 """
 import csv
+import json
 import random
+import sys
 from collections import Counter
+from pathlib import Path
 
-WEEKS = [("25/12–31/12", [("B1", "T2"), ("B2", "N2"), ("N1", "T1")]),
-         ("01/01–07/01", [("B1", "N2"), ("B2", "T1"), ("N1", "T2")]),
-         ("08/01–14/01", [("B1", "T1"), ("B2", "N1"), ("N2", "T2")])]
+from absa_labelstudio import make_tasks
+
+WEEKS = [("01/01–07/01", [("B1", "T2"), ("B2", "N2"), ("N1", "T1")]),
+         ("08/01–14/01", [("B1", "N2"), ("B2", "T1"), ("N1", "T2")]),
+         ("15/01–21/01", [("B1", "T1"), ("B2", "N1"), ("N2", "T2")])]
 REGION = {"B": "NORTH", "T": "CENTRAL", "N": "SOUTH"}
 PEOPLE = ["B1", "B2", "T1", "T2", "N1", "N2"]
-KEY_SHARE, SEED = 0.05, 20261216
+KEY_SHARE, SEED, BLOCK = 0.05, 20261216, 100
 
 
 def main():
@@ -72,5 +78,28 @@ def main():
     print("  Tổng mỗi người:", dict(sorted(load.items())))
 
 
+def in_blocks(ids, rnd):
+    """Trộn trong từng khối 100 câu: hai người khác thứ tự nhưng 100 câu đầu là cùng một tập, đo đồng thuận sớm được."""
+    return [c for i in range(0, len(ids), BLOCK) for c in rnd.sample(ids[i:i + BLOCK], len(ids[i:i + BLOCK]))]
+
+
+def tasks(week):
+    rows = [r for r in csv.DictReader(open("meta/split/test_assignment.csv", encoding="utf-8")) if r["week"] == week]
+    wanted, folder = {r["comment_id"] for r in rows}, Path("clean/test")
+    assert rows, f"không có tuần {week}"
+    # cùng một selection_strategy cho mọi câu để không lộ câu KEY và câu chẩn đoán; loại câu xem cột set của bảng phân công
+    text = {c["comment_id"]: dict(c, selection_strategy="RANDOM", annotation_round=0)
+            for c in map(json.loads, open("clean/comments_clean.jsonl", encoding="utf-8")) if c["comment_id"] in wanted}
+    folder.mkdir(exist_ok=True)
+    for p in PEOPLE:
+        ids = in_blocks([r["comment_id"] for r in rows if p in (r["annotator_a"], r["annotator_b"])], random.Random(f"{SEED}-{week}-{p}"))
+        source, out = folder / "comments.tmp", folder / f"tasks_test_W{week}_{p}.json"
+        if out.exists():
+            sys.exit(f"{out} đã có, không ghi đè")
+        source.write_text("".join(json.dumps(text[c], ensure_ascii=False) + "\n" for c in ids), encoding="utf-8")
+        make_tasks(source, "meta/videos.jsonl", out)
+        source.unlink()
+
+
 if __name__ == "__main__":
-    main()
+    tasks(sys.argv[2]) if sys.argv[1:2] == ["tasks"] else main()
