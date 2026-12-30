@@ -124,7 +124,7 @@ Cách đặt ngưỡng này bảo đảm tỷ lệ bỏ sót trung bình không 
 
 ## 6. Các bước chạy
 
-Bước 5 và 6 dùng [draw_train.py](../scripts/draw_train.py), dựng ngày 24/12, mới chạy thử trên điểm và nhãn giả. Phần chưa có là chia người gán train và tạo nhiệm vụ Label Studio cho từng lô.
+Bước 5 và 6 dùng [draw_train.py](../scripts/draw_train.py), dựng ngày 24/12. Đã chạy thật ngày 30/12. Chia người gán và tạo nhiệm vụ Label Studio cho từng lô bằng [assign_train.py](../scripts/assign_train.py).
 
 **Chuẩn bị trên máy.**
 
@@ -144,12 +144,12 @@ python3 scripts/forecast_aspects.py clean/llm_screening/light_pilot.zip --thresh
 
 **Sau khi quét.** Tải `train_filter.zip` về `clean/llm_screening/`, không đưa lên Git. Gói gồm `lock.json`, `checks.json` và `train_scores.jsonl`. Mỗi dòng điểm có `comment_id`, `video_id`, `destination`, `reserved`, `p_text`, `mass_text`, `p_context`, `mass_context`, `score` và `truncated`, là cờ của câu dài quá 3.000 ký tự nên bị cắt.
 
-5. **Kiểm tra độc lập** theo mục 7. Lần chạy đầu tính κ và ghi các câu lệch vào `filter_lech.csv`. CN điền cột `label` rồi chạy lần hai. Điểm mô hình chỉ được mở ở lần hai.
+5. **Kiểm tra độc lập** theo mục 7. Lần chạy đầu tính κ và ghi các câu lệch vào `filter_lech.csv`. CN điền cột `label` rồi chạy lần hai. Điểm mô hình chỉ được mở ở lần hai. Nhãn thu bằng hai tệp Google Sheets xuất ra xlsx, script cũng đọc được JSON của Label Studio. Đợt 30/12 CN điền trên `filter_phan_xu.xlsx`, cùng 53 câu với `filter_lech.csv` và có thêm cột gợi ý.
 6. **Rút câu** theo mục 8. Lệnh `draw` không chạy nếu chưa kiểm tra hoặc kết quả không đạt, tự hạ ngưỡng nếu recall ở vùng giữa, và ghi `train_draw.csv` một lần.
 
 ```sh
-python3 scripts/draw_train.py check cap1.json cap2.json cap3.json
-python3 scripts/draw_train.py check cap1.json cap2.json cap3.json --adjudicated clean/llm_screening/filter_lech.csv
+python3 scripts/draw_train.py check "Kiểm tra bộ lọc_"*.xlsx
+python3 scripts/draw_train.py check "Kiểm tra bộ lọc_"*.xlsx --adjudicated clean/llm_screening/filter_phan_xu.xlsx
 python3 scripts/draw_train.py draw
 ```
 
@@ -229,18 +229,20 @@ Mỗi câu được chọn lưu đủ các cột sau.
 
 Các câu được chia ngẫu nhiên thành năm lô tuần từ 01/01 đến 04/02, mỗi lô khoảng 350 câu một nơi và có đủ ba tầng theo cùng tỷ lệ.
 
-**Tỷ lệ dự kiến của từng tầng**, dùng để đối chiếu lô 1. Các số lấy từ mô phỏng với Qwen3-32B v2.
+**Tỷ lệ dự kiến của từng tầng**, dùng để đối chiếu lô 1. Bảng này thay ngày 30/12, tính từ danh sách đã rút thật và tỷ lệ đo trên FILTER bằng `python3 scripts/draw_train.py forecast`. Mỗi nơi chỉ có 16–54 câu FILTER ở tầng cao nên từng số còn sai lệch lớn. Bảng cũ theo Qwen3-32B xem trong lịch sử Git.
 
 | Nơi | Câu cao / giữa / thấp | Tỷ lệ có khía cạnh cao / giữa / thấp | Chung |
 |---|---|---|---:|
-| Cần Thơ | 1.142 / 432 / 175 | 63% / 39% / 2% | 51% |
-| Phú Quốc | 879 / 527 / 175 | 82% / 50% / 7% | 63% |
-| Nha Trang | 1.196 / 378 / 175 | 78% / 45% / 7% | 64% |
-| Sa Pa | 1.398 / 177 / 175 | 76% / 41% / 7% | 66% |
-| Đà Lạt | 1.218 / 355 / 175 | 79% / 47% / 8% | 66% |
-| Hạ Long | 1.252 / 322 / 175 | 84% / 52% / 10% | 71% |
+| Cần Thơ | 1.366 / 111 / 175 | 68% / 26% / 1% | 58% |
+| Phú Quốc | 1.212 / 4 / 175 | 59% / 23% / 8% | 52% |
+| Nha Trang | 1.463 / 5 / 175 | 60% / 24% / 4% | 54% |
+| Sa Pa | 1.566 / 9 / 175 | 79% / 23% / 0% | 71% |
+| Đà Lạt | 1.438 / 5 / 175 | 57% / 23% / 14% | 52% |
+| Hạ Long | 1.568 / 7 / 175 | 71% / 23% / 5% | 65% |
 
-Phú Quốc chỉ rút được khoảng 1.580 câu vì kho không đủ câu vượt ngưỡng trong trần 150 câu mỗi video.
+Bốn nơi không đủ 1.750 câu vì hết câu vượt ngưỡng trong trần 150 câu mỗi video. Trước khi rút, script bỏ 69 ứng viên từ 30 ký tự trùng văn bản với tập đánh giá hoặc với câu train khác.
+
+**Lô 1 gán tay hoàn toàn**, vì bước LLM gán trước chưa có kết quả kiểm tra. Từ lô 2 mới dùng gợi ý, nếu bước đó đạt. Chia người bằng `python3 scripts/assign_train.py 1`. Rút bổ sung về sau dùng `draw_train.py draw --extra`, ghi ra tệp riêng và vẫn tính trần video, kênh đã dùng.
 
 ## 9. Gán nhãn và theo dõi
 
@@ -302,6 +304,8 @@ Tổng trung vị sáu nơi với Qwen3-32B v2 là khoảng 11.500, thấp hơn 
 **Sau khi đã mở nhãn FILTER, không dùng 580 câu này để chọn lại cấu hình.** Muốn đổi mô hình, prompt hay ngưỡng sau thời điểm đó, phải xác nhận lại bằng dữ liệu chưa ai xem, gồm tầng thấp của lô 1 và một mẫu ngẫu nhiên mới từ kho chưa rút.
 
 ### B. Không đủ khía cạnh
+
+**Cập nhật 30/12, thay các dự báo bên dưới.** Dự báo theo số đo FILTER là khoảng 9.620 khía cạnh cho sáu nơi (khoảng 90% 8.780–10.470), xem S14 của [nhật ký QC](../meta/qc_log.md). Phương án B2, thêm 500 câu, chỉ có tác dụng ở Sa Pa và một phần ở Hạ Long, vì bốn nơi kia đã hết câu điểm cao trong trần video. Muốn bù phải thêm video (B3).
 
 Quyết định vào khoảng 08/01 khi có số thật của lô 1, không đợi đến 22/01. Quyết định sớm hai tuần thì việc thêm 500 câu ở năm nơi chỉ thêm khoảng 115 lượt gán mỗi người mỗi tuần, thay vì khoảng 230, tính cho sáu người. Phần thiếu tính theo mục 2.4.2 của hướng dẫn, là số câu cần thêm bằng số khía cạnh thiếu chia cho tích của tỷ lệ câu có khía cạnh và số khía cạnh mỗi câu, lấy từ lô 1.
 

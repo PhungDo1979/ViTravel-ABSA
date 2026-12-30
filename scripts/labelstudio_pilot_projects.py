@@ -5,6 +5,8 @@ Mỗi người một dự án riêng để không ai thấy nhãn của người
 Dự án đã có cùng tên thì bỏ qua, nên chạy lại không tạo trùng.
 
     LS_TOKEN=<token admin> python3 scripts/labelstudio_pilot_projects.py --url https://<host> --tasks tasks_pilot.json
+    LS_TOKEN=<token admin> python3 scripts/labelstudio_pilot_projects.py --url https://<host> --title "Train lô 1" \\
+        --tasks "clean/train/tasks_train_L1_{code}.json"        # {code} là B1..N2, mỗi người một tệp
 
 Chỉ dùng thư viện chuẩn. Xem docs/DEPLOY_LABEL_STUDIO.md.
 """
@@ -23,6 +25,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:8080")
     ap.add_argument("--tasks", default="tasks_pilot.json")
+    ap.add_argument("--title", default="Pilot 300")
     ap.add_argument("--config", default="label_config.xml")
     args = ap.parse_args()
     token = os.environ.get("LS_TOKEN") or sys.exit("Đặt biến môi trường LS_TOKEN (token của tài khoản admin).")
@@ -35,12 +38,16 @@ def main():
             raw = f.read()
             return json.loads(raw) if raw else None
 
-    raw = open(args.tasks, "rb").read()
-    print(f"{args.tasks}: sha256 {hashlib.sha256(raw).hexdigest()} (đối chiếu với meta/qc_log.md)")
-    tasks, cfg = json.loads(raw), open(args.config, encoding="utf-8").read()
+    files = {}
+    for code, _ in PEOPLE:
+        path = args.tasks.replace("{code}", code)
+        raw = open(path, "rb").read()
+        files[code] = json.loads(raw)
+        print(f"{path}: sha256 {hashlib.sha256(raw).hexdigest()} (đối chiếu với meta/qc_log.md)")
+    cfg = open(args.config, encoding="utf-8").read()
     have = {p["title"] for p in api("GET", "/api/projects?page_size=1000")["results"]}
     for code, name in PEOPLE:
-        title = f"Pilot 300 – {code} {name}"
+        title, tasks = f"{args.title} – {code} {name}", files[code]
         if title in have:
             print(f"  đã có: {title}")
             continue

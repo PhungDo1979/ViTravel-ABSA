@@ -235,3 +235,58 @@ Số bình luận: đã làm sạch. Gold tính tối đa 150 bình luận mỗi
 
 - Không nơi nào lệch quá 10 điểm khi tính cùng cách, nên giữ cấu hình đã khóa và chuyển sang bước FILTER.
 - Rút thử theo mục 8 của `docs/BO_LOC_TRAIN.md`, trung vị 20 lần, không ghi file: Cần Thơ 1.638, Sa Pa 1.750, Nha Trang 1.634, Đà Lạt 1.620, Hạ Long 1.750, Phú Quốc 1.388 câu trên mục tiêu 1.750. Tầng giữa gần như trống ở năm nơi vì ngưỡng −0,25 sát mốc 0.
+
+### S12 Nhãn FILTER của sáu người, 30/12/2026
+
+- Đủ 580/580 câu, mỗi câu hai người, không ô trống, đúng danh sách giao của từng cặp, văn bản không bị sửa so với `tasks_filter_580.json`. **Chưa phân xử và chưa mở điểm mô hình**, nên chưa có recall và chưa kết luận bộ lọc đạt hay không.
+- Đồng thuận trước phân xử, chạy bằng `python3 scripts/draw_train.py check <hai tệp xlsx>`:
+
+    | Cặp | Câu | Cohen κ | Lệch | Tỷ lệ có khía cạnh |
+    |---|---:|---:|---:|---|
+    | B1 + N2 | 194 | 0,870 | 10 | 26% và 28% |
+    | B2 + T1 | 193 | 0,794 | 13 | 22% và 19% |
+    | N1 + T2 | 193 | 0,607 | 30 | 21% và 32% |
+    | Cả ba cặp | 580 | 0,757 (trung bình theo số câu) | 53 | |
+
+- Không cặp nào dưới 0,60, nhưng N1 + T2 chỉ vừa qua mức này. Trong 30 câu lệch của cặp có 26 câu T2 chọn Có còn N1 chọn Không, phần lớn là lời khen hoặc chê người trong video, loại mà mục 6.6 của hướng dẫn v1.4 không tạo khía cạnh.
+- Phiếu phân xử 53 câu ở `clean/llm_screening/filter_phan_xu.xlsx`. Cột gợi ý do Claude soạn theo v1.4 khi chưa xem điểm mô hình, 22 câu có và 31 câu không, trong đó 26 câu ghi độ chắc vừa. Cột `label` để trống cho CN quyết định.
+
+### S13 Phân xử và kiểm tra bộ lọc trên FILTER, 30/12/2026
+
+- CN đã duyệt đủ 53 câu lệch trước khi mở điểm mô hình, 24 câu có và 29 câu không. Hai câu khác gợi ý là C071342 và C115551, đều đổi thành có. Phiếu sha256 `8213bd00df3e35cdc4be04cc3dedf4fb799728b7fd51f3af8a60df6eac561ff8`.
+- **Recall gộp có trọng số 0,870, đạt mức 0,85** của mục 7 `docs/BO_LOC_TRAIN.md`. Khoảng 95% bootstrap theo nơi là 0,818–0,918, nên chưa loại trừ được recall thật dưới 0,85.
+
+    | Nơi | TP/FP/FN/TN | Recall (Wilson 95%) | Precision |
+    |---|---|---|---:|
+    | Cần Thơ | 37/28/1/114 | 0,97 (0,87–1,00) | 0,57 |
+    | Sa Pa | 31/10/0/39 | 1,00 (0,89–1,00) | 0,76 |
+    | Nha Trang | 21/11/2/46 | 0,91 (0,73–0,98) | 0,66 |
+    | Đà Lạt | 7/12/9/52 | 0,44 (0,23–0,67) | 0,37 |
+    | Hạ Long | 14/11/3/52 | 0,82 (0,59–0,94) | 0,56 |
+    | Phú Quốc | 11/10/5/54 | 0,69 (0,44–0,86) | 0,52 |
+    | Cả sáu nơi, không trọng số | 121/82/20/357 | 0,86 (0,79–0,91) | 0,60 |
+
+- Precision 0,60 thấp hơn nhiều so với 0,869 trên pilot, nên số khía cạnh thật có thể thấp hơn dự báo S10.
+- **Điểm mù có hệ thống.** Khoảng một nửa trong 20 câu bỏ sót là lời khen ngắn một nơi được nêu tên, như “Đà Lạt đẹp quá”. Dò bằng mẫu từ khóa trên kho ứng viên, 238/834 câu dạng tên nơi kèm đẹp, tuyệt vời, thơ mộng nằm dưới ngưỡng, riêng câu từ 8 chữ trở xuống là 144/261. Prompt v2 không có ví dụ cho dạng câu này, đây là nguyên nhân có khả năng nhất nhưng chưa kiểm chứng.
+- Không chỉnh mô hình, prompt hay ngưỡng theo nhãn FILTER. Chưa rút câu train.
+
+### S14 Rút câu train chính thức, chia lô 1 và dự báo lại, 30/12/2026
+
+- CN duyệt giữ nguyên bộ lọc. Rút thử và soát trước khi rút thật, bản thật giống hệt bản thử. `train_draw.csv` sha256 `01c17c56dceea19a3ffebf35f6ff02bd2210c602059a2b4cd954b5223b158c13`, seed 20261231, 9.804 câu, năm lô 1.959–1.963 câu.
+- Bỏ 69 ứng viên từ 30 ký tự trùng văn bản với test, dev, tập chẩn đoán hoặc với câu train khác, trong đó có một bài thơ bị dán nhiều lần mà bước chuẩn bị gói đầu vào không bắt được vì khác dấu câu.
+- Soát danh sách: không trùng ID với test, dev, chẩn đoán, pilot, FILTER; không trùng video với test, dev; tối đa 150 câu mỗi video; kênh lớn nhất 20,0% GOLD ở Sa Pa; từ 25 kênh, từ 7 năm và đủ bốn quý ở mỗi nơi. Gợi ý phương ngữ tự động trong train là Bắc 472, Trung 189, Nam 596, nên miền Trung có thể không tới 300 câu trong GOLD.
+- Dự báo khía cạnh GOLD, thay S10. Đây là ước lượng, mỗi nơi ngoài Cần Thơ chỉ có 80 câu FILTER:
+
+    | Nơi | Câu train | Khía cạnh, trung vị (5–95%) | Video dự phòng thêm được, ước tối đa |
+    |---|---:|---|---:|
+    | Cần Thơ | 1.652 | 1.559 (1.270–1.854) | 160 |
+    | Sa Pa | 1.750 | 2.121 (1.791–2.477) | |
+    | Nha Trang | 1.643 | 1.546 (1.210–1.885) | 430 |
+    | Đà Lạt | 1.618 | 1.383 (999–1.756) | 560 |
+    | Hạ Long | 1.750 | 1.789 (1.400–2.173) | 310 |
+    | Phú Quốc | 1.391 | 1.215 (913–1.540) | 260 |
+    | Sáu nơi | 9.804 | 9.617 (8.777–10.465) | |
+
+- Cột cuối tính cho 37 video ở mục 11B của `docs/BO_LOC_TRAIN.md`, sau trần 150 câu và 20% kênh. Tỷ lệ có khía cạnh của các video này lấy từ bộ lọc nhẹ hoặc Claude, chưa có người đọc, nên là mức lạc quan.
+- **Lô 1**: 1.963 câu, gán kép 196 câu bởi hai người khác miền, mỗi người 359–361 lượt, gán tay hoàn toàn. Phân công ở `meta/split/train_batch_1.csv`, nhiệm vụ Label Studio ở `clean/train/`. Không chèn KEY vì 150 câu KEY đã chia hết cho ba tuần test. Chưa import lên máy chủ.
+- Chạy lại dự báo: `python3 scripts/draw_train.py forecast <hai tệp xlsx> --adjudicated clean/llm_screening/filter_phan_xu.xlsx`

@@ -252,6 +252,32 @@ class DrawTrainTest(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     D.read_annotators(bad, ["C1", "C2"])
 
+    def test_annotators_from_sheets(self):
+        import draw_train as D
+        from openpyxl import Workbook
+        with tempfile.TemporaryDirectory() as d:
+            def book(name, tabs):
+                w = Workbook()
+                w.active.append(["Hướng dẫn"])
+                for who, marks in tabs.items():
+                    ws = w.create_sheet(who)
+                    for row in [["Đã làm"], ["Mã câu", "Có khía cạnh?"], *marks.items()]:
+                        ws.append(row)
+                w.save(Path(d) / name)
+                return Path(d) / name
+            a = book("a.xlsx", {"Đức": {"C1": "Có", "C2": "Không"}})
+            first, second, pairs = D.read_annotators([a, book("b.xlsx", {"Bích": {"C1": "Không", "C2": "Không"}})], ["C1", "C2"])
+            self.assertEqual([pairs[0], first.tolist(), second.tolist()], [("Bích", "Đức"), [False, False], [True, False]])
+            with self.assertRaises(SystemExit):
+                D.read_annotators([a, book("c.xlsx", {"Bích": {"C1": "Có", "C2": None}})], ["C1", "C2"])
+
+    def test_repeated_texts(self):
+        import draw_train as D
+        long = "Biển ở đây rất sạch, nước trong veo luôn!"
+        texts = dict(C1=long, C2=long.replace(",", " ..."), C3="Đẹp quá", C4="Đẹp quá", C5="x" * 40, C6="y" * 40, C7="y" * 40)
+        self.assertEqual(D.repeated(["C1", "C2", "C3", "C4", "C5"], texts, {"x" * 40}), {"C2", "C5"})
+        self.assertEqual(D.repeated(["C7"], texts, set(), ["C6"]), {"C7"})
+
 
 if __name__ == "__main__":
     unittest.main()
