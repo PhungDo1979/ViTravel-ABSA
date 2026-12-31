@@ -1,5 +1,7 @@
 **Dàn ý bài báo dữ liệu – ABSA bình luận YouTube du lịch tiếng Việt**
 
+25/11/2026 · phungdo
+
 **Thông tin chung**
 
 Bài báo công bố bộ dữ liệu của Mục tiêu 1 kèm benchmark. Đóng góp chính: bộ dữ liệu ABSA tiếng Việt đầu tiên trên bình luận YouTube du lịch, có ngữ cảnh video, đoạn ý kiến và bằng chứng, phủ sáu điểm đến thuộc ba miền.
